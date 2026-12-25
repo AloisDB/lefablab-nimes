@@ -1,0 +1,53 @@
+---
+// Research projects of the laboratory: the « Projet » category of Actions et projets, one per line, each with its page.
+import { Tete } from "../../blocs/communs";
+import { imageMedia } from "../../blocs/donnees-site";
+import { projets } from "../../data/collections";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { nom: id, surtitre, titre } = Astro.props;
+const liste = await Promise.all(
+  (await projets())
+    .filter((p) => p.data.categorie === "projet")
+    .map(async (p) => ({ id: p.id, ...p.data, image: await imageMedia(p.data.photo) })),
+);
+---
+
+<section class="bande fond-sable" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    {liste.length ? null : <p class="seances__vide">Nos projets seront bientôt présentés ici.</p>}
+    <ul class="labo" role="list">
+      {liste.map((p) => (
+        <li class:list={["labo__projet", "carte-lien", { "labo__projet--photo": p.image }]} data-reveal>
+          <p class="labo__periode">{p.periode}</p>
+          <div class="labo__corps">
+            <h3>
+              <a class="carte-lien__lien" href={`/actions-et-projets/${p.id}/`}>
+                {p.titre}
+              </a>
+            </h3>
+            <p>{p.resume}</p>
+            {p.partenaires.length ? <p class="labo__avec">Avec {p.partenaires.join(", ")}</p> : null}
+          </div>
+          {p.image ? (
+            <img
+              src={p.image.src}
+              srcset={p.image.srcset}
+              sizes="(max-width: 900px) 92vw, 20rem"
+              width={p.image.width}
+              height={p.image.height}
+              alt={p.alt ?? ""}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

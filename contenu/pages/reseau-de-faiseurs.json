@@ -1,0 +1,68 @@
+{
+  "root": {
+    "props": {
+      "titre": "Réseau de faiseurs",
+      "description": "Le réseau d'entrepreneurs et de petites entreprises qui collaborent avec le FabLab de Nîmes : leurs savoir-faire et leurs contacts."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Réseau de faiseurs",
+        "titre": "Notre réseau de faiseurs",
+        "chapo": "Réservoir de talents, ce réseau est une ressource incontournable pour l'association, que ce soit par l'implication de ses faiseurs dans le fonctionnement du lieu ou par les collaborations qui en découlent.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "Rejoindre le réseau",
+            "lien": "/contact/",
+            "style": "secondaire"
+          }
+        ],
+        "alt": "Photo de groupe des membres du FabLab, en 2024",
+        "cote": "",
+        "fond": "papier",
+        "photo": "medias/groupe-fablab-2024.jpg"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "reseau",
+        "surtitre": "Collaborer, s'impliquer, travailler autrement",
+        "titre": "Un réseau au service du commun",
+        "texte": "<p>Le FabLab de Nîmes, c'est un réseau d'entrepreneurs et de petites entreprises qui collaborent avec le FabLab sur différents projets.</p><p>C'est aussi un réseau qui se mobilise et s'implique pour réfléchir à la manière dont le FabLab peut ou doit évoluer, en termes de projets, d'actions et d'investissements.</p><p>C'est également un annuaire de personnes aux savoir-faire divers et variés qui, par leur implication dans le bien commun qu'est le FabLab, partagent notre philosophie commune de l'ESS, du collaboratif et du « travailler autrement ».</p>",
+        "boutons": [],
+        "fond": "sable"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "entrepreneurs",
+        "section": "faiseurs",
+        "surtitre": "Le réseau",
+        "titre": "Les entrepreneurs adhérents"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "projet",
+        "titre": "Un projet à fabriquer ?",
+        "texte": "<p>Le FabLab travaille avec les entrepreneurs du réseau sur les projets de ses clients, selon les savoir-faire demandés.</p>",
+        "boutons": [
+          {
+            "texte": "Voir nos prestations",
+            "lien": "/entreprises/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "lilas"
+      }
+    }
+  ],
+  "zones": {}
+}

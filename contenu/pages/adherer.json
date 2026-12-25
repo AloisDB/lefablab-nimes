@@ -1,0 +1,125 @@
+{
+  "root": {
+    "props": {
+      "titre": "Adhérer",
+      "description": "Devenir membre du FabLab de Nîmes : les formules, les étapes et les questions fréquentes."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Adhérer",
+        "titre": "Devenir membre du FabLab",
+        "chapo": "L'adhésion donne accès à l'atelier et aux initiations gratuites aux machines et aux logiciels. Elle se prend en ligne, après la visite découverte.",
+        "complement": "adhesion",
+        "boutons": [],
+        "alt": "Photo de groupe des membres du FabLab, en 2024",
+        "cote": "",
+        "fond": "papier",
+        "photo": "medias/groupe-fablab-2024.jpg"
+      }
+    },
+    {
+      "type": "Etapes",
+      "props": {
+        "id": "etapes",
+        "surtitre": "Comment ça marche",
+        "titre": "Quatre étapes jusqu'aux machines",
+        "boutons": [],
+        "fond": "sable",
+        "etapes": [
+          {
+            "titre": "La visite découverte",
+            "texte": "Toute première venue commence par une visite découverte, obligatoire avant l'adhésion (règlement intérieur, article 4). Contactez-nous pour la prévoir.",
+            "cote": "Obligatoire"
+          },
+          {
+            "titre": "L'adhésion",
+            "texte": "En ligne sur HelloAsso. Elle vaut un an, de date à date, et ouvre l'accès au lieu, réservé aux membres.",
+            "cote": "40 € · un an"
+          },
+          {
+            "titre": "Les initiations",
+            "texte": "Chaque machine et les ateliers bois et métal s'utilisent en autonomie seulement après une formation validée par un salarié ou un bénévole référent.",
+            "cote": "Gratuites pour les membres"
+          },
+          {
+            "titre": "Fabriquer",
+            "texte": "Réservez votre créneau, venez avec vos matériaux et repartez avec vos chutes. Les machines sont facturées à l'heure ; le filament et la résine sont compris.",
+            "cote": "Dès 5 €/h"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Formules",
+      "props": {
+        "id": "formules",
+        "surtitre": "Adhésion",
+        "titre": "Les formules",
+        "chapo": "",
+        "avantages": "Ce que donne l'adhésion",
+        "regles": "Les règles du lieu",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Questions",
+      "props": {
+        "id": "questions",
+        "surtitre": "Avant de venir",
+        "titre": "Questions fréquentes",
+        "fond": "lilas",
+        "questions": [
+          {
+            "question": "Comment prévoir la visite découverte ?",
+            "reponse": "<p>Contactez-nous : par le <a href=\"/contact/?sujet=visite\">formulaire de contact</a>, par e-mail à <a href=\"mailto:maker@lefablab.fr\">maker@lefablab.fr</a> ou par téléphone au 09 80 56 14 08.</p>"
+          },
+          {
+            "question": "Faut-il être membre pour utiliser les machines ?",
+            "reponse": "<p>Oui. L'accès au lieu est réservé aux adhérents à jour de leur cotisation, et chaque machine s'utilise en autonomie seulement après une initiation validée par l'équipe.</p>"
+          },
+          {
+            "question": "Les initiations sont-elles payantes ?",
+            "reponse": "<p>Non : les initiations aux machines et aux logiciels sont gratuites et réservées aux membres. Certains ateliers de l'<a href=\"/agenda/\">agenda</a> sont payants ; leur prix est indiqué sur leur fiche.</p>"
+          },
+          {
+            "question": "Combien coûte l'usage des machines ?",
+            "reponse": "<p>Les machines sont facturées à l'heure, de 5 €/h pour une imprimante 3D à 40 €/h pour la grande CNC. Tous les tarifs sont sur la page <a href=\"/machines/\">Machines et tarifs</a>.</p>"
+          },
+          {
+            "question": "Faut-il une assurance ?",
+            "reponse": "<p>Oui, une assurance responsabilité civile est obligatoire.</p>"
+          },
+          {
+            "question": "Comment s'habiller dans l'atelier ?",
+            "reponse": "<p>Chaussures fermées (de sécurité de préférence), cheveux attachés, ni vêtements flottants ni bijoux ou cordons pendants. Les équipements de protection individuelle sont obligatoires en menuiserie bois et métal.</p>"
+          },
+          {
+            "question": "Qui fournit les matériaux ?",
+            "reponse": "<p>Vous venez avec vos matériaux et vous repartez avec vos chutes. Le filament et la résine des imprimantes 3D sont compris dans le tarif horaire.</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "visite",
+        "titre": "Prêt pour la visite découverte ?",
+        "texte": "<p>C'est la première étape, obligatoire avant toute adhésion. Dites-nous quand vous souhaitez passer.</p>",
+        "boutons": [
+          {
+            "texte": "Prévoir ma visite",
+            "lien": "/contact/?sujet=visite",
+            "style": "principal"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    }
+  ],
+  "zones": {}
+}

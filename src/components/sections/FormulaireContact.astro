@@ -1,0 +1,84 @@
+---
+// Contact form posted to /contact.php (formulaire=contact). The page is static: the outcome (?envoi=ok|erreur, shown
+// without JavaScript too: MessagesEnvoi.astro), the subject asked for by a link (?sujet=devis) and the anti-bot time
+// are set in the browser; what was typed survives a failed send (src/lib/formulaire.ts).
+import MessagesEnvoi from "./MessagesEnvoi.astro";
+import { SITE } from "../../data/site";
+---
+
+<form class="formulaire" action="/contact.php" method="post" data-contact>
+  <MessagesEnvoi ok="Merci, votre message est bien parti. Nous vous répondons rapidement." />
+  <input type="hidden" name="formulaire" value="contact" />
+  <div class="formulaire__ligne">
+    <label class="champ">
+      <span>
+        Prénom <small>(facultatif)</small>
+      </span>
+      <input name="prenom" autocomplete="given-name" maxlength="80" />
+    </label>
+    <label class="champ">
+      <span>Nom</span>
+      <input name="nom" autocomplete="family-name" required maxlength="120" />
+    </label>
+  </div>
+  <div class="formulaire__ligne">
+    <label class="champ">
+      <span>E-mail</span>
+      <input
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="160"
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        title="Une adresse de la forme nom@domaine.fr"
+      />
+    </label>
+    <label class="champ">
+      <span>
+        Téléphone <small>(facultatif)</small>
+      </span>
+      <input name="telephone" type="tel" autocomplete="tel" maxlength="30" />
+    </label>
+  </div>
+  <label class="champ">
+    <span>Sujet</span>
+    <select name="sujet" data-sujet>
+      {SITE.sujetsContact.map((s) => (
+        <option value={s.texte} data-cle={s.cle}>
+          {s.texte}
+        </option>
+      ))}
+    </select>
+  </label>
+  <label class="champ">
+    <span>
+      Message <small>(10 caractères au moins)</small>
+    </span>
+    <textarea name="message" rows="6" required minlength="10" maxlength="4000"></textarea>
+  </label>
+  <label class="hp" aria-hidden="true">
+    <span>Ne pas remplir</span>
+    <input name="site_web" tabindex="-1" autocomplete="off" />
+  </label>
+  <input type="hidden" name="t" value="" />
+  <button type="submit" class="btn">
+    Envoyer le message
+  </button>
+  <p class="formulaire__rgpd">
+    Votre message nous parvient par e-mail ; il n'est pas conservé sur le site. Voir la{" "}
+    <a href="/confidentialite/">politique de confidentialité</a>.
+  </p>
+</form>
+
+<script>
+  import { afficherEnvoi, garderSaisie } from "../../lib/formulaire";
+  const form = document.querySelector<HTMLFormElement>("[data-contact]");
+  const params = new URLSearchParams(location.search);
+  const option = form?.querySelector<HTMLOptionElement>(
+    `[data-sujet] option[data-cle="${CSS.escape(params.get("sujet") ?? "")}"]`,
+  );
+  if (option) option.selected = true;
+  garderSaisie(form, "fablab-contact");
+  afficherEnvoi(form);
+</script>

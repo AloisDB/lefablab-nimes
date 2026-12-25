@@ -1,0 +1,68 @@
+---
+// Partners in detail (Fiches et réglages › Partenaires): logo, name, role, grouped funders, partners, networks.
+// As section « financeurs » (laboratory page): the funders alone.
+import { Tete } from "../../blocs/communs";
+import { donneesSite } from "../../blocs/donnees-site";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { nom: section, surtitre, titre } = Astro.props;
+const { partenaires } = await donneesSite();
+const RANGS = [
+  { rang: "financeur", titre: "Financeurs" },
+  { rang: "partenaire", titre: "Partenaires d'activité" },
+  { rang: "reseau", titre: "Réseaux" },
+].filter((r) => section !== "financeurs" || r.rang === "financeur");
+const id = section;
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    {RANGS.map(({ rang, titre: nom }) => {
+      const liste = partenaires.filter((p) => p.rang === rang);
+      if (!liste.length) return null;
+      return (
+        <div class="partenaires-detail">
+          <h3 class={section === "financeurs" ? "visually-hidden" : "partenaires__titre mono"}>{nom}</h3>
+          <ul role="list">
+            {liste.map((p) => (
+              <li class={`partenaire${p.logo ? "" : " partenaire--sans-logo"}`}>
+                <div class="partenaire__logo">
+                  {p.logo ? (
+                    <img
+                      src={p.logo.src}
+                      srcset={p.logo.srcset}
+                      width={p.logo.width}
+                      height={p.logo.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="partenaire__sans-logo" aria-hidden="true" />
+                  )}
+                </div>
+                <div>
+                  <h4>
+                    {p.url ? (
+                      <a href={p.url} rel="noopener">
+                        {p.nom}
+                      </a>
+                    ) : (
+                      p.nom
+                    )}
+                  </h4>
+                  {p.role ? <p>{p.role}</p> : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+</section>

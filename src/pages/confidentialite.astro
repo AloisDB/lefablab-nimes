@@ -1,0 +1,273 @@
+---
+import LegalPage from "../components/legal/LegalPage.astro";
+import { LEGAL, LIEN_RESERVATION, nomEnPhrase, SITE } from "../data/site";
+
+// The form's mail follows the contact address only when it is a lefablab.fr one, as public/contact.php recipient() decides.
+const destinataire = /@lefablab\.fr$/i.test(SITE.email) ? SITE.email : "maker@lefablab.fr";
+// The newsletter link is editable: Mailchimp is named only while it leads there.
+const mailchimp =
+  !!SITE.newsletter && /(^|\.)(eepurl\.com|list-manage\.com|mailchimp\.com)$/.test(new URL(SITE.newsletter).hostname);
+---
+
+<LegalPage
+  title="Confidentialité"
+  description={`Ce que le site ${nomEnPhrase(SITE.nom, true)} fait de vos données : qui les reçoit, pourquoi, combien de temps, et vos droits.`}
+  chapo="Le site ne dépose aucun traceur soumis à consentement et ne charge aucune ressource extérieure : ni statistiques, ni publicité, ni police ou vidéo hébergée ailleurs."
+>
+  <h2>Responsable</h2>
+  <p>
+    L’association {SITE.structure}, qui gère {nomEnPhrase(SITE.nom)}, dont le siège est au {LEGAL.siege}. Pour toute
+    question sur vos données : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+  </p>
+
+  <h2>Formulaire de contact et inscriptions aux ateliers</h2>
+  <ul>
+    <li>
+      Données : ce que vous écrivez (nom, prénom, e-mail, téléphone, sujet, message) et, pour une inscription, l’atelier
+      choisi. Seuls les champs sans la mention « facultatif » sont nécessaires pour vous répondre.
+    </li>
+    <li>
+      Pourquoi : vous répondre, organiser votre inscription, vous prévenir si une place se libère quand vous demandez la
+      liste d’attente d’un atelier complet, ou préparer un devis.
+    </li>
+    <li>
+      Base légale : votre demande, quand elle prépare une inscription ou un devis (article 6.1.b du RGPD) ; sinon,
+      l’intérêt légitime de l’association à vous répondre (article 6.1.f).
+    </li>
+    <li>
+      Destinataires : le site envoie le tout en un seul e-mail à l’adresse {destinataire} et n’en garde rien. Cette
+      messagerie est hébergée par Google (Google Workspace) ; elle est relevée par les personnes de l’association
+      chargées de vous répondre.
+    </li>
+    <li>
+      Durée : le temps de traiter votre demande ou votre inscription ; pour une liste d’attente, jusqu’à l’atelier.
+    </li>
+  </ul>
+  <p>
+    Pour limiter les abus, le serveur compte les envois de la dernière heure par adresse IP. Il n’écrit pas l’adresse
+    telle quelle, seulement une empreinte calculée avec une clé secrète (HMAC-SHA-256) et l’heure des envois ; chaque
+    envoi efface les compteurs de plus d’une heure (intérêt légitime de l’association à protéger son formulaire et sa
+    messagerie, article 6.1.f du RGPD).
+  </p>
+
+  <h2>Journaux du serveur</h2>
+  <p>Comme tout serveur web, celui qui héberge le site note chaque page demandée dans un journal technique.</p>
+  <ul>
+    <li>Données : adresse IP, date et heure, adresse de la page, page d’origine et navigateur utilisé.</li>
+    <li>
+      Dans l’espace de réservation et l’éditeur du site, le journal ne note ni la page d’origine, ni ce qui suit le « ?
+      » d’une adresse (lien reçu par e-mail, nom recherché par l’équipe). Ailleurs sur le site, quand une demande
+      échoue, le journal des erreurs note l’adresse entière et la page d’origine de cette demande. Pendant une panne, le
+      serveur d’entrée peut noter l’adresse entière de toute demande, ces espaces compris.
+    </li>
+    <li>Pourquoi : la sécurité du site et le diagnostic des pannes.</li>
+    <li>Base légale : l’intérêt légitime de l’association à protéger son site (article 6.1.f du RGPD).</li>
+    <li>Destinataires : l’hébergeur du site, qui administre le serveur ; ces journaux ne sont pas publiés.</li>
+    <li>Durée : six mois pour les journaux du site, puis ils sont effacés.</li>
+  </ul>
+
+  <h2>Ce que garde votre navigateur</h2>
+  <p>
+    Si l’envoi d’un formulaire échoue, votre navigateur garde ce que vous avez tapé le temps de l’onglet (stockage de
+    session), pour vous éviter de tout réécrire ; il l’oublie après un envoi réussi. Une annonce affichée en fenêtre est
+    mémorisée de la même façon pour ne s’ouvrir qu’une fois. Ces informations restent sur votre appareil, ne sont pas
+    envoyées au site et ne demandent pas votre consentement.
+  </p>
+
+  {SITE.newsletter ? (
+    <>
+      <h2>Lettre d’information</h2>
+      {mailchimp ? (
+        <ul>
+          <li>
+            Données : votre adresse e-mail et, si vous les donnez, vos prénom et nom, saisis sur le formulaire
+            d’inscription de Mailchimp, le service qui envoie la lettre pour l’association.
+          </li>
+          <li>Pourquoi : vous envoyer la lettre d’information de l’association.</li>
+          <li>
+            Base légale : votre consentement (article 6.1.a du RGPD), que vous retirez à tout moment par le lien de
+            désinscription de chaque lettre.
+          </li>
+          <li>
+            Destinataires : l’association et Mailchimp (société américaine Intuit), qui traite ces données aux
+            États-Unis.
+          </li>
+          <li>Durée : jusqu’à votre désinscription.</li>
+        </ul>
+      ) : (
+        <p>
+          L’inscription se fait sur le site du service qui envoie la lettre pour l’association, selon sa propre
+          politique de confidentialité ; vous pouvez vous désinscrire à tout moment.
+        </p>
+      )}
+    </>
+  ) : null}
+
+  <h2>Inscriptions à l’atelier réparation</h2>
+  <p>Ces inscriptions passent aujourd’hui par un formulaire Google (Google Forms), et non par le site.</p>
+  <ul>
+    <li>
+      Données : vos coordonnées (nom, prénom, e-mail, téléphone, code postal et, si vous la donnez, votre adresse
+      postale), si vous êtes membre du FabLab, et la description de l’objet à réparer et de sa panne.
+    </li>
+    <li>Pourquoi : préparer l’atelier et vous confirmer votre place.</li>
+    <li>Base légale : votre demande d’inscription (article 6.1.b du RGPD).</li>
+    <li>
+      Destinataires : les organisateurs de l’atelier, et Google, qui enregistre les réponses et peut les traiter aux
+      États-Unis.
+    </li>
+    <li>Durée : le temps d’organiser l’atelier.</li>
+  </ul>
+
+  {/* Same facts as editeur/lib/resa/membres.php (OUBLI: three years, to be confirmed by the bureau). */}
+  <h2>Réservation des machines, des formations et des ateliers</h2>
+  <p>
+    Les machines, et les séances qui le demandent, se réservent dans{" "}
+    <a href={LIEN_RESERVATION}>l’espace de réservation</a>, avec un compte personnel. C’est un outil du FabLab lui-même,
+    installé sur le serveur du site.
+  </p>
+  <ul>
+    <li>
+      Données : vos nom, prénom et adresse e-mail, votre téléphone si vous le donnez, la date de fin de votre adhésion,
+      votre structure si vous venez pour elle, les formations validées par l’équipe, vos réservations de machines, vos
+      inscriptions, vos places en liste d’attente, vos présences, les montants réglés au FabLab et vos forfaits
+      d’heures. Le mot de passe n’est gardé que sous forme d’empreinte. Aucun paiement ne se fait en ligne et aucune
+      donnée bancaire n’est demandée.
+    </li>
+    <li>
+      Pourquoi : attribuer les créneaux et les places, tenir la liste d’attente, n’ouvrir une machine qu’aux adhérents
+      formés à son usage, suivre ce qui reste à régler et vous prévenir par e-mail de ce qui change.
+    </li>
+    <li>Base légale : la réservation ou l’inscription que vous faites (article 6.1.b du RGPD).</li>
+    <li>
+      Destinataires : les personnes de l’équipe du FabLab dont le compte donne accès aux réservations. Les autres
+      membres et les visiteurs du site voient les créneaux pris et le nombre de places, jamais de nom. Les e-mails
+      partent de la messagerie de l’association, hébergée par Google ; le journal d’envoi du serveur garde l’adresse du
+      destinataire.
+    </li>
+    <li>
+      Fin d’adhésion : l’équipe la relève dans la liste des adhésions prises sur HelloAsso. Si vous n’avez pas encore de
+      compte, le serveur garde votre nom, votre e-mail et cette date pour la retrouver le jour où vous en ouvrez un.
+      Sans compte, ces trois informations sont effacées trois ans après la fin de l’adhésion.
+    </li>
+    <li>
+      Durée : trois ans après votre dernière activité (connexion, réservation ou fin d’adhésion), puis votre compte et
+      son historique sont effacés. Un compte sans adhésion, dont le mot de passe n’a jamais été choisi, est effacé au
+      bout d’un mois.
+    </li>
+    <li>
+      Après l’effacement d’un compte : les montants déjà réglés restent, sans votre nom, pour les comptes de
+      l’association. Les réservations font partie des sauvegardes de la nuit, gardées trente jours : ce qui est effacé
+      disparaît de la dernière au bout de ce délai.
+    </li>
+    <li>
+      Vos droits : dans votre compte, vous téléchargez vos données, vous corrigez vos nom, prénom et téléphone, et vous
+      supprimez votre compte avec son historique. S’il reste une réservation à régler, l’équipe la solde d’abord avec
+      vous ; c’est elle aussi qui change votre adresse e-mail.
+    </li>
+  </ul>
+  <p>
+    L’espace de réservation dépose un cookie de session, <code>lefablab_membre</code>, quand on ouvre une page de
+    connexion, de création de compte ou de mot de passe ; consulter les machines et les séances n’en dépose pas. Il ne
+    contient qu’un identifiant tiré au hasard, n’est envoyé qu’à ces pages (<code>/reserver/</code>) et disparaît à la
+    fermeture du navigateur. Indispensable à la connexion et à la protection des formulaires, il ne demande pas de
+    consentement. La session se ferme à la déconnexion ou après douze heures sans activité.
+  </p>
+  <p>
+    Une connexion réussie dépose aussi un cookie <code>lefablab_appareil</code>, gardé un an, même après la déconnexion,
+    et envoyé lui aussi aux seules pages de réservation. Il ne contient que l’heure de la connexion et une signature,
+    sans votre nom ni votre e-mail. Il permet de reconnaître un appareil où vous vous êtes déjà connecté, pour que les
+    essais de mot de passe d’un inconnu ne bloquent pas votre compte. Lié à la sécurité de la connexion, il ne demande
+    pas non plus de consentement.
+  </p>
+  <p>
+    Pour limiter les essais de mot de passe et les demandes en rafale, le serveur les compte par adresse e-mail (ou par
+    appareil reconnu), par adresse IP et, une fois connecté, par compte. Il n’en garde qu’une empreinte calculée avec
+    une clé secrète (HMAC-SHA-256), pendant une heure (intérêt légitime de l’association à protéger les comptes, article
+    6.1.f du RGPD).
+  </p>
+
+  <h2>Adhésion, dons et inscriptions par HelloAsso</h2>
+  <p>
+    L’adhésion, les dons et l’inscription à certains ateliers passent par HelloAsso, plateforme française de paiement
+    pour les associations, qui applique aussi sa propre politique de confidentialité.
+  </p>
+  <ul>
+    <li>Données : vos coordonnées et vos réponses au formulaire choisi ; le paiement se fait chez HelloAsso.</li>
+    <li>Pourquoi : enregistrer votre adhésion, votre don ou votre place.</li>
+    <li>Base légale : l’adhésion, le don ou l’inscription que vous faites (article 6.1.b du RGPD).</li>
+    <li>Destinataires : l’association et HelloAsso.</li>
+    <li>Durée : le temps de votre adhésion ou de l’atelier, puis celui des obligations comptables de l’association.</li>
+  </ul>
+
+  <h2>Ateliers réservés chez un partenaire</h2>
+  <p>
+    Certains ateliers, organisés avec un partenaire, se réservent et se paient sur le site de ce partenaire, indiqué sur
+    la page de l’atelier. Il y recueille vos données pour son propre compte, selon sa propre politique de
+    confidentialité ; le site du FabLab ne fait qu’y renvoyer.
+  </p>
+
+  <h2>Comptes de l’équipe (éditeur du site et réservations)</h2>
+  <p>
+    Les membres du bureau et de l’équipe qui modifient le site ou gèrent les réservations se connectent avec un compte
+    propre, ouvert sur invitation. Le compte garde un identifiant, un nom, un rôle, sa date de création et une empreinte
+    du mot de passe, jamais le mot de passe lui-même ; il est effacé dès qu’un administrateur le retire, puis des
+    sauvegardes au bout de trente jours. Chaque enregistrement dans l’éditeur du site est noté dans un journal (date,
+    heure, nom du compte, fichiers modifiés) gardé six mois, pour savoir qui a modifié quoi. Pour revenir en arrière
+    après une erreur, le serveur garde aussi des copies des textes du site : soixante au plus, pendant six mois au plus.
+    Une fiche, une image ou un PDF supprimé, ou remplacé par un autre, reste trente jours dans une corbeille du serveur,
+    jamais publiée. Chaque nuit, il fait enfin une sauvegarde de tout le contenu du site, journal compris, et des
+    comptes de l’éditeur ; chaque sauvegarde est gardée trente jours. Ces données servent à la sécurité de l’éditeur
+    (intérêt légitime de l’association, article 6.1.f du RGPD) et restent chez l’hébergeur du site (voir les{" "}
+    <a href="/mentions-legales/">mentions légales</a>), hors du site public.
+  </p>
+  <p>
+    Dans les réservations, le nom du compte est noté avec chaque formation validée, chaque réservation prise pour un
+    membre et chaque forfait ajouté, et gardé aussi longtemps que ces données.
+  </p>
+  <p>
+    L’éditeur dépose un cookie de session, <code>lefablab_editeur</code>, quand on ouvre sa page de connexion ou un lien
+    d’invitation. Il ne contient qu’un identifiant tiré au hasard, n’est envoyé qu’aux pages de l’éditeur (
+    <code>/admin/</code>) et disparaît à la fermeture du navigateur. Indispensable à la connexion et à la protection des
+    formulaires de l’éditeur, il ne demande pas de consentement. La session se ferme à la déconnexion ou après deux
+    heures sans activité.
+  </p>
+  <p>
+    Une connexion réussie dépose aussi un cookie <code>lefablab_appareil</code>, gardé un an, même après la déconnexion.
+    Il ne contient que l’heure de la connexion et une signature, sans le nom du compte, et n’est envoyé lui aussi qu’aux
+    pages de l’éditeur. Il permet au serveur de reconnaître un appareil où le compte s’est déjà connecté, pour que les
+    essais de mot de passe d’un inconnu ne bloquent pas son titulaire. Lié à la sécurité de la connexion, il ne demande
+    pas non plus de consentement.
+  </p>
+  <p>
+    Pour limiter les essais de mot de passe, les échecs sont comptés pendant un quart d’heure par identifiant (ou par
+    appareil reconnu) et par adresse IP : le serveur n’en garde qu’une empreinte, avec l’heure des échecs, et efface les
+    compteurs périmés au fil des connexions suivantes. Le navigateur du membre garde enfin, sur son appareil et même
+    après la déconnexion, les modifications non publiées des pages et des fiches, et quelques préférences d’affichage de
+    l’éditeur (présentation des listes, largeur des panneaux).
+  </p>
+
+  <h2>Transferts hors de l’Union européenne</h2>
+  <p>
+    Le site, ses journaux, l’éditeur, les réservations et leurs sauvegardes restent chez l’hébergeur du site, indiqué
+    dans les mentions légales. Google, qui héberge la messagerie de l’association et le formulaire de l’atelier
+    réparation, peut traiter vos données aux États-Unis
+    {mailchimp ? ", comme Mailchimp pour la lettre d’information" : ""}. Ces transferts s’appuient sur le cadre de
+    protection des données UE–États-Unis (Data Privacy Framework), reconnu par la Commission européenne le 10 juillet
+    2023 et auquel {mailchimp ? "ces deux sociétés adhèrent" : "Google adhère"}.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement,
+    et vous opposer à un traitement fondé sur l’intérêt légitime de l’association. Vous pouvez recevoir dans un format
+    courant les données que vous avez fournies pour une inscription, une adhésion ou la lettre d’information
+    (portabilité), retirer à tout moment votre consentement à la lettre d’information et donner des directives sur le
+    sort de vos données après votre décès. Écrivez à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : l’association
+    vous répond dans le délai d’un mois prévu par le RGPD.
+  </p>
+  <p>
+    Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la{" "}
+    <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>, l’autorité française de protection des données.
+  </p>
+</LegalPage>

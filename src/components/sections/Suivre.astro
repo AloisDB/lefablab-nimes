@@ -1,0 +1,45 @@
+---
+// The networks and the newsletter, with what it holds (reglages/site.json): the last lines of the contact page.
+import { Tete } from "../../blocs/communs";
+import { LIENS_RESEAUX, SITE } from "../../data/site";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { nom: id, surtitre, titre } = Astro.props;
+---
+
+{LIENS_RESEAUX.length || SITE.newsletter ? (
+  <section class="bande fond-lilas" id={id} aria-labelledby={`${id}-titre`}>
+    <div class="wrap">
+      <Tete id={id} surtitre={surtitre} titre={titre} />
+      <div class="suivre">
+        {LIENS_RESEAUX.length ? (
+          <div>
+            <h3>Les réseaux sociaux</h3>
+            <ul class="suivre__reseaux" role="list">
+              {LIENS_RESEAUX.map((r) => (
+                <li>
+                  <a class="btn btn--secondaire" href={r.url} rel="noopener">
+                    {r.nom}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {SITE.newsletter ? (
+          <div>
+            <h3>La newsletter</h3>
+            {SITE.newsletterTexte ? <p>{SITE.newsletterTexte}</p> : null}
+            <a class="btn" href={SITE.newsletter} rel="noopener">
+              S'inscrire à la newsletter
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  </section>
+) : null}

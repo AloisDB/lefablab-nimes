@@ -1,0 +1,16 @@
+{
+  "nom": "Plotter de découpe vinyle et presse à chaud",
+  "pole": "numerique",
+  "espace": "flocage",
+  "resume": "Découpe de vinyle pour les stickers et le flocage, puis transfert à la presse à chaud sur t-shirts et textiles.",
+  "description": "Des lycéens en mini-entreprise s'en sont servis pour floquer des t-shirts.",
+  "caracteristiques": [
+    {
+      "libelle": "Usages",
+      "valeur": "stickers, flocage textile"
+    }
+  ],
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 70
+}

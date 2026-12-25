@@ -1,0 +1,16 @@
+{
+  "nom": "Électronique et réparation",
+  "pole": "reparation",
+  "espace": "electronique",
+  "resume": "Microscope numérique et poste de soudure pour l'électronique, la robotique et l'atelier réparation du samedi.",
+  "description": "L'atelier réparation, animé par un enseignant en électronique, accueille les appareils électriques et les ordinateurs, en participation libre et sur inscription.",
+  "caracteristiques": [
+    {
+      "libelle": "Équipement",
+      "valeur": "microscope numérique, poste de soudure"
+    }
+  ],
+  "habilitation": false,
+  "aConfirmer": false,
+  "ordre": 120
+}

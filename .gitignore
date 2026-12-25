@@ -1,0 +1,41 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.DS_Store
+.env
+.env.*
+
+# Données personnelles internes : ne jamais versionner ni publier
+_interne/
+
+# Réglages locaux de Claude Code (plugins installés pour ce poste) et artefacts
+.claude/settings.local.json
+.tmptest/
+
+# Livrables fabriqués par deploy/deploy.sh --zip (refaits à la demande)
+livraison/*.zip
+# Carte du projet à envoyer, exportée de floorplan/ (node floorplan/serve.mjs --export livraison/plan-du-site.html)
+livraison/plan-du-site.html
+
+# Interface de l'éditeur du site, recopiée de node_modules par scripts/vendor-editeur.sh
+editeur/public/interface/
+# Éditeur de pages, fabriqué depuis src/editeur-pages par le même script
+editeur/public/pages/
+# Charte du site (couleurs, polices, logo) recopiée pour les pages de réservation, par le même script
+editeur/membres/charte/
+# Comptes, sessions et essais de l'éditeur lancé sur ce poste (npm run editeur), réglages propres à un serveur
+editeur/.local/
+editeur/config.local.php
+
+# Fichiers d'échange d'une session locale de l'éditeur (demande de publication, journal, résultat)
+contenu/.a-publier
+contenu/.journal
+contenu/.publication.json
+# Images et PDF supprimés ou remplacés (gardés 30 jours) et vignettes de la médiathèque (editeur/lib/depot.php)
+contenu/.corbeille/
+contenu/.vignettes/
+
+# Démonstration en ligne, assemblée par demo/construire.mjs
+demo/.sortie/

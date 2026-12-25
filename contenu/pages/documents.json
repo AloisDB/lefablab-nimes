@@ -1,0 +1,34 @@
+{
+  "root": {
+    "props": {
+      "titre": "Documents",
+      "description": "Les documents publics du FabLab de Nîmes, à lire dans le navigateur."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Documents",
+        "titre": "Documents publics",
+        "chapo": "Règlement intérieur, statuts, portfolio et communiqués de l'association, à lire dans le navigateur.",
+        "complement": "aucun",
+        "boutons": [],
+        "alt": "",
+        "cote": "",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "documents",
+        "section": "documents-liste",
+        "surtitre": "À lire en ligne",
+        "titre": "Les documents de l'association"
+      }
+    }
+  ],
+  "zones": {}
+}

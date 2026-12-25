@@ -1,0 +1,23 @@
+{
+  "nom": "Scanner 3D",
+  "pole": "numerique",
+  "espace": "autres",
+  "modele": "Shining 3D EinScan Pro 2X Plus",
+  "resume": "Numérisation en 3D d'objets et de pièces, sur trépied ou avec un plateau tournant.",
+  "photo": "medias/scanner-3d-einscan.jpg",
+  "alt": "Le scanner 3D EinScan sur son trépied, à côté du plateau tournant",
+  "caracteristiques": [
+    {
+      "libelle": "Précision",
+      "valeur": "jusqu'à 0,04 mm"
+    },
+    {
+      "libelle": "Accessoires",
+      "valeur": "trépied, plateau tournant"
+    }
+  ],
+  "tarif": "Sur devis",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 50
+}

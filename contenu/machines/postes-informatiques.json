@@ -1,0 +1,16 @@
+{
+  "nom": "Postes informatiques et logiciels",
+  "pole": "numerique",
+  "espace": "autres",
+  "resume": "Des postes pour préparer ses fichiers : modélisation 3D, dessin 2D, photogrammétrie, découpe laser et usinage.",
+  "description": "Les logiciels sont enseignés lors des initiations. L'installation de logiciels personnels sur les postes n'est pas permise (règlement intérieur).",
+  "caracteristiques": [
+    {
+      "libelle": "Logiciels enseignés",
+      "valeur": "Fusion 360, Inkscape, Blender, Meshroom, Lightburn"
+    }
+  ],
+  "habilitation": false,
+  "aConfirmer": false,
+  "ordre": 130
+}

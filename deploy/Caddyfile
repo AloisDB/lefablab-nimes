@@ -1,0 +1,25 @@
+# Le FabLab de Nîmes — Caddy frontal (TLS automatique).
+# Caddy termine le HTTPS et relaie tout vers le back-end nginx (serveur/nginx-lefablab.conf), qui sert le site
+# statique, l'éditeur /admin/, les réservations /reserver/ et le formulaire /contact.php, et pose les en-têtes de
+# sécurité.
+# Ces deux blocs REMPLACENT les blocs lefablab.fr et www.lefablab.fr qui relaient aujourd'hui vers WordPress (Caddy
+# refuse une même adresse deux fois) : garder les anciens en commentaire pour revenir en arrière (LISEZMOI.txt,
+# « Bascule »). À adapter : ADRESSE_DU_BACKEND, une fois, l'adresse du serveur nginx vue de Caddy (ip -4 addr sur
+# le back-end). Ne pas toucher aux MX du domaine.
+
+lefablab.fr {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+		-X-Powered-By
+	}
+	reverse_proxy ADRESSE_DU_BACKEND:8080 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+# Adresse secondaire → adresse canonique
+www.lefablab.fr {
+	redir https://lefablab.fr{uri} permanent
+}

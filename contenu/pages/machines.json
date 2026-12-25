@@ -1,0 +1,109 @@
+{
+  "root": {
+    "props": {
+      "titre": "Notre atelier partagé",
+      "description": "Les espaces et les machines du FabLab de Nîmes : bois, métal, impression 3D, découpe laser, flocage, électronique. Fonctionnement, tarifs et réservation."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Atelier partagé",
+        "titre": "Notre atelier partagé",
+        "chapo": "Donnez vie à vos idées et fabriquez vous-même ce que vous imaginez, que ce soit pour vous amuser ou développer votre activité.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "Réserver une machine",
+            "lien": "/reserver/",
+            "style": "principal"
+          },
+          {
+            "texte": "Voir les tarifs",
+            "lien": "#tarifs-titre",
+            "style": "secondaire"
+          }
+        ],
+        "alt": "Un taureau, un crocodile et un flamant découpés au laser, devant l’atelier",
+        "cote": "Découpe laser : 1600 × 945 mm",
+        "fond": "papier",
+        "photo": "medias/animaux-decoupe-laser.jpg"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "atelier",
+        "surtitre": "",
+        "titre": "400 m² d'atelier",
+        "texte": "<p>Le FabLab de Nîmes, c'est 400 m² d'atelier répartis en 8 espaces, dont :</p><ul><li>un atelier bois</li><li>un atelier métal</li><li>un parc d'imprimantes 3D</li><li>un espace de découpe laser</li><li>un espace micro-électronique et robotique</li><li>un espace de formation modulable</li><li>un espace flocage et personnalisation de T-shirts</li></ul><p>Chaque espace dispose de machines récentes et professionnelles, entretenues par notre équipe de salariés et de bénévoles, afin d'offrir, selon les espaces, des temps de fabrication sécurisés et efficaces.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "espace-machines",
+        "titre": "Espace machines : réservé aux adhérents formés",
+        "texte": "<p>Les machines des espaces qui portent un bouton « Réserver » se réservent en ligne, une fois l'adhésion prise et la formation à la machine validée. Quelques-unes ne sont pas encore ouvertes à la réservation : <a href=\"/contact/\">contactez-nous</a>. Une machine ou une séance complète ne peut plus être réservée.</p>",
+        "boutons": [
+          {
+            "texte": "Réserver une machine",
+            "lien": "/reserver/",
+            "style": "principal"
+          },
+          {
+            "texte": "Voir les prochaines initiations",
+            "lien": "/agenda/?type=initiation",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "catalogue",
+        "section": "machines-catalogue",
+        "surtitre": "Espace par espace",
+        "titre": "Les espaces et leurs machines"
+      }
+    },
+    {
+      "type": "TableauTarifs",
+      "props": {
+        "id": "tarifs",
+        "surtitre": "Tarifs",
+        "titre": "Tarifs des machines",
+        "fond": "sable",
+        "texte": "<p>Les initiations aux machines et aux logiciels sont gratuites et réservées aux membres. Vous venez avec vos matériaux ; le filament et la résine des imprimantes 3D sont compris dans le tarif. Pour les autres équipements, <a href=\"/contact/?sujet=machine\">contactez-nous</a>.</p>"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "premiere-fois",
+        "titre": "Première fois au FabLab ?",
+        "texte": "<p>L'accès aux machines passe par trois étapes : la visite découverte, l'adhésion, puis l'initiation de chaque machine.</p>",
+        "boutons": [
+          {
+            "texte": "Devenir membre",
+            "lien": "/adherer/",
+            "style": "principal"
+          },
+          {
+            "texte": "Prévoir une visite",
+            "lien": "/contact/?sujet=visite",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    }
+  ],
+  "zones": {}
+}

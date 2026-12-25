@@ -1,0 +1,19 @@
+---
+// The FabLab's logo, horizontal version of the « Charte graphique » of July 2025: its beige letters need the purple
+// ground (header and footer), as on the cover of the charte. Exact outlines of the PDF, inlined (no request).
+import LogoSvg from "../../assets/logo-fablab.svg";
+
+interface Props {
+  class?: string;
+}
+const { class: classe = "" } = Astro.props;
+---
+
+<LogoSvg class:list={["logo", classe]} role="img" aria-label="Le FabLab de Nîmes" />
+
+<style>
+  .logo {
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+// « Notre atelier partagé »: each space of the workshop (reglages/espaces.json) with its rules, the training it takes,
+// who looks after it and the button to its place in the booking pages, then its machines (Fiches et réglages › Machines).
+import { Tete } from "../../blocs/communs";
+import { donneesSite } from "../../blocs/donnees-site";
+import { ESPACES_ATELIER } from "../../data/espaces";
+import { CarteMachine } from "../ui/CarteMachine";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const { machines } = await donneesSite();
+const connus = new Set(ESPACES_ATELIER.map((e) => e.id));
+// A machine of a space left out of the list is shown last, never lost.
+const orphelines = machines.filter((m) => !connus.has(m.espace));
+const espaces = ESPACES_ATELIER.map((e, i, tous) => ({
+  ...e,
+  machines: [...machines.filter((m) => m.espace === e.id), ...(i === tous.length - 1 ? orphelines : [])],
+}));
+const id = "machines-catalogue";
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    <nav class="espaces__acces" aria-label="Espaces de l'atelier">
+      <ul role="list">
+        {espaces.map((e) => (
+          <li>
+            <a class="puce" href={`#espace-${e.id}`}>
+              {e.nom}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {espaces.map((e) => (
+      <section class="espace" id={`espace-${e.id}`} aria-labelledby={`espace-${e.id}-titre`}>
+        <div class="espace__fiche">
+          <h3 id={`espace-${e.id}-titre`} class="espace__titre">
+            {e.nom}
+          </h3>
+          {e.texte ? <p>{e.texte}</p> : null}
+          {e.fonctionnement.length || e.formation || e.referents ? (
+            <dl class="espace__regles">
+              {e.fonctionnement.length ? (
+                <div>
+                  <dt>Fonctionnement</dt>
+                  {e.fonctionnement.map((r) => (
+                    <dd>{r}</dd>
+                  ))}
+                </div>
+              ) : null}
+              {e.formation ? (
+                <div>
+                  <dt>Formation demandée</dt>
+                  <dd>{e.formation}</dd>
+                </div>
+              ) : null}
+              {e.referents ? (
+                <div>
+                  <dt>Référents</dt>
+                  <dd>{e.referents}</dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
+          {e.lien ? (
+            <a class="btn" href={e.lien}>
+              Réserver<span class="visually-hidden"> : {e.nom}</span>
+            </a>
+          ) : null}
+        </div>
+        {e.machines.length ? (
+          <ul class="machines espace__machines" role="list">
+            {e.machines.map((m) => (
+              <li data-reveal>
+                <CarteMachine
+                  m={m}
+                  titre="h4"
+                  sizes="(max-width: 699px) 92vw, (max-width: 999px) 46vw, (max-width: 1039px) 56vw, 28vw"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="seances__vide">Les machines de cet espace seront présentées ici.</p>
+        )}
+      </section>
+    ))}
+  </div>
+</section>

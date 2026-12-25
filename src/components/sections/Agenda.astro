@@ -1,0 +1,128 @@
+---
+// Agenda section: every session to come, grouped by month under sticky headings, with filters by pole, audience
+// and type and a « places disponibles » switch. The filters are buttons (aria-pressed) kept in the URL
+// (?pole=…&public=…&type=…&places=oui) and the count of what is shown is announced (src/lib/filtres.ts).
+import { Tete } from "../../blocs/communs";
+import { donneesSite } from "../../blocs/donnees-site";
+import { libelleMois } from "../../lib/dates";
+import { POLE_LABEL, POLES, PUBLIC_LABEL, PUBLICS } from "../../lib/contenu";
+import { TYPE_LABEL, type TypeEvenement } from "../../lib/evenements";
+import { LigneSeance, placesOuvertes } from "../ui/LigneSeance";
+import { Picto } from "../ui/PastillePole";
+
+interface Props {
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const { aVenir } = await donneesSite();
+
+const mois: { cle: string; libelle: string; seances: typeof aVenir }[] = [];
+for (const s of aVenir) {
+  const cle = s.date.slice(0, 7);
+  const dernier = mois.at(-1);
+  if (dernier?.cle === cle) dernier.seances.push(s);
+  else mois.push({ cle, libelle: libelleMois(s.date), seances: [s] });
+}
+// Only the filters that would change something.
+const poles = POLES.filter((p) => aVenir.some((s) => s.pole === p));
+const publics = PUBLICS.filter((p) => p !== "tous" && aVenir.some((s) => s.public === p));
+const types = (Object.keys(TYPE_LABEL) as TypeEvenement[]).filter((t) => aVenir.some((s) => s.type === t));
+const ouvertes = aVenir.filter(placesOuvertes).length;
+// A session booked with an account may fill up after the build: the switch is then of use too.
+const filtrerPlaces = ouvertes > 0 && aVenir.some((s) => s.reservation || !placesOuvertes(s));
+const groupes = [
+  {
+    cle: "pole",
+    titre: "Pôle",
+    choix: poles.length > 1 ? poles.map((p) => ({ valeur: p, libelle: POLE_LABEL[p], pole: p })) : [],
+  },
+  {
+    cle: "public",
+    titre: "Public",
+    choix: publics.map((p) => ({ valeur: p, libelle: PUBLIC_LABEL[p], pole: undefined })),
+  },
+  {
+    cle: "type",
+    titre: "Format",
+    choix: types.length > 1 ? types.map((t) => ({ valeur: t, libelle: TYPE_LABEL[t], pole: undefined })) : [],
+  },
+].filter((g) => g.choix.length);
+const id = "agenda";
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    {aVenir.length ? (
+      <div class="agenda" data-filtres>
+        <div class="filtres">
+          {groupes.map((g) => (
+            <div class="filtres__groupe" role="group" aria-labelledby={`filtre-${g.cle}`}>
+              <span id={`filtre-${g.cle}`} class="filtres__titre mono">
+                {g.titre}
+              </span>
+              {g.choix.map((c) => (
+                <button
+                  type="button"
+                  class={c.pole ? `puce pole-${c.pole}` : "puce"}
+                  aria-pressed="false"
+                  data-filtre={g.cle}
+                  data-valeur={c.valeur}
+                >
+                  {c.pole ? <Picto pole={c.pole} /> : null}
+                  {c.libelle}
+                </button>
+              ))}
+            </div>
+          ))}
+          <div class="filtres__pied">
+            {filtrerPlaces ? (
+              <button
+                type="button"
+                class="puce puce--interrupteur"
+                aria-pressed="false"
+                data-filtre="places"
+                data-valeur="oui"
+              >
+                Places disponibles seulement
+              </button>
+            ) : null}
+            <p
+              class="filtres__compte"
+              aria-live="polite"
+              data-compte
+              data-aucun="Aucun rendez-vous à venir"
+              data-singulier="rendez-vous à venir"
+              data-pluriel="rendez-vous à venir"
+            >
+              {aVenir.length} rendez-vous à venir
+            </p>
+          </div>
+        </div>
+        {mois.map((m) => (
+          <section class="agenda__mois" aria-labelledby={`mois-${m.cle}`} data-groupe>
+            <h3 id={`mois-${m.cle}`} class="agenda__libelle">
+              {m.libelle}
+            </h3>
+            <ol class="seances" role="list">
+              {m.seances.map((s) => (
+                <LigneSeance s={s} titre="h4" />
+              ))}
+            </ol>
+          </section>
+        ))}
+        <div class="filtres__vide" data-vide hidden>
+          <p>Aucun rendez-vous ne correspond à ces filtres.</p>
+          <button type="button" class="btn btn--secondaire" data-tout>
+            Voir tout l'agenda
+          </button>
+        </div>
+      </div>
+    ) : (
+      <p class="seances__vide">
+        Pas de nouveau rendez-vous annoncé pour l'instant : l'agenda se remplit au fil de la saison.
+      </p>
+    )}
+  </div>
+</section>

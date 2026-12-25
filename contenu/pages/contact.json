@@ -1,0 +1,73 @@
+{
+  "root": {
+    "props": {
+      "titre": "Contact",
+      "description": "Écrire au FabLab de Nîmes, l'appeler ou venir : horaires, adresse, accès en bus."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Contact",
+        "titre": "Nos contacts, nos coordonnées et notre équipe",
+        "chapo": "Un mail, un coup de téléphone ou simplement une visite pendant nos horaires d'ouverture : tous les moyens sont bons pour nous contacter. N'hésitez pas à venir nous rencontrer, nous vous accueillerons avec plaisir !",
+        "complement": "aucun",
+        "boutons": [],
+        "alt": "",
+        "cote": "",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "formulaire",
+        "section": "contact-formulaire",
+        "surtitre": "Nous écrire",
+        "titre": "Envoyer un message"
+      }
+    },
+    {
+      "type": "HorairesAcces",
+      "props": {
+        "id": "horaires",
+        "surtitre": "Venir au FabLab",
+        "titre": "Horaires et accès",
+        "texte": "<p>En bus : la ligne 7 de Tango (Valmy – Arènes – Gare Feuchères – Marronniers – Georges Besse 3 – Costières – Ville active) s’arrête à Georges Besse 3. Horaires et plan du réseau sur <a href=\"https://www.tangobus.fr/\">tangobus.fr</a>.</p>",
+        "fond": "sable"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "engagee",
+        "surtitre": "",
+        "titre": "Une équipe variée et engagée",
+        "texte": "<p>Le Fablab, c'est surtout du concret : un lieu avec une adresse postale, une adresse e-mail et un numéro de téléphone.</p><p>Derrière ce beau projet, c'est aussi une équipe variée et engagée, composée de plus de 30 bénévoles impliqués dans l'association, de 2 salariés et de 2 volontaires en service civique.</p><p>Chaque année, plus de 50 stagiaires passent également par le Fablab, de la classe de 4ᵉ jusqu'au niveau master, faisant du Fablab un véritable lieu d'apprentissage, de transmission et d'expérimentation.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "equipe",
+        "section": "equipe",
+        "surtitre": "",
+        "titre": ""
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "suivre",
+        "section": "suivre",
+        "surtitre": "",
+        "titre": ""
+      }
+    }
+  ],
+  "zones": {}
+}

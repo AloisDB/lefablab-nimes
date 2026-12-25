@@ -1,0 +1,74 @@
+/* The strip at the top of every page, and the two doors of /demo/. Colours and fonts: the site's tokens. */
+.demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--bleu-ciel); /* not the yellow of the site's own announcements */
+  color: var(--encre);
+  font-family: var(--font-texte);
+  font-size: 1rem;
+}
+.demo p,
+.demo ul {
+  margin: 0;
+}
+.demo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.demo a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.demo a:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+@media print {
+  .demo {
+    display: none;
+  }
+}
+/* /demo/ */
+.portes {
+  display: grid;
+  gap: var(--space-5);
+}
+.portes section {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 2px solid var(--violet);
+  border-radius: var(--rayon);
+  background: var(--blanc-papier);
+}
+.portes section:first-child {
+  background: var(--lilas);
+}
+@media (min-width: 48rem) {
+  .portes {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+.demo-liste {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.demo-licence {
+  color: var(--texte-doux);
+  font-size: 1rem;
+}
+[data-etat] {
+  overflow-wrap: anywhere;
+}

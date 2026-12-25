@@ -1,0 +1,350 @@
+/* Page editor: Puck without its outside font (no request leaves the server), and the site's own look for the blocks.
+   The site's styles sit in a layer so that Puck's interface, unlayered, always wins where both apply. */
+@import "@puckeditor/core/no-external.css";
+@import "../styles/global.css" layer(site);
+@import "../blocs/blocs.css" layer(site);
+@import "../blocs/espaces.css" layer(site);
+
+html,
+body,
+#editeur,
+#editeur-pages {
+  height: 100%;
+  margin: 0;
+}
+
+/* Editor chrome in the site's text face and ink, so the header reads as the FabLab's own tool. */
+.ed-plein,
+.ed-lien,
+.ed-pages,
+.ed-date,
+.ed-champ-lien,
+.ed-images,
+.ed-etat,
+.ed-deplacer {
+  font-family: var(--font-texte);
+}
+
+.ed-plein {
+  max-width: 40rem;
+  margin: 15vh auto;
+  padding: 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--encre);
+}
+
+/* No margin of their own: the header's gap spaces them, so that they hold on one line down to about 1000 px. */
+.ed-lien {
+  align-self: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--violet-nuit);
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--violet);
+  }
+}
+
+.ed-pages {
+  align-self: center;
+  padding: 4px 8px;
+  border: 1.5px solid var(--encre);
+  border-radius: 2px;
+  background: var(--papier);
+  color: var(--encre);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ed-date {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ed-date input,
+.ed-champ-lien input[type="text"],
+.ed-champ-lien select {
+  padding: 6px 8px;
+  font-family: var(--font-texte);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* One column as wide as the panel: a long PDF name in the list no longer pushes the field past its right edge. */
+.ed-champ-lien {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 14px;
+}
+
+.ed-champ-lien input[type="text"],
+.ed-champ-lien select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ed-champ-lien > label:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ed-erreur {
+  color: var(--rouge-texte);
+  white-space: pre-wrap;
+}
+
+/* Publication state: a dark plaque in the corner, coral when the last build failed. */
+.ed-etat {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 100000;
+  max-width: min(40rem, calc(100vw - 24px));
+  margin: 0;
+  padding: 8px 14px;
+  border: 1.5px solid var(--encre);
+  border-radius: 2px;
+  background: var(--violet-nuit);
+  color: var(--papier);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  box-shadow: 4px 4px 0 var(--encre);
+
+  &:empty {
+    display: none;
+  }
+
+  &[data-etat="erreur"],
+  &[data-etat="illisible"] {
+    background: var(--rouge-texte);
+  }
+
+  & p {
+    margin: 0;
+  }
+
+  & p + p {
+    margin-top: 4px;
+  }
+
+  & pre {
+    margin: 6px 0 0;
+    max-height: 30vh;
+    overflow: auto;
+    /* The whole message on screen, a long address included: the browser's pre keeps each line on one line. */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+/* Phones: above Puck's tabs (Blocs, Plan, Réglages; 76 px high), not on them. */
+@media (max-width: 637.98px) {
+  .ed-etat {
+    bottom: calc(12px + 76px);
+  }
+}
+
+/* Room for the plaque (its height, from main.tsx, plus its 12 px offset and a gap) at the bottom of what lies under it:
+   the blocks and the plan, the preview (Puck sizes its frame to what is left), the block settings. Their last items
+   come out from under it and the focus stops above it. */
+[class*="PuckPluginTab-body"] > div,
+[class*="PuckCanvas_"],
+[class*="Sidebar--right"] {
+  padding-bottom: calc(var(--ed-etat-h, 0px) + 24px);
+  scroll-padding-bottom: calc(var(--ed-etat-h, 0px) + 24px);
+}
+
+/* Draft notice in the state plaque: an outlined light button on the dark ground. */
+.ed-brouillon button {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--papier);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--papier);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--papier);
+    color: var(--violet-nuit);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bleu-ciel);
+    outline-offset: 2px;
+  }
+}
+
+/* Monter / Descendre, over the settings of the selected block. */
+.ed-deplacer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--puck-color-grey-09);
+
+  & button {
+    padding: 4px 10px;
+    border: 1.5px solid var(--encre);
+    border-radius: 2px;
+    background: var(--papier);
+    color: var(--encre);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  & button:hover {
+    background: var(--sable);
+  }
+
+  & button:focus-visible {
+    outline: 2px solid var(--bleu-profond);
+    outline-offset: 2px;
+  }
+
+  & button[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+/* Header from 638 px (an iPad in portrait): the page list, the links and Publier wrap onto a second line instead of
+   running off the screen, Publier with them. Puck shares the width equally between the sidebar toggles and these
+   tools, which would wrap them even on a wide screen: the tools take their full width first, the title what is left. */
+@media (min-width: 638px) {
+  [class*="_PuckHeader-inner"] {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  [class*="_PuckHeader-title"] {
+    min-width: 7rem;
+  }
+
+  [class*="_MenuBar-inner"] {
+    flex-wrap: wrap;
+  }
+}
+
+/* Texts typed in the page itself (Puck's inline fields, in the preview). While edited, as stored: Puck saves what the
+   field shows (innerText), which carried the capitals of the kickers. Otherwise as the site shows them: a long text's
+   line breaks are spaces there. */
+[class*="_InlineTextField"]:focus {
+  text-transform: none;
+}
+
+[class*="_InlineTextField"]:not(:focus) {
+  white-space: inherit;
+}
+
+/* A quote's text stays on the line of its quotation marks; an empty kicker draws no rule, as on the site. */
+.b-citation blockquote p > [class*="_InlineTextField"] {
+  display: inline;
+}
+
+.surtitre:has(> [class*="_InlineTextField"]:empty)::before {
+  display: none;
+}
+
+/* Block categories (« Mise en page ») one grey darker than Puck's: 4.35:1 is too pale for 12 px capitals. */
+#editeur {
+  --puck-drawer-category-color-text: var(--puck-color-grey-04);
+}
+
+/* Wide screens: the plugin rail is folded away (blocks and plan in one column), yet Puck leaves it 0 px wide and
+   scrollable, a region nobody can reach. */
+@media (min-width: 638px) {
+  [class*="Puck--hidePlugins"] [class*="PuckLayout-nav"] {
+    display: none;
+  }
+}
+
+/* Image field: the site's images as thumbnails, then a button to send a new one. */
+.ed-images {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  line-height: 1.4;
+
+  & legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+}
+
+.ed-images__aide {
+  margin: 0 0 8px;
+}
+
+.ed-images__liste {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-height: 16rem;
+  overflow: auto;
+
+  & button {
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 2px;
+    background: var(--sable);
+    cursor: pointer;
+  }
+
+  & button[aria-checked="true"] {
+    border-color: var(--violet);
+  }
+
+  & button:focus-visible {
+    outline: 2px solid var(--bleu-profond);
+    outline-offset: 2px;
+  }
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.ed-images__envoi {
+  display: block;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1.5px dashed var(--violet);
+  border-radius: 2px;
+  color: var(--violet-nuit);
+  text-align: center;
+  cursor: pointer;
+
+  & input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--bleu-profond);
+  }
+}

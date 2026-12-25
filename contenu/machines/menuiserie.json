@@ -1,0 +1,29 @@
+{
+  "nom": "Atelier menuiserie bois",
+  "pole": "bois-metal",
+  "espace": "bois",
+  "resume": "Machines stationnaires et outillage électroportatif pour travailler le bois, des débutants aux professionnels.",
+  "description": "L'atelier compte une raboteuse-dégauchisseuse, une scie à format, une scie à ruban et de l'outillage électroportatif (fraiseuse Domino, défonceuse, scie plongeante, visseuse). Chaque machine demande une initiation, réservée aux adhérents de 18 ans et plus.\n\nRègles d'accès (fixées en juillet 2026 ; la réservation se fait maintenant en ligne) : être adhérent ; avoir suivi les formations obligatoires, quel que soit son niveau, y compris pour les professionnels du bois ; réserver ses créneaux à l'avance ; régler son forfait sur place ou par virement avant de travailler ; laisser l'espace propre et rangé, en prévoyant 30 minutes de nettoyage hors temps de réservation. Toute dégradation liée à un mauvais usage est à la charge de l'utilisateur, et tout manquement entraîne une interdiction d'usage du lieu.\n\nÉquipements de protection obligatoires : chaussures fermées (de sécurité de préférence), cheveux attachés, ni vêtements flottants, ni bijoux ou cordons pendants.",
+  "photo": "medias/stage-menuiserie-planches.jpg",
+  "alt": "Quatre participants d'un stage de menuiserie montrent leurs planches à découper",
+  "caracteristiques": [
+    {
+      "libelle": "Machines stationnaires",
+      "valeur": "raboteuse-dégauchisseuse, scie à format, scie à ruban"
+    },
+    {
+      "libelle": "Électroportatif",
+      "valeur": "fraiseuse Domino, défonceuse, scie plongeante, visseuse"
+    },
+    {
+      "libelle": "Accès",
+      "valeur": "adhérents formés, 18 ans et plus"
+    }
+  ],
+  "tarif": "7 €/h",
+  "tarifNote": "60 € les 10 heures, 100 € les 20 heures, à régler avant usage. Réservation en ligne ; 30 minutes de nettoyage hors réservation.",
+  "initiation": "MEN",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 90
+}

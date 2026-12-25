@@ -1,0 +1,15 @@
+{
+  "nom": "Presse à badges",
+  "pole": "numerique",
+  "espace": "autres",
+  "resume": "Pour créer ses badges personnalisés de 50 mm.",
+  "caracteristiques": [
+    {
+      "libelle": "Diamètre des badges",
+      "valeur": "50 mm"
+    }
+  ],
+  "habilitation": false,
+  "aConfirmer": false,
+  "ordre": 80
+}

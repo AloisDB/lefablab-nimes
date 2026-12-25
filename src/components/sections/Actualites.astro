@@ -1,0 +1,110 @@
+---
+// News: the five latest articles as a bento, then the whole journal (Fiches et réglages › Actualités) by year under
+// sticky headings, with a filter by category kept in the URL (?categorie=projets) and the count announced
+// (src/lib/filtres.ts).
+import { Tete } from "../../blocs/communs";
+import { donneesSite } from "../../blocs/donnees-site";
+import { CATEGORIE_ACTUALITE } from "../../lib/contenu";
+import { CarteActualite } from "../ui/CarteActualite";
+import { Etiquette } from "../ui/Etiquette";
+
+interface Props {
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const { actualites } = await donneesSite();
+const une = actualites.slice(0, 5);
+const annees: { annee: string; articles: typeof actualites }[] = [];
+for (const a of actualites) {
+  const annee = a.date.slice(0, 4);
+  const derniere = annees.at(-1);
+  if (derniere?.annee === annee) derniere.articles.push(a);
+  else annees.push({ annee, articles: [a] });
+}
+const categories = (Object.keys(CATEGORIE_ACTUALITE) as (keyof typeof CATEGORIE_ACTUALITE)[])
+  .map((cle) => ({ cle, libelle: CATEGORIE_ACTUALITE[cle], n: actualites.filter((a) => a.categorie === cle).length }))
+  .filter((c) => c.n > 0);
+const id = "actualites-liste";
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    {une.length ? (
+      <ul class={`actus actus--${Math.max(3, une.length)}`} role="list">
+        {une.map((a, i) => (
+          <li data-reveal>
+            <CarteActualite a={a} grande={i === 0} />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="seances__vide">Aucun article pour l'instant.</p>
+    )}
+  </div>
+</section>
+
+{actualites.length > une.length ? (
+  <section class="bande fond-sable" aria-labelledby="journal-titre" id="journal">
+    <div class="wrap journal" data-filtres>
+      <Tete id="journal" surtitre="Archives" titre={`Le journal depuis ${annees.at(-1)?.annee}`} />
+      {categories.length > 1 ? (
+        <div class="filtres filtres--ligne">
+          <div class="filtres__groupe" role="group" aria-labelledby="filtre-categorie">
+            <span id="filtre-categorie" class="filtres__titre mono">
+              Rubrique
+            </span>
+            {categories.map((c) => (
+              <button type="button" class="puce" aria-pressed="false" data-filtre="categorie" data-valeur={c.cle}>
+                {c.libelle}
+                <span class="puce__nombre mono">{c.n}</span>
+              </button>
+            ))}
+          </div>
+          <p
+            class="filtres__compte"
+            aria-live="polite"
+            data-compte
+            data-aucun="Aucun article"
+            data-singulier="article"
+            data-pluriel="articles"
+          >
+            {actualites.length} articles
+          </p>
+        </div>
+      ) : null}
+      {annees.map((g) => (
+        <section class="journal__annee" aria-labelledby={`annee-${g.annee}`} data-groupe>
+          <h3 id={`annee-${g.annee}`} class="journal__libelle">
+            {g.annee}
+          </h3>
+          <ol class="journal__liste" role="list">
+            {g.articles.map((a) => (
+              <li class="ligne-actu carte-lien" data-item data-categorie={a.categorie}>
+                <p class="ligne-actu__meta">
+                  <time class="mono" datetime={a.date}>
+                    {a.dateTexte}
+                  </time>
+                  <Etiquette fond="lilas">{a.categorieLabel}</Etiquette>
+                </p>
+                <h4 class="ligne-actu__titre">
+                  <a class="carte-lien__lien" href={`/le-blog/${a.id}/`}>
+                    {a.titre}
+                  </a>
+                </h4>
+                <p class="ligne-actu__resume">{a.resume}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+      <div class="filtres__vide" data-vide hidden>
+        <p>Aucun article dans cette rubrique.</p>
+        <button type="button" class="btn btn--secondaire" data-tout>
+          Voir tous les articles
+        </button>
+      </div>
+    </div>
+  </section>
+) : null}

@@ -1,0 +1,48 @@
+---
+// Frame of the three legal pages: title, a menu of the legal pages on the side, the text. Facts come from
+// contenu/reglages/site.json (legal), never written here.
+import Base from "../../layouts/Base.astro";
+import { formatJourMois } from "../../lib/dates";
+import { LEGAL_MAJ } from "./maj";
+
+interface Props {
+  title: string;
+  description: string;
+  chapo?: string;
+}
+const { title, description, chapo } = Astro.props;
+
+const PAGES = [
+  { href: "/mentions-legales/", label: "Mentions légales" },
+  { href: "/confidentialite/", label: "Confidentialité" },
+  { href: "/accessibilite/", label: "Accessibilité" },
+] as const;
+const courante = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<Base title={title} description={description}>
+  <section class="bande bande--serree fond-papier legal" aria-labelledby="legal-titre">
+    <div class="wrap legal__grille">
+      <nav class="legal__menu" aria-label="Pages légales">
+        <p class="surtitre">Informations légales</p>
+        <ul role="list">
+          {PAGES.map((p) => (
+            <li>
+              <a href={p.href} aria-current={courante === p.href ? "page" : undefined}>
+                {p.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="riche legal__texte">
+        <h1 id="legal-titre">{title}</h1>
+        {chapo ? <p class="chapo">{chapo}</p> : null}
+        <p>
+          Mise à jour : <time datetime={LEGAL_MAJ}>{`${formatJourMois(LEGAL_MAJ)} ${LEGAL_MAJ.slice(0, 4)}`}</time>
+        </p>
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>

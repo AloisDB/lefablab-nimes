@@ -1,0 +1,21 @@
+{
+  "nom": "Atelier couture",
+  "pole": "textile",
+  "espace": "autres",
+  "resume": "Coudre, réparer et retoucher ses vêtements : initiations par niveaux et ateliers de retouches.",
+  "description": "L'initiation couture se suit par niveaux : tote-bag, sac fourre-tout, sac banane, puis projet libre. On vient avec sa machine à coudre. Un atelier de retouches a lieu certains samedis, en participation libre.",
+  "caracteristiques": [
+    {
+      "libelle": "Initiations",
+      "valeur": "niveaux 1 à 4, dès 10 ans"
+    },
+    {
+      "libelle": "Retouches",
+      "valeur": "certains samedis, participation libre"
+    }
+  ],
+  "initiation": "COU",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 110
+}

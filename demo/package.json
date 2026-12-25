@@ -1,0 +1,15 @@
+{
+  "name": "lefablab-demo",
+  "private": true,
+  "type": "module",
+  "description": "Démonstration en ligne de l'outil de réservation, sans serveur PHP (construire.mjs)",
+  "scripts": {
+    "construire": "node construire.mjs",
+    "essai": "node essai.mjs"
+  },
+  "dependencies": {
+    "@php-wasm/universal": "3.1.72",
+    "@php-wasm/web-8-4": "3.1.72",
+    "esbuild": "0.28.0"
+  }
+}

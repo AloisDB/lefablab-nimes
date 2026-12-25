@@ -1,0 +1,412 @@
+/* Editor's own pages (home, login, invitation, accounts, errors), on the site's tokens (charte/tokens.css, loaded
+   before this file) and with its fonts: the copies made for /reserver/ (scripts/vendor-editeur.sh). */
+/* As in cadre.css of /reserver/: the second file of a family only for a page that shows a Central European or Turkish
+   letter, such as an account's name. */
+@font-face {
+  font-family: "Jost Variable";
+  src: url("../reserver/charte/jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Jost Variable";
+  src: url("../reserver/charte/jost-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Variable";
+  src: url("../reserver/charte/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Variable";
+  src: url("../reserver/charte/atkinson-hyperlegible-next-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono Variable";
+  src: url("../reserver/charte/atkinson-hyperlegible-mono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono Variable";
+  src: url("../reserver/charte/atkinson-hyperlegible-mono-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--encre);
+  font: var(--text-sm) / 1.55 var(--font-texte);
+}
+
+a {
+  color: var(--violet);
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  color: var(--violet-nuit);
+}
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.evitement {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: var(--blanc-papier);
+}
+.evitement:focus {
+  left: 1rem;
+}
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--violet-nuit);
+  color: var(--blanc-papier);
+}
+.marque {
+  margin: 0;
+}
+.marque a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  color: var(--sable);
+  font-family: var(--font-titre);
+  text-decoration: none;
+}
+.marque img {
+  display: block;
+  width: clamp(10.5rem, 7rem + 10vw, 17rem);
+  height: auto;
+}
+.barre :focus-visible {
+  outline-color: var(--sable);
+}
+.sortie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+}
+.sortie .discret {
+  color: var(--blanc-papier);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+}
+h1,
+h2 {
+  font-family: var(--font-titre);
+  font-weight: var(--graisse-titre);
+  color: var(--titre);
+}
+h1 {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+.chapo {
+  font-size: 1.3rem;
+  margin: 0 0 2rem;
+}
+.aide {
+  font-size: 1rem;
+  color: var(--texte-doux);
+  margin: 0.25rem 0;
+}
+pre,
+code,
+.lien {
+  font-family: var(--font-mono);
+}
+pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 40vh;
+  font-size: 0.9rem;
+}
+
+/* Buttons: rectangular, 44 px high at least, state never carried by colour alone. */
+.bouton,
+button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border: 2px solid var(--violet);
+  border-radius: var(--rayon);
+  background: var(--violet);
+  color: var(--blanc-papier);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+.bouton:hover,
+button:hover {
+  background: var(--violet-nuit);
+  border-color: var(--violet-nuit);
+  color: var(--blanc-papier);
+  transform: translateY(-2px);
+}
+.bouton.secondaire,
+button.discret {
+  background: transparent;
+  color: var(--violet);
+}
+.bouton.secondaire:hover,
+button.discret:hover {
+  background: var(--lilas);
+  color: var(--violet-nuit);
+}
+button.danger {
+  background: var(--rouge-texte);
+  border-color: var(--rouge-texte);
+}
+button.danger:hover {
+  background: var(--rouge-ombre);
+  border-color: var(--rouge-ombre);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bouton,
+  button {
+    transition: none;
+  }
+  .bouton:hover,
+  button:hover {
+    transform: none;
+  }
+}
+
+/* Messages: a word and a border, not only a colour. */
+.alerte,
+.info {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 6px solid var(--rouge-texte);
+  background: var(--blanc-papier);
+}
+.info {
+  border-left-color: var(--ok);
+}
+.info p {
+  margin: 0.3rem 0;
+}
+.lien {
+  user-select: all;
+  word-break: break-all;
+  padding: 0.6rem 0.8rem;
+  background: var(--lilas);
+  font-size: 0.95rem;
+}
+
+/* Home */
+.etat {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--blanc-papier);
+  border-left: 6px solid var(--violet);
+}
+.etat[data-etat="ok"] {
+  border-left-color: var(--ok);
+}
+.etat[data-etat="erreur"] {
+  border-left-color: var(--rouge-texte);
+}
+.etat p {
+  margin: 0;
+}
+/* One to three cards share the line whatever the account opens; the pages of the site have theirs. */
+.choix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.choix > .carte {
+  flex: 1 1 min(100%, 16rem);
+  margin-top: 0;
+}
+.choix > .carte--large {
+  flex-basis: 100%;
+}
+.carte {
+  padding: 1.4rem 1.5rem;
+  background: var(--blanc-papier);
+  border: 1px solid var(--sable);
+  border-radius: var(--rayon);
+}
+.carte:first-child {
+  background: var(--lilas);
+  border-color: var(--lilas);
+}
+.carte p {
+  max-width: 44rem;
+  margin: 0 0 1rem;
+}
+.pages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 14rem;
+}
+.pages a {
+  display: block;
+  min-height: 44px;
+  padding: 0.55rem 0;
+  font-weight: 600;
+  break-inside: avoid;
+}
+
+/* Forms */
+.formulaire {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 28rem;
+  margin-bottom: 1.5rem;
+}
+.formulaire label {
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+.formulaire button {
+  justify-self: start;
+  margin-top: 1.25rem;
+}
+input,
+select {
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid var(--texte-doux);
+  border-radius: var(--rayon);
+  background: var(--blanc-papier);
+  color: var(--encre);
+  font: inherit;
+}
+select {
+  height: 3rem; /* Safari gives a list its own height, whatever min-height says */
+}
+input[readonly] {
+  background: var(--papier);
+}
+
+/* Accounts */
+section + section {
+  margin-top: 2.5rem;
+}
+.tableau {
+  position: relative; /* the labels for screen readers (.invisible) scroll with it instead of widening the page */
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanc-papier);
+  font-size: 1rem;
+}
+th,
+td {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--sable);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background: var(--violet-nuit);
+  color: var(--blanc-papier);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.actions form {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+}
+.actions select {
+  font-size: 1rem;
+}
+details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--rouge-texte);
+  font-weight: 600;
+}
+details form {
+  margin-top: 0.4rem;
+}
+
+/* Browsers leave backgrounds out of a printed page, and with them the logo and every text of the purple bands */
+@media print {
+  :root {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: none;
+  }
+}

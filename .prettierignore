@@ -1,0 +1,6 @@
+# Contenu modifié en ligne par le bureau : jamais reformaté (l'éditeur en fait la seule source)
+contenu/
+# Textes de travail, relevés d'audit et notes : de la prose, pas du code
+*.md
+# Carte du code, refaite par l'outil floorplan
+floorplan/

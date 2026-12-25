@@ -1,0 +1,14 @@
+---
+// Home page: drawn from contenu/pages/accueil.json, which the page editor (/admin/) changes block by block.
+import Base from "../layouts/Base.astro";
+import PageBlocs from "../components/PageBlocs.astro";
+import { SITE } from "../data/site";
+import { pagePuck } from "../data/pages";
+import brut from "../../contenu/pages/accueil.json";
+
+const page = pagePuck("accueil");
+---
+
+<Base title={SITE.nom} description={page.description} section="/">
+  <PageBlocs brut={brut} fichier="contenu/pages/accueil.json" />
+</Base>

@@ -1,0 +1,47 @@
+---
+// Not found: the old WordPress addresses that no longer exist land here. Most were articles and sessions, so the
+// way back goes first to the journal and the agenda.
+import Base from "../layouts/Base.astro";
+import { Cote } from "../components/ui/Cote";
+
+const PISTES = [
+  {
+    href: "/le-blog/",
+    titre: "Actualités",
+    texte: "Le journal de l'atelier : projets, ateliers et vie de l'association.",
+  },
+  { href: "/agenda/", titre: "Agenda", texte: "Initiations, stages, clubs et ateliers à venir." },
+  {
+    href: "/machines/",
+    titre: "Machines",
+    texte: "Les machines et les postes, leurs caractéristiques et leurs tarifs.",
+  },
+  { href: "/contact/", titre: "Contact", texte: "Une adresse introuvable ? Dites-nous ce que vous cherchiez." },
+];
+---
+
+<Base title="Page introuvable" description="Cette page n'existe pas ou a changé d'adresse." noindex>
+  <section class="bande fond-papier introuvable" aria-labelledby="introuvable-titre">
+    <div class="wrap">
+      <p class="surtitre">Erreur 404</p>
+      <h1 id="introuvable-titre">Cette pièce n'est pas sur l'établi</h1>
+      <p class="chapo">
+        Le site du FabLab a été refait : certaines anciennes adresses ont changé. Reprenez par l'une de ces pages.
+      </p>
+      <Cote valeur="404" />
+      <ul class="b-cartes" role="list">
+        {PISTES.map((p) => (
+          <li class="b-carte piece carte-lien">
+            <h2>
+              <a class="carte-lien__lien" href={p.href}>
+                {p.titre}
+              </a>
+            </h2>
+            <p>{p.texte}</p>
+            <span class="b-carte__fleche" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

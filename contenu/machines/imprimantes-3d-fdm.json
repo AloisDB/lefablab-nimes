@@ -1,0 +1,30 @@
+{
+  "nom": "Imprimantes 3D Bambu Lab",
+  "pole": "numerique",
+  "espace": "impression-3d",
+  "modele": "Bambu Lab P2S, A1 et A1 mini",
+  "resume": "Impression 3D par dépôt de filament pour les prototypes, les petites séries et les objets sur mesure. Filament PLA ou PETG compris.",
+  "description": "L'initiation aux imprimantes 3D présente les formats de fichiers, le tranchage et les banques d'objets à imprimer.\n\nL'impression 3D sert aussi aux séries : 500 boîtiers de lecteur de carte imprimés chaque année pour une entreprise.",
+  "photo": "medias/impression-3d-bambu-lab.jpg",
+  "alt": "Une série de pièces orange imprimées sur une imprimante Bambu Lab",
+  "caracteristiques": [
+    {
+      "libelle": "Parc",
+      "valeur": "5 imprimantes : 1 P2S, 3 A1, 1 A1 mini"
+    },
+    {
+      "libelle": "Procédé",
+      "valeur": "dépôt de filament fondu (FDM)"
+    },
+    {
+      "libelle": "Filaments",
+      "valeur": "PLA, PETG"
+    }
+  ],
+  "tarif": "5 €/h",
+  "tarifNote": "Filament PLA ou PETG compris",
+  "initiation": "IMP3D",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 30
+}

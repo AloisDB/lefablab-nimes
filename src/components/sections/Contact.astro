@@ -1,0 +1,41 @@
+---
+// Contact section: the form (sent by public/contact.php as one e-mail to the FabLab, nothing stored), then beside it
+// the direct ways in, from reglages/site.json. The address and hours (« Horaires et accès » block), the networks and
+// the newsletter (Suivre.astro) follow on the contact page.
+import { Tete } from "../../blocs/communs";
+import { lienTelephone, SITE } from "../../data/site";
+import FormulaireContact from "./FormulaireContact.astro";
+
+interface Props {
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const id = "contact-formulaire";
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap contact">
+    <div>
+      <Tete id={id} surtitre={surtitre} titre={titre} />
+      <FormulaireContact />
+    </div>
+    <aside class="contact__aside" aria-label="Autres moyens de nous joindre">
+      <div class="plaque">
+        <div class="plaque__corps">
+          <span class="plaque__titre">{SITE.nom}</span>
+          <dl class="plaque__lignes">
+            <dt>Tél.</dt>
+            <dd>
+              <a href={lienTelephone(SITE.telephone)}>{SITE.telephone}</a>
+            </dd>
+            <dt>E-mail</dt>
+            <dd>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

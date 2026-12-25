@@ -1,0 +1,99 @@
+{
+  "partenaires": [
+    {
+      "id": "region-occitanie",
+      "nom": "Région Occitanie",
+      "role": "Soutient le FabLab",
+      "rang": "financeur",
+      "url": "https://www.laregion.fr/",
+      "logo": "medias/region-occitanie.png"
+    },
+    {
+      "id": "nimes-metropole",
+      "nom": "Nîmes Métropole",
+      "role": "Partenaire du FabLab ; commanditaire de l'arbre des engagements (2026)",
+      "rang": "financeur",
+      "url": "https://www.nimes-metropole.fr/",
+      "logo": "medias/nimes-metropole.png"
+    },
+    {
+      "id": "universite-de-nimes",
+      "nom": "Université de Nîmes",
+      "role": "Adhésion gratuite pour ses étudiants ; formations et projets avec les étudiants en design",
+      "rang": "financeur",
+      "url": "https://www.unimes.fr/",
+      "logo": "medias/nimes-universite.png"
+    },
+    {
+      "id": "fondation-orange",
+      "nom": "Fondation Orange",
+      "role": "Soutien historique ; finance le projet avec le Théâtre Le Périscope (2026-2027)",
+      "rang": "financeur",
+      "url": "https://www.fondationorange.com/",
+      "logo": "medias/fondation-orange.jpg"
+    },
+    {
+      "id": "departement-du-gard",
+      "nom": "Département du Gard",
+      "role": "Soutient le FabLab ; 1er prix 2025 du concours pour l'égalité femmes-hommes (Cafés Brico Girls)",
+      "rang": "financeur",
+      "url": "https://www.gard.fr/"
+    },
+    {
+      "id": "les-briconomes",
+      "nom": "Les Briconomes",
+      "role": "Ateliers de menuiserie pour les enfants, Brico Girls, arbre des engagements",
+      "rang": "partenaire",
+      "url": "https://lesbriconomes.fr/",
+      "logo": "medias/les-briconomes.png"
+    },
+    {
+      "id": "tisser-les-cartes",
+      "nom": "Tisser les Cartes",
+      "role": "Ateliers de tissage aux cartes avec Célia Lautard",
+      "rang": "partenaire",
+      "url": "https://tisserlescartes.fr/"
+    },
+    {
+      "id": "les-petits-debrouillards",
+      "nom": "Les Petits Débrouillards",
+      "role": "Etape Maker, Labo de la robotique (2021-2022)",
+      "rang": "partenaire",
+      "url": "https://www.lespetitsdebrouillardsoccitanie.org/"
+    },
+    {
+      "id": "theatre-le-periscope",
+      "nom": "Théâtre Le Périscope",
+      "role": "Parcours de design et de fabrication pour les jeunes (2026-2027)",
+      "rang": "partenaire"
+    },
+    {
+      "id": "l-etablie",
+      "nom": "L'Établie",
+      "role": "Entreprise membre du FabLab, scénographie du Cévennes Slow Fest",
+      "rang": "partenaire",
+      "faiseur": true,
+      "activite": "Scénographie et fabrication"
+    },
+    {
+      "id": "ring",
+      "nom": "RING, Réseau d'inclusion numérique gardois",
+      "role": "Les Briquettes, jeu sérieux de l'inclusion numérique (2025)",
+      "rang": "partenaire"
+    },
+    {
+      "id": "iut-de-nimes",
+      "nom": "IUT de Nîmes",
+      "role": "Partenaire du FabLab",
+      "rang": "partenaire",
+      "url": "https://iut-nimes.edu.umontpellier.fr/",
+      "logo": "medias/iut-nimes.png"
+    },
+    {
+      "id": "ligue-de-l-enseignement-30",
+      "nom": "Ligue de l'enseignement du Gard",
+      "role": "Volontaires en service civique",
+      "rang": "partenaire"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "root": {
+    "props": {
+      "titre": "La charte d'un fablab",
+      "description": "La charte d'un fablab, que le FabLab de Nîmes fait sienne."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "La charte",
+        "titre": "La charte d'un fablab",
+        "chapo": "Le FabLab de Nîmes fait partie du réseau mondial des fablabs et en suit la charte, rédigée au MIT. Voici sa traduction française.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "La charte originale, en anglais",
+            "lien": "https://fab.cba.mit.edu/about/charter/",
+            "style": "secondaire"
+          }
+        ],
+        "alt": "",
+        "cote": "",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "charte",
+        "surtitre": "Traduction française",
+        "titre": "La charte en sept questions",
+        "texte": "<h3>Qu’est-ce qu’un fablab ?</h3><p>Les fablabs sont un réseau mondial de laboratoires locaux, qui dopent l’inventivité en donnant accès à des outils de fabrication numérique et conventionnels.</p><h3>Que trouve-t-on dans un fablab ?</h3><p>Les fablabs partagent le catalogue évolutif d’un noyau de capacités pour fabriquer (presque) n’importe quel objet, permettant aux personnes et aux projets d’être partagés.</p><h3>Que fournit le réseau des fablabs ?</h3><p>Une assistance opérationnelle, d’éducation, technique, financière et logistique au-delà de ce qui est disponible dans un seul lab.</p><h3>Qui peut utiliser un fablab ?</h3><p>Les fablabs sont disponibles comme une ressource communautaire, qui propose un accès libre aux individus autant qu’un accès sur inscription dans le cadre de programmes spécifiques.</p><h3>Quelles sont vos responsabilités ?</h3><ul><li><strong>Sécurité</strong> : ne blesser personne et ne pas endommager l’équipement.</li><li><strong>Fonctionnement</strong> : aider à nettoyer, maintenir et améliorer le lab.</li><li><strong>Connaissances</strong> : contribuer à la documentation et aux connaissances des autres.</li></ul><h3>Qui possède les inventions faites dans un fablab ?</h3><p>Les designs et les procédés développés dans les fablabs peuvent être protégés et vendus comme le souhaite leur inventeur, mais doivent rester disponibles de manière à ce que les individus puissent les utiliser et en apprendre.</p><h3>Comment les entreprises peuvent-elles utiliser un fablab ?</h3><p>Les activités commerciales peuvent être prototypées et incubées dans un fablab, mais elles ne doivent pas entrer en conflit avec les autres usages, elles doivent croître au-delà du lab plutôt qu’en son sein, et il est attendu qu’elles bénéficient à leurs inventeurs, aux labs, et aux réseaux qui ont contribué à leur succès.</p>",
+        "boutons": [
+          {
+            "texte": "Découvrir le FabLab de Nîmes",
+            "lien": "/le-lieu/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "papier"
+      }
+    }
+  ],
+  "zones": {}
+}

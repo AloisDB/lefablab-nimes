@@ -1,0 +1,55 @@
+{
+  "root": {
+    "props": {
+      "titre": "Agenda des ateliers",
+      "description": "Initiations, stages, clubs et ateliers du FabLab de Nîmes, mois par mois."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Agenda",
+        "titre": "Ateliers, initiations et stages",
+        "chapo": "Initiations aux machines, stages, clubs et ateliers, mois par mois. Les initiations sont gratuites et réservées aux membres ; certains ateliers sont payants, leur prix est indiqué sur leur fiche.",
+        "complement": "agenda",
+        "boutons": [],
+        "alt": "",
+        "cote": "",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "agenda",
+        "section": "agenda",
+        "surtitre": "Mois par mois",
+        "titre": "Tous les rendez-vous"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "membres",
+        "titre": "Les initiations sont réservées aux membres",
+        "texte": "<p>L'adhésion se prend en ligne après la visite découverte. Elle vaut un an, de date à date.</p>",
+        "boutons": [
+          {
+            "texte": "Devenir membre",
+            "lien": "/adherer/",
+            "style": "principal"
+          },
+          {
+            "texte": "Prévoir une visite",
+            "lien": "/contact/?sujet=visite",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    }
+  ],
+  "zones": {}
+}

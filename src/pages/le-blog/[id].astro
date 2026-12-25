@@ -1,0 +1,90 @@
+---
+// One article, with the way to the older and the newer one. The kept WordPress ids (<slug>-article-<id>) keep the
+// old links valid.
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Fiche from "../../components/layout/Fiche.astro";
+import { actualites, type Actualite } from "../../data/collections";
+import { imageMedia } from "../../blocs/donnees-site";
+import { adresseDocument } from "../../data/documents";
+import { formatJour } from "../../lib/dates";
+import { resumeDansLeTexte } from "../../lib/markdown.mjs";
+import { CATEGORIE_ACTUALITE } from "../../lib/contenu";
+import { Etiquette } from "../../components/ui/Etiquette";
+
+export const getStaticPaths = (async () => {
+  const liste = await actualites();
+  // Most recent first: the one before is newer, the one after older.
+  return liste.map((a, i) => ({ params: { id: a.id }, props: { a, recent: liste[i - 1], ancien: liste[i + 1] } }));
+}) satisfies GetStaticPaths;
+
+const { a, recent, ancien } = Astro.props as { a: Actualite; recent?: Actualite; ancien?: Actualite };
+const d = a.data;
+const { Content } = await render(a);
+const image = await imageMedia(d.photo);
+const rubrique = CATEGORIE_ACTUALITE[d.categorie];
+---
+
+<Fiche
+  title={d.titre}
+  titrePage={`${d.titre} · ${formatJour(d.date)}`}
+  description={d.resume}
+  rubrique={{ href: "/le-blog/", label: "Actualités" }}
+  image={image}
+  alt={d.alt}
+  photo={d.photo}
+  publie={d.date}
+>
+  <p slot="avant-titre" class="actu__meta">
+    <Etiquette fond="lilas">{rubrique}</Etiquette>
+    <time class="mono" datetime={d.date}>
+      {formatJour(d.date)}
+    </time>
+  </p>
+  {resumeDansLeTexte(d.resume, a.body ?? "") ? null : (
+    <p slot="apres-titre" class="chapo">
+      {d.resume}
+    </p>
+  )}
+
+  <Content />
+  {d.document ? (
+    <p>
+      <a class="btn btn--secondaire" href={adresseDocument(d.document)}>
+        {d.documentLibelle ?? "Lire le document (PDF)"}
+      </a>
+    </p>
+  ) : null}
+
+  <Fragment slot="aside">
+    <a class="lien-fleche" href={`/le-blog/?categorie=${d.categorie}#journal`}>
+      Toute la rubrique « {rubrique} »
+    </a>
+    <a class="lien-fleche" href="/le-blog/">
+      Toutes les actualités
+    </a>
+  </Fragment>
+
+  {recent || ancien ? (
+    <nav slot="apres" class="bande bande--serree fond-sable" aria-label="Autres articles">
+      <div class="wrap suite-articles">
+        {ancien ? (
+          <a class="suite-articles__lien piece" href={`/le-blog/${ancien.id}/`} rel="prev">
+            <span class="mono">← Article précédent · {formatJour(ancien.data.date)}</span>
+            <span class="suite-articles__titre">{ancien.data.titre}</span>
+          </a>
+        ) : null}
+        {recent ? (
+          <a
+            class="suite-articles__lien suite-articles__lien--suivant piece"
+            href={`/le-blog/${recent.id}/`}
+            rel="next"
+          >
+            <span class="mono">Article suivant · {formatJour(recent.data.date)}&nbsp;→</span>
+            <span class="suite-articles__titre">{recent.data.titre}</span>
+          </a>
+        ) : null}
+      </div>
+    </nav>
+  ) : null}
+</Fiche>

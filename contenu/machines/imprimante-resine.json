@@ -1,0 +1,21 @@
+{
+  "nom": "Imprimante 3D résine",
+  "pole": "numerique",
+  "espace": "impression-3d",
+  "resume": "Nouvelle imprimante 3D résine, disponible au FabLab depuis novembre 2026. La résine est comprise dans le tarif.",
+  "caracteristiques": [
+    {
+      "libelle": "Procédé",
+      "valeur": "impression 3D résine"
+    },
+    {
+      "libelle": "Arrivée",
+      "valeur": "novembre 2026"
+    }
+  ],
+  "tarif": "10 €/h",
+  "tarifNote": "Résine comprise",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 40
+}

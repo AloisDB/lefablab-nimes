@@ -1,0 +1,83 @@
+---
+// Cards of the members who start a business (section « faiseurs ») or of the club's companies (« club-entreprises »),
+// up to five a row, with their site and networks: those ticked in Fiches et réglages › Partenaires, with their
+// agreement. The last card invites the next one.
+import { Tete } from "../../blocs/communs";
+import { fiches } from "../../blocs/donnees-site";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { nom, surtitre, titre } = Astro.props;
+const club = nom === "club-entreprises";
+const liste = await fiches(club ? "club" : "faiseur");
+const invitation = club
+  ? {
+      titre: "Et votre entreprise ?",
+      texte: "Les entreprises du club sont présentées ici, avec leur accord.",
+      lien: "/contact/?sujet=club",
+      bouton: "Rejoindre le club",
+    }
+  : {
+      titre: "Et vous ?",
+      texte: "Vous êtes entrepreneur et adhérent du FabLab ? Présentez ici votre activité.",
+      lien: "/contact/",
+      bouton: "Demander ma fiche",
+    };
+---
+
+<section class="bande fond-papier" aria-labelledby={`${nom}-titre`}>
+  <div class="wrap">
+    <Tete id={nom} surtitre={surtitre} titre={titre} />
+    <ul class="faiseurs" role="list">
+      {liste.map((p) => (
+        <li class="faiseur">
+          <div class="faiseur__image">
+            {p.logo ? (
+              <img
+                src={p.logo.src}
+                srcset={p.logo.srcset}
+                width={p.logo.width}
+                height={p.logo.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span aria-hidden="true">{p.nom.replace(/^L['’]|^Les? |^La /, "").slice(0, 1)}</span>
+            )}
+          </div>
+          <h3>{p.nom}</h3>
+          {(p.activite ?? p.role) ? <p>{p.activite ?? p.role}</p> : null}
+          {p.url || p.reseaux.length ? (
+            <ul class="faiseur__liens" role="list" aria-label={`Suivre ${p.nom}`}>
+              {p.url ? (
+                <li>
+                  <a href={p.url} rel="noopener">
+                    Site web
+                  </a>
+                </li>
+              ) : null}
+              {p.reseaux.map((r) => (
+                <li>
+                  <a href={r.url} rel="noopener">
+                    {r.nom}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </li>
+      ))}
+      <li class="faiseur faiseur--invitation">
+        <h3>{invitation.titre}</h3>
+        <p>{invitation.texte}</p>
+        <a class="lien-fleche" href={invitation.lien}>
+          {invitation.bouton}
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

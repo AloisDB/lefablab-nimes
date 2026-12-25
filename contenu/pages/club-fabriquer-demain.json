@@ -1,0 +1,293 @@
+{
+  "root": {
+    "props": {
+      "titre": "Club Fabriquer demain",
+      "description": "Le club entreprises du FabLab de Nîmes : un atelier partagé, des formules annuelles et des rencontres pour les entreprises du Gard."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Notre club entreprises",
+        "titre": "Club Fabriquer demain",
+        "chapo": "Des cadeaux et des animations pour vos collaborateurs, le tout compris dans une adhésion annuelle.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "Prendre rendez-vous",
+            "lien": "/contact/?sujet=club",
+            "style": "principal"
+          },
+          {
+            "texte": "Voir les formules",
+            "lien": "#formules-titre",
+            "style": "secondaire"
+          }
+        ],
+        "photo": "medias/club-fabriquer-demain-logo.png",
+        "alt": "Logo du Club Fabriquer demain du FabLab de Nîmes",
+        "cote": "Offre 2026-2027",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "le-club",
+        "surtitre": "Présentation et fonctionnement",
+        "titre": "Le club d'entreprises",
+        "texte": "<p>Le Fablab de Nîmes, c'est aussi un lieu pour faire réseau, que ce soit pour les TPE, les PME ou les grands groupes locaux. C'est un espace pour faire des cadeaux, organiser des animations de team building, tout simplement partager des moments conviviaux, participer à des apéros exploratoires ou encore intervenir dans des projets de R&amp;D. Le Club est une offre en construction, qui a vocation à évoluer, mais qui permet déjà d'avoir accès à des forfaits partagés entre collaborateurs d'une même structure, d'offrir des adhésions entreprises à ses salariés et de bénéficier de formations et d'animations sur mesure, comprises dans les forfaits d'adhésion.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Tuiles",
+      "props": {
+        "id": "benefices",
+        "surtitre": "Les bénéfices du club",
+        "titre": "Un lieu pour faire ensemble",
+        "fond": "sable",
+        "tuiles": [
+          {
+            "titre": "Souder vos équipes",
+            "texte": "Un atelier animé pour fabriquer un objet ensemble, développer la coopération et partager une expérience concrète : un objet commun, une expérience partagée."
+          },
+          {
+            "titre": "Former vos collaborateurs",
+            "texte": "Un parcours d'accueil et de sécurité, puis des ateliers thématiques pour découvrir les machines et progresser dans la fabrication numérique : des compétences applicables à vos projets."
+          },
+          {
+            "titre": "Prototyper vos idées",
+            "texte": "Des équipements professionnels mutualisés pour tester une maquette, réaliser un gabarit ou fabriquer une pièce sur mesure : un atelier accessible, sans achat de machines."
+          },
+          {
+            "titre": "Des machines professionnelles",
+            "texte": "Découpe laser 160 W, impression 3D FDM et résine, fraiseuse CNC, atelier bois et scanner 3D. Accès et volumes selon la formule."
+          },
+          {
+            "titre": "Des rencontres entre entreprises",
+            "texte": "Quatre apéros Réflexion & Innovation par an, avec les autres membres du club, pour faire avancer vos idées."
+          },
+          {
+            "titre": "Un créneau réservé",
+            "texte": "Sur rendez-vous, un créneau de l'atelier est réservé aux entreprises."
+          }
+        ]
+      }
+    },
+    {
+      "type": "TableauComparatif",
+      "props": {
+        "id": "formules",
+        "surtitre": "Les formules",
+        "titre": "Nos formules d'adhésion",
+        "texte": "<p>Des forfaits annuels avec des heures machine mutualisables entre vos salariés adhérents. Le parcours d'accueil et de sécurité est inclus.</p>",
+        "entete": "Prestations incluses",
+        "unite": "par an",
+        "colonnes": [
+          {
+            "cle": "c1",
+            "nom": "Bronze",
+            "prix": "350 €",
+            "accroche": "",
+            "avant": false
+          },
+          {
+            "cle": "c2",
+            "nom": "Argent",
+            "prix": "650 €",
+            "accroche": "Le vrai saut de gamme",
+            "avant": false
+          },
+          {
+            "cle": "c3",
+            "nom": "Or",
+            "prix": "1 050 €",
+            "accroche": "L'offre la plus complète",
+            "avant": true
+          }
+        ],
+        "lignes": [
+          {
+            "intitule": "Salariés adhérents",
+            "precision": "",
+            "c1": "1",
+            "c2": "3",
+            "c3": "5",
+            "c4": ""
+          },
+          {
+            "intitule": "Découpe laser 160 W",
+            "precision": "",
+            "c1": "5 h",
+            "c2": "8 h",
+            "c3": "12 h",
+            "c4": ""
+          },
+          {
+            "intitule": "Impression 3D FDM",
+            "precision": "Filament inclus",
+            "c1": "10 h",
+            "c2": "15 h",
+            "c3": "20 h",
+            "c4": ""
+          },
+          {
+            "intitule": "Impression 3D résine",
+            "precision": "Résine incluse",
+            "c1": "Non incluse",
+            "c2": "2 h",
+            "c3": "3 h",
+            "c4": ""
+          },
+          {
+            "intitule": "Fraiseuse CNC",
+            "precision": "",
+            "c1": "Non incluse",
+            "c2": "1 h",
+            "c3": "2 h",
+            "c4": ""
+          },
+          {
+            "intitule": "Atelier bois",
+            "precision": "Accès libre, outillage",
+            "c1": "6 h",
+            "c2": "10 h",
+            "c3": "15 h",
+            "c4": ""
+          },
+          {
+            "intitule": "Atelier d'équipe animé",
+            "precision": "Par demi-journée",
+            "c1": "Non inclus",
+            "c2": "-30 % sur une demi-journée",
+            "c3": "1 demi-journée, jusqu'à 8 personnes",
+            "c4": ""
+          },
+          {
+            "intitule": "Apéros Réflexion & Innovation",
+            "precision": "4 rendez-vous par an",
+            "c1": "2 places par apéro",
+            "c2": "4 places par apéro",
+            "c3": "6 places par apéro",
+            "c4": ""
+          },
+          {
+            "intitule": "Visibilité du membre",
+            "precision": "Mur, site et réseaux",
+            "c1": "Logo",
+            "c2": "Logo et article",
+            "c3": "Logo, article et prise de parole",
+            "c4": ""
+          }
+        ],
+        "note": "<p><strong>Dans toutes les formules :</strong> salarié supplémentaire 60 € par an ; heures hors forfait au tarif membre avec 10 % de remise ; filament et résine inclus. Les autres matériaux sont fournis par l'entreprise ou facturés par le FabLab.</p>",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "membre-fondateur",
+        "titre": "Membre fondateur : -15 % la première année",
+        "texte": "<p>Pour toute adhésion au club avant le 31 décembre 2026 : -15 % sur la première année et une plaque « Membre fondateur » gravée au laser.</p>",
+        "boutons": [],
+        "fond": "violet-nuit"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "adherentes",
+        "section": "club-entreprises",
+        "surtitre": "",
+        "titre": ""
+      }
+    },
+    {
+      "type": "Etapes",
+      "props": {
+        "id": "rejoindre",
+        "surtitre": "Votre adhésion",
+        "titre": "Rejoindre le club",
+        "boutons": [
+          {
+            "texte": "Prendre rendez-vous",
+            "lien": "/contact/?sujet=club",
+            "style": "principal"
+          }
+        ],
+        "fond": "sable",
+        "etapes": [
+          {
+            "titre": "Votre première rencontre au FabLab",
+            "texte": "Une visite, une démonstration et un objet gravé au nom de votre entreprise, pour découvrir l'atelier et choisir la formule adaptée.",
+            "cote": "1 h"
+          },
+          {
+            "titre": "Une convention",
+            "texte": "Adhésion sur 12 mois, facture et paiement à la signature.",
+            "cote": "12 mois"
+          },
+          {
+            "titre": "Un accueil sécurité",
+            "texte": "Un parcours d'accueil et de sécurité pour chaque salarié adhérent.",
+            "cote": "1 h 30 par salarié"
+          },
+          {
+            "titre": "Vos réservations",
+            "texte": "Les machines se réservent en ligne, une fois le parcours de sécurité suivi.",
+            "cote": "48 h à l'avance"
+          }
+        ]
+      }
+    },
+    {
+      "type": "DeuxColonnes",
+      "props": {
+        "id": "conditions",
+        "colonnes": [
+          {
+            "titre": "Les conditions essentielles",
+            "sousTitre": "Offre valable jusqu'au 30 juin 2027",
+            "texte": "<ul><li>Forfait valable 12 mois à compter de la signature ; heures non reportables.</li><li>Adhésions individuelles : voir la page <a href=\"/adherer/\">Adhérer</a>.</li><li>Utilisation autonome après le parcours de sécurité, sinon avec un encadrant habilité.</li><li>Matériaux laser, CNC et bois hors forfait.</li></ul>",
+            "boutons": []
+          },
+          {
+            "titre": "Votre interlocuteur",
+            "sousTitre": "Aloïs Dubois-Bantegnie, vice-président des Incroyables Possibles",
+            "texte": "<p>Écrivez au club à <a href=\"mailto:club@lefablab.fr\">club@lefablab.fr</a> ou appelez le FabLab au 09 80 56 14 08.</p>",
+            "boutons": [
+              {
+                "texte": "Écrire au club",
+                "lien": "mailto:club@lefablab.fr",
+                "style": "secondaire"
+              }
+            ]
+          }
+        ],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "prestations",
+        "titre": "Vous préférez nous confier la fabrication ?",
+        "texte": "<p>Avec le club, vos salariés fabriquent eux-mêmes, toute l'année. Pour faire concevoir et fabriquer un prototype, une petite série, des trophées ou de la signalétique par l'équipe du FabLab, demandez un devis.</p>",
+        "boutons": [
+          {
+            "texte": "Voir les prestations sur devis",
+            "lien": "/entreprises/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "lilas"
+      }
+    }
+  ],
+  "zones": {}
+}

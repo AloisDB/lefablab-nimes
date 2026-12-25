@@ -1,0 +1,112 @@
+---
+import LegalPage from "../components/legal/LegalPage.astro";
+import { DECLARATION_ETABLIE } from "../components/legal/maj";
+import { LIEN_RESERVATION, lienTelephone, nomEnPhrase, SITE } from "../data/site";
+import { formatJourMois } from "../lib/dates";
+const domaine = new URL(SITE.url).host;
+---
+
+<LegalPage
+  title="Déclaration d’accessibilité"
+  description={`L’accessibilité du site ${nomEnPhrase(SITE.nom, true)} : état de conformité, contenus non accessibles, contact et voies de recours.`}
+  chapo="Le site est conçu pour être lu et utilisé par tous : au clavier, avec un lecteur d’écran, avec un zoom fort ou les animations réduites."
+>
+  <p>
+    Cette déclaration s’applique au site {domaine}, édité par l’association {SITE.structure}, y compris l’espace de
+    réservation des membres, <code>{LIEN_RESERVATION}</code>, et les pages de réservation de l’équipe,{" "}
+    <code>/admin/reservations/</code>.
+  </p>
+
+  <h2>État de conformité</h2>
+  <p>
+    Le site {domaine} est <strong>non conforme</strong> au référentiel général d’amélioration de l’accessibilité (RGAA)
+    : il n’a pas encore été audité. Les défauts connus sont listés plus bas.
+  </p>
+
+  <h2>Ce qui est fait</h2>
+  <ul>
+    <li>
+      Texte courant de 18 px au moins (les étiquettes, dates, horaires et tarifs, la barre du haut et le bas de page
+      sont en 14 px), police conçue pour la lisibilité (Atkinson Hyperlegible), contrastes vérifiés au niveau AA.
+    </li>
+    <li>Navigation complète au clavier, focus toujours visible, lien « Aller au contenu ».</li>
+    <li>
+      L’état d’un atelier est toujours écrit en toutes lettres (« Complet », « Places disponibles »), jamais porté par
+      la seule couleur.
+    </li>
+    <li>
+      Les filtres de l’agenda et du journal sont des boutons qui disent s’ils sont actifs ; le nombre de résultats est
+      annoncé.
+    </li>
+    <li>
+      L’outil de réservation fonctionne sans JavaScript et au clavier ; ses textes ont un contraste au niveau AA et ses
+      pages tiennent dans un écran de 320 px de large.
+    </li>
+    <li>Les animations s’arrêtent quand le système demande de réduire les animations.</li>
+    <li>Les documents PDF s’ouvrent dans le navigateur, dans le même onglet.</li>
+  </ul>
+
+  <h2>Contenus non accessibles</h2>
+  <h3>Non-conformités connues</h3>
+  <ul>
+    <li>
+      Quatre des cinq documents PDF publiés (statuts de l’association, convocation à l’assemblée générale 2026,
+      portfolio des prestations, communiqué de presse du 30 novembre 2026) ne sont pas balisés : un lecteur d’écran les
+      lit mal. La page 4 des statuts est une image scannée, sans texte.
+    </li>
+    <li>
+      L’éditeur réservé aux membres du bureau (<code>/admin/</code>) repose sur deux logiciels libres, Decap CMS et Puck
+      : tous leurs écrans n’ont pas été vérifiés au clavier et au lecteur d’écran, et certains de leurs libellés et
+      consignes restent en anglais.
+    </li>
+    <li>
+      Dans l’outil de réservation, une session restée sans action se ferme au bout d’un délai qu’on ne peut ni régler ni
+      prolonger : une heure sur un formulaire rempli sans être connecté, douze heures pour un membre, deux heures pour
+      l’équipe.
+    </li>
+  </ul>
+  <h3>Services extérieurs</h3>
+  <p>
+    Les formulaires de HelloAsso (adhésion, dons, inscription à certains ateliers), de Google Forms (atelier réparation)
+    et de Mailchimp (lettre d’information), comme les billetteries des partenaires chez qui se réservent certains
+    ateliers, appartiennent à ces services : leur accessibilité n’a pas été vérifiée et dépend d’eux.
+  </p>
+
+  <h2>Établissement de cette déclaration</h2>
+  <p>
+    Cette déclaration a été établie le{" "}
+    <time
+      datetime={DECLARATION_ETABLIE}
+    >{`${formatJourMois(DECLARATION_ETABLIE)} ${DECLARATION_ETABLIE.slice(0, 4)}`}</time>
+    , sans audit, à partir des vérifications faites pendant la construction du site. Technologies utilisées : HTML, CSS
+    et JavaScript.
+  </p>
+
+  <h2>Retour d’information et contact</h2>
+  <p>
+    Si vous n’arrivez pas à accéder à un contenu ou à un service, écrivez à{" "}
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou appelez le{" "}
+    <a href={lienTelephone(SITE.telephone)}>{SITE.telephone}</a> : nous vous orientons vers une solution accessible ou
+    vous transmettons le contenu sous une autre forme.
+  </p>
+
+  <h2>Voies de recours</h2>
+  <p>
+    Si vous nous avez signalé un défaut d’accessibilité qui vous empêche d’accéder à un contenu ou à un service du site,
+    et que vous n’avez pas obtenu de réponse satisfaisante, vous pouvez :
+  </p>
+  <ul>
+    <li>
+      écrire un message au Défenseur des droits, par son{" "}
+      <a href="https://formulaire.defenseurdesdroits.fr/">formulaire en ligne</a> ;
+    </li>
+    <li>
+      contacter le <a href="https://www.defenseurdesdroits.fr/carte-des-delegues">délégué du Défenseur des droits</a> de
+      votre région ;
+    </li>
+    <li>
+      envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) à : Défenseur des droits, Libre réponse 71120,
+      75342 Paris CEDEX 07.
+    </li>
+  </ul>
+</LegalPage>

@@ -1,0 +1,16 @@
+{
+  "nom": "Snapmaker 3-en-1",
+  "pole": "numerique",
+  "espace": "impression-3d",
+  "modele": "Snapmaker",
+  "resume": "Une machine qui réunit trois outils : impression 3D, gravure laser et fraisage CNC.",
+  "caracteristiques": [
+    {
+      "libelle": "Fonctions",
+      "valeur": "impression 3D, gravure laser, CNC"
+    }
+  ],
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 60
+}

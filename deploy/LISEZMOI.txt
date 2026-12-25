@@ -1,0 +1,543 @@
+# Installer le nouveau site lefablab.fr
+
+Mode d'emploi pour la personne qui administre les serveurs du FabLab de Nîmes. Il accompagne le ZIP
+lefablab-AAAAMMJJ.zip : le site, son éditeur en ligne (lefablab.fr/admin/, pour que le bureau modifie le site
+lui-même), les réservations des machines et des formations (lefablab.fr/reserver/ pour les membres,
+lefablab.fr/admin/reservations/ pour l'équipe) et installer.sh, qui met tout en place.
+
+## En bref
+
+Le nouveau site s'installe sur le serveur nginx (le back-end), à côté de ce qui y tourne déjà. Pendant ce temps,
+lefablab.fr continue de montrer WordPress. Le jour choisi avec le bureau, une seule modification sur la machine
+Caddy (le frontal) fait passer lefablab.fr sur le nouveau site : c'est la bascule. Revenir à WordPress prend une
+minute.
+
+```
+Aujourd'hui :        visiteurs ──▶ Caddy (frontal) ──▶ WordPress
+Après la bascule :   visiteurs ──▶ Caddy (frontal) ──▶ nginx, port 8080 ──▶ nouveau site
+```
+
+| Où                   | Quoi                                            | Quand                         |
+| -------------------- | ----------------------------------------------- | ----------------------------- |
+| serveur nginx        | étapes 1 à 5 : installer, brancher, vérifier    | quand on veut                 |
+| machine Caddy        | étape 6 : la bascule                            | le jour choisi avec le bureau |
+| lefablab.fr/admin/   | choisir son mot de passe, inviter le bureau, ouvrir les réservations | juste après la bascule |
+
+## Avant de commencer
+
+Sur le serveur nginx, il faut un accès sudo, un accès à Internet (l'installateur télécharge les paquets du site)
+et :
+
+- PHP 8.2 ou plus récent, avec PHP-FPM et les extensions gd, exif, fileinfo, mbstring et pdo_sqlite ;
+- Node 24.22.1 ou plus récent (sans lui, le site s'installe, mais ni l'éditeur ni les réservations) ;
+- rsync et unzip, en plus de nginx.
+
+Pour vérifier :
+
+```
+php -v | head -n1; php -m | grep -ixE 'gd|exif|fileinfo|mbstring|pdo_sqlite'
+node -v; command -v rsync unzip
+```
+
+> Attendu : PHP 8.2 ou plus, les cinq extensions gd, exif, fileinfo, mbstring et pdo_sqlite, Node v24.22.1 ou plus,
+> et les chemins de rsync et unzip.
+
+Ce qui manque s'installe ainsi (Debian ou Ubuntu). Les deux dernières lignes seulement si Node manque ou est plus
+ancien que 24.22.1 :
+
+```
+sudo apt install php-fpm php-gd php-mbstring php-sqlite3 rsync unzip
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt install nodejs
+```
+
+Le contenu du ZIP (ateliers, actualités, pages) est celui de WordPress au 4 décembre 2026. Une fois le site
+installé, l'installateur ne remplace plus un contenu modifié en ligne : ce qui sera publié dans WordPress d'ici la bascule
+devra être ressaisi dans l'éditeur. Pour en avoir le moins possible, installer peu avant la bascule ; si
+WordPress a beaucoup changé, demander d'abord un ZIP à jour au vice-président.
+
+À décider avec le bureau :
+
+- le jour de la bascule : à partir de ce jour-là, plus rien n'est publié dans WordPress ;
+- le compte Google qui envoie les e-mails du site (étape 4) ;
+- plus tard, la machine qui recevra chaque nuit une copie des sauvegardes (annexe A).
+
+## Étape 1 — Copier le ZIP sur le serveur nginx et le décompresser
+
+Depuis son ordinateur (ou en téléchargeant le ZIP directement sur le serveur) :
+
+```
+scp lefablab-AAAAMMJJ.zip compte@serveur-nginx:
+```
+
+Puis, sur le serveur nginx, dans le dossier où se trouve le ZIP :
+
+```
+unzip lefablab-AAAAMMJJ.zip -d lefablab-AAAAMMJJ
+cd lefablab-AAAAMMJJ
+```
+
+AAAAMMJJ est la date du ZIP, par exemple lefablab-20261205.zip. Les commandes des étapes 2 à 5 se tapent toutes
+dans ce dossier. Le garder après l'installation : relancer son installateur remet cette version en place si une
+mise à jour future pose problème.
+
+## Étape 2 — Lancer l'installateur
+
+```
+sudo bash installer.sh --admin=prenom.nom
+```
+
+prenom.nom est l'identifiant du premier administrateur de l'éditeur, au choix (lettres minuscules sans accent,
+chiffres, points et tirets), par exemple marie.dupont. --admin ne sert que cette première fois.
+
+L'installateur crée deux comptes système (lefablab fabrique le site, lefablab-web fait tourner son PHP), met
+tout dans /srv/lefablab et fabrique le site une première fois (une à deux minutes). Vers la fin, il affiche :
+
+```
+Compte « prenom.nom » créé. Lien d'invitation, à usage unique, valable 7 jours :
+https://lefablab.fr/admin/invitation.php?jeton=…
+```
+
+puis, vers la fin, « ✓ Site installé : https://lefablab.fr ».
+
+> Copier ce lien d'invitation et le garder : il sert juste après la bascule, à choisir le mot de passe. Il ne
+> sert qu'une fois, reste valable 7 jours, et relancer l'installateur n'en donne pas d'autre. Lien perdu ou
+> expiré : annexe B.
+
+Les lignes en « ! » de la fin sont normales la première fois :
+
+| Ligne affichée                                                   | Ce qu'elle veut dire                             |
+| ---------------------------------------------------------------- | ------------------------------------------------ |
+| ! PHP-FPM : le pool du FabLab n'est pas en place, ou pas à jour  | réglé à l'étape 3                                |
+| ! nginx : la configuration du site n'est pas en place…           | réglé à l'étape 3                                |
+| ! E-mails : ceux du formulaire de contact et des réservations…   | réglé à l'étape 4                                |
+| ! PHP-FPM : un autre pool tourne encore sous www-data            | n'empêche pas le site de marcher ; annexe C      |
+
+S'il s'arrête sur une ligne en « ✗ », ou si l'éditeur et les réservations sont « inactifs », le message dit pourquoi :
+corriger, puis relancer la même commande. Ne pas basculer dans cet état : les boutons « Réserver » du site mèneraient
+à une page introuvable.
+
+| Message                                                          | Que faire                                        |
+| ---------------------------------------------------------------- | ------------------------------------------------ |
+| ✗ Lancer avec sudo                                               | sudo bash installer.sh --admin=prenom.nom        |
+| ✗ Première installation : nommer le premier compte…              | ajouter --admin=prenom.nom                       |
+| ✗ Dossier site/ absent : décompresser tout le ZIP                | se placer dans le dossier de l'étape 1           |
+| ✗ rsync est requis, PHP 8.2                                      | installer ce qui manque (Avant de commencer)     |
+| ✗ Extensions PHP manquantes : sudo apt install…                  | lancer la commande affichée, puis recommencer    |
+| ! Éditeur du site et réservations inactifs : il faut Node…       | installer Node 24 (Avant de commencer)           |
+| ! Éditeur du site et réservations inactifs : ce serveur n'a pas réussi à fabriquer le site | la raison suit ; souvent, pas d'accès à Internet pour les paquets |
+
+## Étape 3 — Brancher PHP et nginx
+
+A. Le PHP du site, dans son propre pool PHP-FPM, séparé des autres sites du serveur. À copier tel quel :
+
+```
+V=$(ls /etc/php | sort -V | tail -n1); echo "PHP-FPM $V"
+sudo cp serveur/php-fpm-lefablab.conf /etc/php/$V/fpm/pool.d/lefablab.conf
+sudo php-fpm$V -t && sudo systemctl reload php$V-fpm
+```
+
+> Attendu : « PHP-FPM 8.3 » (ou la version du serveur), puis « test is successful ». Le test passe avant le
+> rechargement, car un pool en erreur arrêterait aussi les autres sites.
+
+B. Le site dans nginx. Sur la première ligne, remplacer 192.168.x.y par l'adresse de la machine Caddy sur le
+réseau local (sur la machine Caddy : hostname -I ; ou 127.0.0.1 si Caddy tourne sur ce même serveur) :
+
+```
+CADDY=192.168.x.y
+sudo cp serveur/nginx-lefablab.conf /etc/nginx/sites-available/lefablab
+sudo sed -i "s/ADRESSE_DE_CADDY/$CADDY/" /etc/nginx/sites-available/lefablab
+sudo ln -sf /etc/nginx/sites-available/lefablab /etc/nginx/sites-enabled/lefablab
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+> Attendu : « syntax is ok » et « test is successful ».
+
+Si l'installateur a affiché « ! PHP-FPM : un autre pool tourne encore sous www-data » : annexe C (pas bloquant).
+
+## Étape 4 — Les e-mails du site (une seule fois)
+
+Le formulaire de contact écrit à maker@lefablab.fr, et les réservations écrivent aux membres (lien pour choisir leur
+mot de passe, confirmation, place libérée). Ces e-mails partent par Google, qui héberge cette boîte, avec le compte
+maker@lefablab.fr ; jamais directement de ce serveur, dont les envois seraient rejetés ou classés en indésirables.
+Rien à changer dans le DNS. Tant que cette étape n'est pas faite, le site marche, mais ces e-mails ne partent pas, et
+**aucun membre ne peut ouvrir de compte de réservation**.
+
+1. La personne qui gère le compte Google maker@lefablab.fr crée un « mot de passe d'application » sur
+   https://myaccount.google.com/apppasswords (la validation en deux étapes doit être activée sur ce compte).
+   Google affiche un mot de passe de 16 lettres.
+2. Sur le serveur nginx :
+
+```
+sudo apt install msmtp
+sudo install -d -m 0755 /etc/lefablab
+sudo install -m 0600 -o lefablab-web -g lefablab-web /dev/null /etc/lefablab/msmtprc
+sudoedit /etc/lefablab/msmtprc
+```
+
+Pendant l'installation de msmtp, à la question sur AppArmor, répondre Non. La dernière commande ouvre un fichier
+vide : y coller le texte ci-dessous, mettre les 16 lettres (sans espaces) à la place de
+MOT_DE_PASSE_D_APPLICATION, puis enregistrer et fermer (dans nano : Ctrl+O, Entrée, puis Ctrl+X). Ce mot de
+passe n'est écrit nulle part ailleurs, et seul le compte lefablab-web peut lire ce fichier.
+
+```
+defaults
+tls on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+syslog LOG_MAIL
+timeout 10
+account lefablab
+host smtp.gmail.com
+port 587
+domain lefablab.fr
+from maker@lefablab.fr
+auth on
+user maker@lefablab.fr
+password MOT_DE_PASSE_D_APPLICATION
+account default : lefablab
+```
+
+3. Essai :
+
+```
+printf 'Subject: Essai du serveur\n\nEssai\n' \
+  | sudo -u lefablab-web msmtp -C /etc/lefablab/msmtprc maker@lefablab.fr
+```
+
+> Attendu : le message arrive dans maker@lefablab.fr. Dans Gmail, « Afficher l'original » montre spf=pass ou
+> dkim=pass, et dmarc=pass.
+
+Autre possibilité, sans mot de passe d'application : le relais SMTP de Google Workspace, autorisé dans la console
+d'administration Google pour l'adresse IP publique de ce serveur. Dans le fichier : host smtp-relay.gmail.com et
+auth off, sans les lignes user et password. Un envoi refusé est noté dans /var/log/lefablab/php.log et dans
+le journal du système (msmtp, lefablab-reservations). Ceux des réservations sont réessayés tout seuls pendant
+sept jours.
+
+## Étape 5 — Vérifier, avant la bascule
+
+Sur le serveur nginx :
+
+```
+curl -sI -H 'Host: lefablab.fr' http://127.0.0.1:8080/ | head -n1
+curl -sI -H 'Host: lefablab.fr' http://127.0.0.1:8080/admin | grep -i '^location'
+curl -sI -H 'Host: lefablab.fr' http://127.0.0.1:8080/reserver/ | head -n1
+curl -sI -H 'Host: lefablab.fr' http://127.0.0.1:8080/admin/reservations | grep -i '^location'
+curl -sI -H 'Host: lefablab.fr' http://127.0.0.1:8080/agenda/2026-12/ | grep -i '^location'
+```
+
+> Attendu, dans l'ordre : HTTP/1.1 200 OK, Location: /admin/, HTTP/1.1 200 OK, Location: /admin/reservations/, puis
+> Location: /agenda/.
+
+Puis la tâche planifiée des réservations, avec la même commande que cron :
+
+```
+sudo -u lefablab-web php -d sendmail_path="/usr/bin/msmtp -C /etc/lefablab/msmtprc -t -i" \
+  /srv/lefablab/editeur/bin/reservations.php entretien; echo $?
+```
+
+> Attendu : 0, et rien d'autre. Cron la lance toutes les 2 minutes ; ses erreurs : journalctl -t lefablab-reservations.
+
+Enfin, depuis la machine Caddy (à la place de 192.168.x.z, l'adresse du serveur nginx), une visite comme si elle venait
+d'une adresse IPv6 :
+
+```
+curl -sI -H 'Host: lefablab.fr' -H 'X-Forwarded-For: 2001:db8::1' http://192.168.x.z:8080/reserver/ | head -n1
+```
+
+> Attendu : HTTP/1.1 200 OK.
+
+## Étape 6 — La bascule
+
+Le jour choisi avec le bureau ; à partir de ce jour-là, plus rien n'est publié dans WordPress. Sur la machine
+Caddy, dans son Caddyfile (en général /etc/caddy/Caddyfile) :
+
+1. Mettre en commentaire (un # au début de chaque ligne) les blocs lefablab.fr { … } et www.lefablab.fr { … }
+   qui mènent aujourd'hui à WordPress. Ne pas les effacer : ils servent à revenir en arrière.
+2. Coller à leur place les deux blocs du fichier serveur/Caddyfile du ZIP, c'est-à-dire ses lignes sans # (sur
+   le serveur nginx, grep -v '^#' serveur/Caddyfile les affiche).
+3. Dans ce qui vient d'être collé, remplacer ADRESSE_DU_BACKEND par l'adresse du serveur nginx sur le réseau
+   local (sur le serveur nginx : hostname -I).
+4. Regarder les autres adresses en lefablab.fr (les sous-domaines, dans le DNS). Le fichier du ZIP demande aux
+   navigateurs de n'ouvrir qu'en HTTPS le site et tous ses sous-domaines, pendant un an. Si l'un d'eux ne répond
+   qu'en HTTP, enlever « ; includeSubDomains » de la ligne Strict-Transport-Security.
+
+   Facultatif, à voir avec l'administrateur de Caddy, car ce réglage vaut pour tous ses sites : quand nginx ne répond
+   pas, Caddy note l'adresse entière de la demande, lien à usage unique compris. Pour l'éviter, mettre dans le bloc
+   d'options, en tête du Caddyfile (le créer s'il n'y en a pas : une accolade ouvrante, ces lignes, une fermante) :
+
+```
+  log {
+    format filter {
+      wrap json
+      fields {
+        request>uri regexp \?.* ""
+        request>headers>Referer delete
+      }
+    }
+  }
+```
+
+5. Vérifier, puis recharger Caddy (recharger, pas redémarrer : les autres sites ne sont pas coupés) :
+
+```
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+```
+
+> Attendu : « Valid configuration », puis https://lefablab.fr/ montre le nouveau site.
+
+Avec le réglage facultatif du point 4, un essai, à une heure creuse car il coupe un instant tous les sites de nginx :
+sudo systemctl stop nginx, ouvrir https://lefablab.fr/reserver/?essai=1, sudo systemctl start nginx ; puis, sur la
+machine Caddy, sudo journalctl -u caddy --since -10min : la demande y est, sans « essai=1 ».
+
+Revenir à WordPress, si besoin : dans le Caddyfile, enlever les # des anciens blocs et en mettre devant les
+nouveaux, puis la même commande. WordPress n'a pas été touché ; ce qui a été saisi entre-temps dans le nouvel
+éditeur n'y est pas reporté.
+
+## Juste après la bascule
+
+1. Ouvrir le lien d'invitation de l'étape 2 et choisir son mot de passe (12 caractères au moins, et ni son
+   identifiant ni son nom). Puis, dans l'éditeur (https://lefablab.fr/admin/), « Comptes » : inviter les
+   autres membres du bureau, et leur transmettre les deux modes d'emploi du ZIP : GUIDE-EDITEUR.md pour
+   l'éditeur, GUIDE-RESERVATIONS.md pour les réservations. Chaque compte a son rôle : « Éditeur du site »,
+   « Réservations », ou les deux avec « Site et réservations ».
+2. Ouvrir les réservations, dans https://lefablab.fr/admin/reservations/ :
+   - « Machines » et « Horaires et règles » : relire ce qui est prérempli (machines, places, formations exigées,
+     prix, horaires). Une machine se ferme, s'ajoute ou se supprime ici ; une machine ajoutée reste fermée tant qu'elle
+     n'est pas ouverte ici ;
+   - d'abord, avant tout import, inscrire les personnes déjà inscrites aux séances à venir par formulaire, par e-mail ou
+     dans FabManager, que l'outil ne connaît pas : « Membres », « Ajouter un membre », noter sur sa fiche le « Dernier
+     jour de l'adhésion », puis « Séances », ouvrir la séance, « Inscrire ». Tant que les adhésions ne sont pas
+     importées, aucun autre membre ne peut prendre les places des séances réservées aux membres ; commencer par les
+     séances ouvertes à tous ;
+   - « Membres » : importer l'export des adhésions de HelloAsso (fichier CSV). Une personne sans compte retrouve son
+     adhésion toute seule le jour où elle crée le sien, sur https://lefablab.fr/reserver/, avec la même adresse
+     e-mail et le même nom ;
+   - toujours dans « Membres » : valider les formations déjà suivies par chacun. Sans cela, personne ne peut réserver
+     une machine qui demande une formation. Les suivantes se valident depuis la séance, dans « Séances ».
+3. Ressaisir dans l'éditeur ce qui a été publié dans WordPress après le 4 décembre 2026.
+4. Vérifier :
+   - https://lefablab.fr/agenda/2026-12/ mène à l'agenda, et https://lefablab.fr/feed/ au fil d'actualités ;
+   - un message envoyé depuis https://lefablab.fr/contact/ arrive dans maker@lefablab.fr ;
+   - un compte créé sur https://lefablab.fr/reserver/ avec sa propre adresse reçoit son lien par e-mail ;
+   - sur le serveur nginx, sudo tail /var/log/nginx/lefablab/access.log : chaque ligne commence par l'adresse IP
+     d'un visiteur. Si toutes commencent par l'adresse de la machine Caddy, refaire l'étape 3 B avec la bonne
+     adresse : sinon les limites du formulaire, des créations de compte et des essais de mot de passe
+     s'appliqueraient à tous les visiteurs ensemble ;
+   - le lendemain, sur le serveur nginx, sudo tail -n 3 /var/log/lefablab-sauvegarde.log : la dernière ligne commence
+     par une date suivie de « sauvegarde », et aucune des lignes affichées ne contient « ! » (« ! réservations NON
+     sauvegardées » : annexe A).
+
+## Mises à jour (plus tard)
+
+Avec un nouveau ZIP : le décompresser dans un nouveau dossier (étape 1), puis, depuis ce dossier, dans l'ordre :
+
+1. refaire l'étape 3 B, avec la même adresse de la machine Caddy : elle met en place la nouvelle configuration nginx,
+   sans effet sur le site en ligne ;
+2. lancer l'installateur, sans --admin :
+
+```
+sudo bash installer.sh
+```
+
+3. refaire l'étape 3 A, si l'installateur affiche que le pool PHP-FPM n'est « pas à jour ».
+
+La mise à jour apporte le nouveau code et les nouveaux textes, sans défaire le travail du bureau : une page, une fiche
+ou un réglage que personne n'a modifié en ligne depuis la dernière livraison suit le ZIP ; ce que le bureau a modifié
+ou supprimé reste comme il l'a laissé. Les comptes et les réservations ne sont jamais touchés.
+
+Si l'installateur s'arrête sur « ✗ La configuration nginx en place date d'avant les réservations », le point 1 manque :
+les boutons « Réserver » du site mèneraient à une page introuvable. Rien n'a été modifié : le faire, puis relancer.
+
+Quand un même texte a changé des deux côtés, la version en ligne est gardée et l'installateur l'annonce, avec la
+commande qui prend la version du ZIP à la place. Exemple pour la page d'accueil :
+
+```
+sudo bash installer.sh --remplacer=pages/accueil.json
+```
+
+Les versions d'avant la mise à jour restent dans /srv/lefablab/source.maj-contenu/avant jusqu'à la suivante.
+
+Si la fabrication échoue, l'installateur remet la version d'avant (code et textes) et s'arrête sur « Mise à jour non
+appliquée » : le site en ligne et l'éditeur ne changent pas. Si la raison affichée désigne une fiche, la faire corriger
+dans l'éditeur, puis relancer.
+Détails : /srv/lefablab/fabrication/.publication.log.
+
+---
+
+# Annexes
+
+## A. Sauvegardes
+
+Dès l'installation, chaque nuit à 3 h 40, /etc/cron.d/lefablab-sauvegarde range dans
+/srv/lefablab/sauvegardes/AAAAMMJJ-HHMMSS/ :
+
+- contenu.tar.gz : tout le contenu (textes, réglages, images, PDF, journal des modifications) ;
+- comptes.json : les comptes de l'éditeur et de l'équipe (pas les sessions) ;
+- reservations.sqlite : les réservations (membres, formations validées, machines, séances, règlements).
+
+Elles sont gardées 30 jours ; une ligne par nuit dans /var/log/lefablab-sauvegarde.log. Une ligne « ! réservations NON
+sauvegardées » y signale une base abîmée. Cette nuit-là n'a pas de fichier reservations.sqlite, et plus aucune nuit n'est
+effacée tant que la copie échoue. Remettre la dernière bonne copie (ci-dessous) ; pour trouver sa date, depuis une
+session root (sudo -i) :
+
+```
+ls -l /srv/lefablab/sauvegardes/*/reservations.sqlite
+```
+
+**Copie sur une autre machine.** Une copie sur le même disque ne survit pas à ce disque. Avant de la mettre en
+place : la page Confidentialité du site dit que les sauvegardes restent chez l'hébergeur, 30 jours ; y faire
+écrire d'abord où vont ces copies et combien de temps elles y restent (src/pages/confidentialite.astro). Puis,
+depuis une session root (sudo -i), créer la clé ssh de root si elle manque :
+
+```
+ls /root/.ssh/id_ed25519.pub || ssh-keygen -t ed25519
+```
+
+rsync doit être installé aussi sur la machine distante. Ajouter le contenu de /root/.ssh/id_ed25519.pub au fichier
+~/.ssh/authorized_keys du compte de cette machine, puis :
+
+```
+ssh utilisateur@machine true
+ssh -o BatchMode=yes utilisateur@machine true
+```
+
+La première commande demande d'accepter l'empreinte de la machine (la vérifier) ; la seconde doit répondre sans
+rien demander. Enfin, dans /etc/cron.d/lefablab-sauvegarde, remplacer la ligne COPIE_DISTANTE="" par celle-ci, à
+la même place (une ligne ajoutée à la fin du fichier ne compterait pas) :
+
+```
+COPIE_DISTANTE=utilisateur@machine:/dossier/
+```
+
+L'installateur garde ce réglage à chaque mise à jour, et la machine distante garde ses copies aussi longtemps
+qu'elle le décide. Sans ces étapes, la copie échoue chaque nuit (« Host key verification failed », « Permission
+denied », ou « rsync: command not found » si rsync manque sur la machine distante) : seul
+/var/log/lefablab-sauvegarde.log le dit, et la sauvegarde reste sur ce serveur. Le lendemain,
+tail -n 3 /var/log/lefablab-sauvegarde.log doit finir par une ligne « sauvegarde …, copiée vers
+utilisateur@machine:/dossier/ ».
+
+**Remettre une sauvegarde**, après une réinstallation sur un serveur neuf ou pour revenir en entier à une nuit
+donnée, depuis une session root (sudo -i), en remplaçant AAAAMMJJ-HHMMSS par la date choisie. Dans l'ordre : la
+deuxième commande n'efface le contenu actuel que si l'archive se lit, les deux suivantes remettent le contenu et les
+comptes de l'équipe, la dernière fait refaire le site dans la minute. Les réservations se remettent à part, plus bas.
+
+Sur un serveur neuf : faire d'abord les étapes 1 à 4, puis ramener la nuit choisie depuis la machine distante, par
+exemple rsync -a utilisateur@machine:/dossier/AAAAMMJJ-HHMMSS /srv/lefablab/sauvegardes/ . Les comptes de la sauvegarde
+remplacent alors celui que --admin vient de créer : son lien d'invitation ne sert plus.
+
+```
+S=/srv/lefablab/sauvegardes/AAAAMMJJ-HHMMSS
+tar -tzf $S/contenu.tar.gz >/dev/null &&
+  sudo -u lefablab-web find /srv/lefablab/contenu -type f -delete
+cat $S/contenu.tar.gz | sudo -u lefablab-web \
+  sh -c 'umask 027; tar -xzf - -C /srv/lefablab/contenu'
+cat $S/comptes.json | sudo -u lefablab-web \
+  sh -c 'umask 077; cd /srv/lefablab/editeur-donnees && cat > comptes.neuf &&
+  test -s comptes.neuf && mv comptes.neuf comptes.json'
+sudo -u lefablab-web touch /srv/lefablab/contenu/.a-publier
+```
+
+Les comptes de l'équipe reviennent aussi à cette nuit-là : un compte retiré depuis retrouve son accès (le retirer de
+nouveau dans « Comptes »), et un mot de passe changé depuis redevient l'ancien. Pour ne remettre que le contenu, sauter
+la commande comptes.json : elle sert surtout sur un serveur neuf.
+
+**Remettre les réservations** de cette nuit-là, avec la même première ligne S=… Tout ce qui a été réservé, annulé ou
+validé depuis est perdu : le faire à une heure où personne ne réserve, et prévenir l'équipe. Un compte de membre
+supprimé depuis revient aussi : le supprimer de nouveau.
+
+```
+cat $S/reservations.sqlite | sudo -u lefablab-web \
+  sh -c 'umask 077; cd /srv/lefablab/editeur-donnees && cat > reservations.neuf &&
+  test -s reservations.neuf && rm -f reservations.sqlite-* && mv reservations.neuf reservations.sqlite'
+```
+
+Si cette nuit-là n'a pas de copie des réservations, la commande le dit (« No such file or directory ») et ne change rien.
+
+Pour une seule fiche ou une seule image, sans effacer le reste, avec la même première ligne S=…, nommer son chemin à la
+fin de la commande tar ; la dernière ligne fait refaire le site dans la minute :
+
+```
+cat $S/contenu.tar.gz | sudo -u lefablab-web \
+  sh -c 'umask 027; tar -xzf - -C /srv/lefablab/contenu ./medias/photo.jpg'
+sudo -u lefablab-web touch /srv/lefablab/contenu/.a-publier
+```
+
+**Copie du contenu à joindre à une demande d'évolution du site** (guide de l'éditeur, §9) : textes, réglages,
+images et PDF, sans les fichiers cachés (journal des modifications, qui nomme les membres, et corbeille), qui
+restent sur le serveur :
+
+```
+sudo -u lefablab-web sh -c 'cd /srv/lefablab/contenu &&
+  find . -type f ! -path "*/.*" -print0 | tar -czf - --null -T -' \
+  > contenu-pour-la-demande.tar.gz
+```
+
+## B. Lien d'invitation perdu ou expiré, mot de passe oublié
+
+Pour le premier administrateur dont le lien a expiré, ou le dernier administrateur qui a oublié son mot de passe :
+
+```
+sudo -u lefablab-web php /srv/lefablab/editeur/bin/compte.php inviter prenom.nom
+```
+
+La commande affiche un nouveau lien pour ce compte, valable 7 jours. L'ancien mot de passe reste valable tant que
+le lien n'a pas servi. Les autres membres, eux, se gèrent dans l'éditeur (« Comptes »).
+
+## C. Sécurité : le pool PHP par défaut (www-data)
+
+Le PHP du FabLab tourne dans son propre pool, sous son propre compte (lefablab-web). Cette séparation n'est
+complète que si plus aucun PHP ne tourne sous www-data, le compte de nginx : tout PHP qui tourne sous www-data
+peut joindre le socket de ce pool et y faire exécuter du code sous lefablab-web (comptes de l'éditeur, contenu,
+mot de passe d'envoi des e-mails). C'est le cas du pool par défaut de PHP-FPM, s'il sert à un autre site du
+même serveur. À régler pour cet autre site : un compte propre pour ce pool (lignes user et group de
+/etc/php/8.3/fpm/pool.d/www.conf), avec les droits de ses dossiers et ses tâches cron. Le site du FabLab marche
+sans, mais l'installateur le signalera à chaque passage tant que ce n'est pas fait.
+
+## D. Ce que l'installateur pose sur le serveur
+
+| Emplacement                        | Contenu                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| /srv/lefablab/site                 | le site public (fichiers statiques seulement)                                      |
+| /srv/lefablab/source               | les sources livrées et le formulaire de contact                                    |
+| /srv/lefablab/source.precedent     | les sources d'avant la dernière mise à jour, remises si elle échoue                |
+| /srv/lefablab/source.maj-contenu   | le contenu d'avant (avant/) et d'après (apres/) la dernière mise à jour (root seulement) |
+| /srv/lefablab/contenu              | le contenu modifié en ligne (compte lefablab-web)                                  |
+| /srv/lefablab/fabrication          | la fabrication du site (compte lefablab) ; .publication.log : la dernière          |
+| /srv/lefablab/contenu-historique   | les copies des textes avant chaque publication (60 au plus, 6 mois au plus)        |
+| /srv/lefablab/editeur              | le code de l'éditeur et des réservations                                           |
+| /srv/lefablab/editeur-donnees      | les comptes, les sessions et la base des réservations, reservations.sqlite (lisibles du seul compte lefablab-web) |
+| /srv/lefablab/tmp                  | les fichiers temporaires du PHP du site et les compteurs du formulaire de contact  |
+| /srv/lefablab/.editeur-en-service  | repère : l'éditeur est en service, l'installateur ne remplace plus le contenu ; ne jamais l'effacer |
+| /srv/lefablab/sauvegardes          | les sauvegardes de la nuit (root seulement, 30 jours)                              |
+| /var/log/nginx/lefablab            | les journaux du serveur web pour ce site, gardés 6 mois (/etc/logrotate.d/lefablab) |
+| /var/log/lefablab/php.log          | les messages d'erreur du PHP du site, gardés 6 mois (/etc/logrotate.d/lefablab)    |
+| /var/log/lefablab-sauvegarde.log   | une ligne par sauvegarde de la nuit                                                |
+| /etc/cron.d/lefablab-site          | la publication, chaque minute quand un membre a enregistré une modification, et chaque nuit à 0 h 07 (heure du serveur) pour que l'agenda suive la date |
+| /etc/cron.d/lefablab-reservations  | toutes les 2 minutes : séances de l'agenda, e-mails en attente, données à effacer ; ses erreurs : journalctl -t lefablab-reservations |
+| /etc/cron.d/lefablab-sauvegarde    | la sauvegarde de la nuit                                                           |
+
+Si une page de l'éditeur ou des réservations ne répond pas, chercher dans /var/log/nginx/lefablab/access.log la ligne de
+cette page et son code : 502 (le PHP du site est arrêté), 504 (il a mis trop de temps), 413 (envoi trop lourd) ou 429
+(trop de demandes à la suite). Puis lire /var/log/lefablab/php.log. Le fichier error.log de nginx ne garde rien de ces
+pages : il y écrirait des adresses entières, avec des liens à usage unique et des noms.
+
+## E. Bascule : préparer le ZIP (pour le vice-président, pas pour l'installation)
+
+Avant de faire le ZIP de la bascule, depuis le dossier du projet, lister ce qui a changé dans WordPress depuis la
+dernière reprise du contenu (sa date et son heure en argument ; par défaut le 4 décembre 2026 à 11 h 24) :
+
+```
+node deploy/changements-wordpress.mjs 2026-12-04T11:24:00+01:00
+```
+
+« à reprendre » : créer la fiche sous le nom de fichier indiqué (l'ancienne adresse reste ainsi valable) ;
+« à comparer » : vérifier date, horaire, « complet » et inscription ; « à vérifier » : la fiche n'est plus dans
+WordPress (supprimée, dépubliée ou renommée, un atelier annulé par exemple) : demander au bureau s'il faut la
+retirer ou la corriger. Puis valider le site en local (npm run build, puis npm run editeur) et faire le ZIP :
+
+```
+./deploy/deploy.sh --zip
+```
+
+La commande refait le site et le teste, puis range dans livraison/ le ZIP du jour et ce guide en PDF. Elle nomme aussi les
+anciens ZIP : les supprimer, et ne téléverser que celui du jour.

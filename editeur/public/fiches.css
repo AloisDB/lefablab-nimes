@@ -1,0 +1,72 @@
+/* « Fiches et réglages » (fiches.php): the status line over Decap CMS, and the few Decap colours that fail WCAG 1.4.3
+   (decap-cms 3.18.0, package.json: check them again with axe at each update). */
+
+/* Decap's grey #798291 is 3.9:1 on white and the teal of « Publier » 3:1 under white text. body.fiches outranks
+   Decap's own classes, injected after this file; active links keep Decap's blue. */
+body.fiches [class*="AppHeaderButton"]:not(.header-link-active),
+body.fiches [class*="AppHeaderSiteLink"],
+body.fiches [class*="SidebarNavLink"]:not(.sidebar-active),
+body.fiches [class*="CollectionTopDescription"],
+body.fiches [class*="ControlButton"] {
+  color: #4f5664;
+}
+body.fiches [class*="PublishButton"] {
+  background-color: #117a8b;
+}
+
+/* Optional for the form (the settings stay savable while the bureau looks for it), compulsory for the law: the
+   label says so, Decap's « (optionnel) » would contradict it. */
+body.fiches label[for^="hebergeurContact-field-"] > span {
+  display: none;
+}
+
+.etat-flottant {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 100000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.9rem;
+  max-width: min(36rem, calc(100vw - 24px));
+  padding: 0.5rem 0.9rem;
+  border-radius: 4px;
+  background: #5a2b6e;
+  color: #fff;
+  font:
+    0.875rem / 1.4 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  box-shadow: 0 6px 18px rgb(58 58 58 / 0.3);
+}
+.etat-flottant p {
+  margin: 0;
+  flex-basis: 100%;
+  color: inherit;
+} /* Decap colours every p dark grey */
+.etat-flottant a {
+  color: #fff;
+  font-weight: 600;
+}
+.etat-flottant[data-etat="erreur"] {
+  background: #6f1c1c;
+}
+.etat-flottant pre {
+  flex-basis: 100%;
+  margin: 0.3rem 0 0;
+  font:
+    0.75rem / 1.4 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  max-height: 30vh;
+  overflow: auto;
+}
+.etat-flottant :focus-visible {
+  outline: 3px solid #e8dec3;
+  outline-offset: 2px;
+}

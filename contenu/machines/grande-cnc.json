@@ -1,0 +1,39 @@
+{
+  "nom": "Grande CNC bois 3 axes",
+  "pole": "numerique",
+  "espace": "bois",
+  "modele": "OuiMill 3",
+  "resume": "Fraiseuse numérique pour usiner de grands panneaux : mobilier, agencements, lettrages, panneaux et pièces techniques.",
+  "description": "Le grand router CNC est piloté sous LinuxCNC et programmé avec Fusion 360. L'initiation CNC bois forme à la préparation des parcours d'usinage avec Fusion 360 (niveau débutant requis sur le logiciel).\n\nIl a servi, par exemple, au tronc de l'arbre des engagements pour Nîmes Métropole et aux 50 gondoles de l'Atelier du Sel de Camargue.",
+  "photo": "medias/cnc-usinage-crocodile.jpg",
+  "alt": "Un crocodile en bois usiné sur la grande CNC",
+  "cote": "2500 × 1250 mm",
+  "caracteristiques": [
+    {
+      "libelle": "Axes",
+      "valeur": "3"
+    },
+    {
+      "libelle": "Table",
+      "valeur": "2500 × 1250 mm, 200 mm en hauteur"
+    },
+    {
+      "libelle": "Panneaux usinés",
+      "valeur": "grands formats jusqu'à 1220 × 2440 mm, 32 mm d'épaisseur"
+    },
+    {
+      "libelle": "Pilotage",
+      "valeur": "LinuxCNC"
+    },
+    {
+      "libelle": "Programmation",
+      "valeur": "Fusion 360"
+    }
+  ],
+  "tarif": "40 €/h",
+  "tarifNote": "ou 350 € les 10 heures",
+  "initiation": "CNC",
+  "habilitation": true,
+  "aConfirmer": true,
+  "ordre": 20
+}

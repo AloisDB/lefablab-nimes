@@ -1,0 +1,46 @@
+---
+// Outcome of a send, in the two forms posted to /contact.php. The handler sends the visitor back with
+// ?envoi=ok|erreur&motif=<reason> and the message to show as #target (#envoi-ok, #envoi-erreur, #envoi-<motif>), so it
+// shows even without JavaScript (global.css); with it, src/lib/formulaire.ts focuses it, which has it read out, and
+// marks the field to correct (data-champ). The motifs are those of public/contact.php.
+import { SITE } from "../../data/site";
+
+interface Props {
+  /** Thanks after a send that went through. */
+  ok: string;
+}
+const { ok } = Astro.props;
+const CHAMPS = [
+  { motif: "prenom", texte: "Indiquez votre prénom." },
+  { motif: "nom", texte: "Indiquez votre nom." },
+  { motif: "email", texte: "Vérifiez votre adresse e-mail : elle doit avoir la forme nom@domaine.fr." },
+  { motif: "message", texte: "Votre message doit compter au moins 10 caractères." },
+];
+---
+
+<p class="message message--ok" id="envoi-ok" role="status" tabindex="-1" hidden data-envoi="ok">
+  {ok}
+</p>
+<p class="message message--erreur" id="envoi-erreur" role="alert" tabindex="-1" hidden data-envoi="erreur">
+  L’envoi n’a pas abouti. Écrivez-nous directement à <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+</p>
+<p class="message message--erreur" id="envoi-delai" role="alert" tabindex="-1" hidden data-envoi="delai">
+  Envoi trop rapide : vérifiez votre saisie, puis renvoyez le formulaire dans quelques secondes.
+</p>
+<p class="message message--erreur" id="envoi-limite" role="alert" tabindex="-1" hidden data-envoi="limite">
+  Trop d’envois dans l’heure : réessayez plus tard, ou écrivez-nous directement à{" "}
+  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+</p>
+{CHAMPS.map((c) => (
+  <p
+    class="message message--erreur"
+    id={`envoi-${c.motif}`}
+    role="alert"
+    tabindex="-1"
+    hidden
+    data-envoi={c.motif}
+    data-champ={c.motif}
+  >
+    {c.texte}
+  </p>
+))}

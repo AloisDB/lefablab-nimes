@@ -1,0 +1,77 @@
+{
+  "root": {
+    "props": {
+      "titre": "Laboratoire",
+      "description": "Le laboratoire du FabLab de Nîmes : nouvelles manières d'apprendre, multisensoriel et handicap, technologies de crise et low-tech. Projets et financeurs."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Laboratoire",
+        "titre": "Notre laboratoire",
+        "chapo": "Un espace pour tester, expérimenter et développer nos idées autour de différents grands enjeux qui nous tiennent à cœur : les nouvelles manières d'apprendre, les technologies de crise et les low-tech, ainsi que l'inclusivité et la multisensorialité.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "Voir nos projets",
+            "lien": "#projets-laboratoire-titre",
+            "style": "principal"
+          }
+        ],
+        "alt": "Mini-éolienne en bois fabriquée pendant le parcours Etape Green Maker",
+        "cote": "",
+        "fond": "papier",
+        "photo": "medias/etape-green-maker-eolienne.jpg"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "presentation",
+        "surtitre": "Trois grands sujets",
+        "titre": "Chercher, tester, partager",
+        "texte": "<p>Le FabLab de Nîmes, c'est aussi un laboratoire qui porte des projets de recherche autour de trois grands sujets : les nouvelles manières d'apprendre, le multisensoriel et le handicap, ainsi que les technologies de crise et le low-tech.</p><p>Les différents projets portés au sein de notre laboratoire sont financés grâce à différentes sources de financement, publiques ou privées, notamment par l'intermédiaire de fondations et d'appels à projets publics et privés.</p><p>La partie laboratoire nous permet également de proposer à des acteurs locaux de participer à ces travaux, notamment en devenant bêta-testeurs ou en faisant participer leurs bénéficiaires à des cycles de formation-action, gratuitement.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "projets",
+        "section": "projets-laboratoire",
+        "surtitre": "",
+        "titre": ""
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "beta-testeurs",
+        "titre": "Devenir bêta-testeur",
+        "texte": "<p>Votre structure veut participer à nos travaux ou faire bénéficier ses publics d'un cycle de formation-action gratuit ? Écrivez-nous.</p>",
+        "boutons": [
+          {
+            "texte": "Nous écrire",
+            "lien": "/contact/",
+            "style": "principal"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "financeurs",
+        "section": "financeurs",
+        "surtitre": "",
+        "titre": ""
+      }
+    }
+  ],
+  "zones": {}
+}

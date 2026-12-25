@@ -1,0 +1,79 @@
+---
+// Frame of a detail page (session, machine, article, project): the way back to its list, the title, a photo
+// (3:2) if there is one, the text, and the data plate on the side.
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import type { ImageRef } from "../../blocs/donnees";
+import { media } from "../../data/photos";
+
+interface Props {
+  title: string;
+  /** Browser tab title, when it must say more than the heading: a session or an article adds its date, others share its title. */
+  titrePage?: string;
+  description: string;
+  /** The list it belongs to: { href: "/agenda/", label: "Agenda" }. */
+  rubrique: { href: string; label: string };
+  image?: ImageRef;
+  alt?: string;
+  /** The photo as stored ("medias/atelier.jpg"): a copy of it is the page's sharing image. */
+  photo?: string;
+  /** Day an article was published, "2026-12-04". */
+  publie?: string;
+}
+const { title, titrePage, description, rubrique, image, alt, photo, publie } = Astro.props;
+// Sharing image: JPEG, which every network reads, 1200 px wide at most (never enlarged), with its true size; a
+// transparent PNG gets the paper of the site behind it, not black.
+const source = media(photo);
+const copie = source
+  ? await getImage({ src: source, width: Math.min(1200, source.width), format: "jpeg", background: "#fbf8f0" })
+  : undefined;
+const partage = copie && {
+  src: copie.src,
+  width: Number(copie.attributes.width),
+  height: Number(copie.attributes.height),
+  alt: alt || title,
+};
+---
+
+<Base title={titrePage ?? title} description={description} section={rubrique.href} image={partage} publie={publie}>
+  <article class="fiche">
+    <header class="bande bande--serree fond-papier fiche__tete">
+      <div class="wrap fiche__grille">
+        <div class="fiche__titre">
+          <a class="fiche__retour mono" href={rubrique.href}>
+            {rubrique.label}
+          </a>
+          <slot name="avant-titre" />
+          <h1>{title}</h1>
+          <slot name="apres-titre" />
+        </div>
+        {image ? (
+          <div class="cadre cadre--3-2 fiche__photo">
+            <img
+              src={image.src}
+              srcset={image.srcset}
+              sizes="(max-width: 899px) 92vw, 41vw"
+              width={image.width}
+              height={image.height}
+              alt={alt ?? ""}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        ) : null}
+      </div>
+    </header>
+    <div class="bande bande--serree fond-papier fiche__suite">
+      <div class="wrap fiche__corps">
+        <div class="riche fiche__texte">
+          <slot />
+        </div>
+        <aside class="fiche__aside" aria-label="En bref">
+          <slot name="aside" />
+        </aside>
+      </div>
+    </div>
+    <slot name="apres" />
+  </article>
+</Base>

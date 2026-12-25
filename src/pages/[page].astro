@@ -1,0 +1,23 @@
+---
+// Every page of the page editor but the home page (src/data/pages.ts): drawn from contenu/pages/<id>.json.
+import type { GetStaticPaths } from "astro";
+import Base from "../layouts/Base.astro";
+import PageBlocs from "../components/PageBlocs.astro";
+import { PAGES_PUCK } from "../data/pages";
+
+// getStaticPaths is hoisted out of the frontmatter: the glob has to live inside it.
+export const getStaticPaths = (() => {
+  const fichiers = import.meta.glob<unknown>("../../contenu/pages/*.json", { eager: true, import: "default" });
+  return PAGES_PUCK.filter((p) => p.id !== "accueil").map((p) => {
+    const brut = fichiers[`../../contenu/pages/${p.id}.json`];
+    if (!brut) throw new Error(`Page manquante : contenu/pages/${p.id}.json (listée dans src/data/pages.ts)`);
+    return { params: { page: p.adresse.slice(1, -1) }, props: { p, brut } };
+  });
+}) satisfies GetStaticPaths;
+
+const { p, brut } = Astro.props;
+---
+
+<Base title={p.titre} description={p.description} section={p.adresse}>
+  <PageBlocs brut={brut} fichier={`contenu/pages/${p.id}.json`} />
+</Base>

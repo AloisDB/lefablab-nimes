@@ -1,0 +1,62 @@
+{
+  "presentation": "Ouvert depuis le 6 février 2020, le FabLab de Nîmes est un grand atelier ouvert à tous pour travailler le bois, le métal, le textile et les plastiques, faire de l'électronique et passer rapidement d'une idée à sa réalisation. Il est géré et animé par l'association loi 1901 Les Incroyables Possibles, créée en 2017, en partenariat avec Nîmes Métropole et avec le soutien de la Région Occitanie. On y apprend à faire soi-même et avec l'aide des autres, de pair à pair.",
+  "bureau": [
+    {
+      "nom": "Arnaud Deroche",
+      "role": "Président"
+    },
+    {
+      "nom": "Aloïs Dubois-Bantegnie",
+      "role": "Vice-président"
+    },
+    {
+      "nom": "Hugo Morlon",
+      "role": "Trésorier"
+    },
+    {
+      "nom": "Béatrice Gisclard",
+      "role": "Secrétaire"
+    },
+    {
+      "nom": "Pauline Guuinic",
+      "role": "Vice-secrétaire"
+    }
+  ],
+  "bureauMaj": "Bureau élu à l'assemblée générale du 11 juin 2025, toujours en place",
+  "equipe": [
+    {
+      "nom": "Baptiste Bodet",
+      "role": "Coordinateur, contact entreprises"
+    },
+    {
+      "nom": "Didier Leclerc",
+      "role": "Fabmanager"
+    },
+    {
+      "nom": "Deux volontaires en service civique",
+      "role": "Accueil, animation et communication (saison 2026-2027)"
+    }
+  ],
+  "chiffres": [
+    {
+      "valeur": "400",
+      "libelle": "usagers par an",
+      "periode": "2025-2026"
+    },
+    {
+      "valeur": "+20 %",
+      "libelle": "de nouveaux adhérents",
+      "periode": "saison 2025-2026"
+    },
+    {
+      "valeur": "32",
+      "libelle": "salariés et bénévoles dans l'équipe",
+      "periode": "saison 2026-2027"
+    },
+    {
+      "valeur": "241",
+      "libelle": "adhérents",
+      "periode": "2025"
+    }
+  ]
+}

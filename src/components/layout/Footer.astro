@@ -1,0 +1,143 @@
+---
+// Footer on the purple of the charte (cahier des charges): « Adresse » with the logo, « Horaires » (« On vous
+// accueille »: same data as the opening state), « Nos services » (join, book a machine, newsletter), then the other pages, the
+// networks and the legal pages. Every fact comes from contenu/reglages/site.json.
+import Logo from "../ui/Logo.astro";
+import { resumeHoraires } from "../../lib/horaires";
+import {
+  ADRESSE_LIGNES,
+  HELLOASSO,
+  HORAIRES,
+  LIEN_RESERVATION,
+  LIENS_RESEAUX,
+  lienTelephone,
+  SITE,
+} from "../../data/site";
+
+const lignes = resumeHoraires(HORAIRES.semaine);
+const externe = (lien: string) => (lien.startsWith("https:") ? "noopener" : undefined);
+// Not in the settings: the legal pages are made by the code, and the accessibility status must match their own.
+const LEGAL = [
+  { href: "/mentions-legales/", label: "Mentions légales" },
+  { href: "/confidentialite/", label: "Confidentialité" },
+  { href: "/accessibilite/", label: "Accessibilité : non conforme" },
+];
+---
+
+<footer class="pied fond-violet-nuit traits">
+  <div class="wrap pied__grille">
+    <section class="pied__marque" aria-labelledby="pied-adresse">
+      <a class="pied__logo" href="/" aria-label={`${SITE.nom}, accueil`}>
+        <Logo />
+      </a>
+      <h2 id="pied-adresse" class="pied__titre">
+        Adresse
+      </h2>
+      <address>
+        {ADRESSE_LIGNES.map((l) => (
+          <span>{l}</span>
+        ))}
+      </address>
+      <ul role="list">
+        <li>
+          <a href={lienTelephone(SITE.telephone)}>{SITE.telephone}</a>
+        </li>
+        <li>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </li>
+        {SITE.itineraire ? (
+          <li>
+            <a href={SITE.itineraire} rel="noopener">
+              Itinéraire
+            </a>
+          </li>
+        ) : null}
+      </ul>
+    </section>
+
+    <section class="pied__bloc" aria-labelledby="pied-horaires">
+      <h2 id="pied-horaires" class="pied__titre">
+        Horaires
+      </h2>
+      <p class="pied__accueil">On vous accueille</p>
+      <p class="pied__etat" data-etat-ouverture hidden></p>
+      <dl class="pied__horaires">
+        {lignes.map((l) => (
+          <div>
+            <dt>{l.jours}</dt>
+            {l.creneaux.map((c) => (
+              <dd>
+                <span class="mono">{c.texte}</span>
+                {c.note ? <span class="pied__note">{c.note}</span> : null}
+              </dd>
+            ))}
+          </div>
+        ))}
+        {HORAIRES.samedi ? (
+          <div>
+            <dt>Samedi</dt>
+            <dd>{HORAIRES.samedi}</dd>
+          </div>
+        ) : null}
+      </dl>
+    </section>
+
+    <section class="pied__bloc pied__services" aria-labelledby="pied-services">
+      <h2 id="pied-services" class="pied__titre">
+        Nos services
+      </h2>
+      <a class="btn" href={LIEN_RESERVATION}>
+        Réserver une machine
+      </a>
+      <a class="btn btn--secondaire" href={HELLOASSO.adhesion} rel="noopener">
+        Adhérer
+      </a>
+      {SITE.newsletter ? (
+        <a class="btn btn--secondaire" href={SITE.newsletter} rel="noopener">
+          S'inscrire à la newsletter
+        </a>
+      ) : null}
+    </section>
+  </div>
+
+  <div class="wrap pied__plus">
+    <nav aria-label="Autres pages">
+      <ul role="list">
+        {SITE.piedDePage.map((l) => (
+          <li>
+            <a href={l.lien} rel={externe(l.lien)}>
+              {l.texte}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ul role="list" aria-label="Nous suivre et nous soutenir">
+      {LIENS_RESEAUX.map((r) => (
+        <li>
+          <a href={r.url} rel="noopener">
+            {r.nom}
+          </a>
+        </li>
+      ))}
+      {HELLOASSO.dons ? (
+        <li>
+          <a href={HELLOASSO.dons} rel="noopener">
+            Faire un don
+          </a>
+        </li>
+      ) : null}
+    </ul>
+  </div>
+
+  <div class="wrap pied__bas">
+    <ul role="list">
+      {LEGAL.map((l) => (
+        <li>
+          <a href={l.href}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p>{SITE.structure} · Ce site ne dépose aucun traceur soumis à consentement.</p>
+  </div>
+</footer>

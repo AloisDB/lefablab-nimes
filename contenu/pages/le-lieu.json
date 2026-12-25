@@ -1,0 +1,221 @@
+{
+  "root": {
+    "props": {
+      "titre": "Notre histoire",
+      "description": "L'histoire du FabLab de Nîmes depuis 2017, ses partenaires historiques, l'association Les Incroyables Possibles et son équipe."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Histoire",
+        "titre": "Notre histoire, notre organisation humaine et nos partenaires",
+        "chapo": "Plus de 8 ans d'existence, un lieu qui change, des équipes qui évoluent, mais une ambition toujours identique : proposer au territoire nîmois et à ses alentours un commun autour du faire, du numérique, de l'éducation populaire et de l'adaptation au changement climatique.",
+        "complement": "aucun",
+        "boutons": [],
+        "alt": "Une plaque de bois gravée au laser au FabLab",
+        "cote": "Ouvert depuis le 6 février 2020",
+        "fond": "papier",
+        "photo": "medias/plaque-gravee-laser.jpg"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "projet",
+        "surtitre": "Un commun autour du faire",
+        "titre": "Le projet",
+        "texte": "<p>Le Fablab de Nîmes, c'est un projet qui a commencé en 2017 et qui n'a cessé d'évoluer et de s'adapter au fil des années. C'est aussi un acteur qui s'intègre pleinement dans le paysage nîmois et, plus largement, gardois, et dont la communauté ne cesse de grandir, avec aujourd'hui plus de 250 adhérents.</p><p>Enfin, le Fablab de Nîmes est pleinement impliqué dans le réseau des structures sociales, d'insertion et pédagogiques du territoire. Au fil des années, nous avons construit différentes conventions et collaborations avec ces acteurs, autour de projets, de stages, d'animations et de nombreuses autres initiatives que nous continuons à expérimenter et à développer.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "fablab",
+        "surtitre": "Fabrication Laboratory",
+        "titre": "Qu'est-ce qu'un fablab ?",
+        "boutons": [
+          {
+            "texte": "Lire la charte d'un fablab",
+            "lien": "/la-charte-d-un-fablab/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "sable",
+        "texte": "<p>Un fablab, contraction de <em>Fabrication Laboratory</em>, est un espace qui met à disposition du public des machines et des outils pour fabriquer à peu près ce que l'on veut.</p><p>Celui de Nîmes est équipé d'outils traditionnels et de machines à commande numérique : perceuse, découpe laser, fraiseuse, imprimante 3D… C'est un grand atelier ouvert à tous pour travailler le bois, le métal, les plastiques et le textile, et faire de l'électronique.</p><p>Lieu de partage, où l'on apprend à faire soi-même et avec l'aide des autres, le FabLab permet de personnaliser, réparer, réaliser des objets : de passer rapidement d'une idée à sa réalisation.</p>"
+      }
+    },
+    {
+      "type": "Frise",
+      "props": {
+        "id": "frise",
+        "surtitre": "Les grandes étapes",
+        "titre": "Notre histoire",
+        "fond": "papier",
+        "dates": [
+          {
+            "date": "2017",
+            "titre": "Création de l'association",
+            "texte": "Les Incroyables Possibles, association loi 1901, est créée pour porter le projet de fablab à Nîmes.",
+            "alt": ""
+          },
+          {
+            "date": "Juillet 2019",
+            "titre": "La découpe laser arrive",
+            "texte": "Une machine de 160 W, avec une surface de découpe de 1600 × 945 mm, est livrée et mise en route.",
+            "alt": ""
+          },
+          {
+            "date": "Février 2020",
+            "titre": "Ouverture du FabLab",
+            "texte": "Le FabLab est inauguré le 6 février 2020, en partenariat avec Nîmes Métropole et avec le soutien de la Région Occitanie.",
+            "alt": "Une table de l'atelier où sont exposés des objets fabriqués au FabLab, le jour de l'inauguration",
+            "photo": "medias/inauguration-2020.jpg"
+          },
+          {
+            "date": "2020",
+            "titre": "Des visières contre le Covid-19",
+            "texte": "Le FabLab et ses bénévoles fabriquent et livrent gratuitement plus de 5 000 visières anti-projection et 1 000 casquettes visières.",
+            "alt": "Des bénévoles fabriquent des visières anti-projection au FabLab en 2020",
+            "photo": "medias/benevoles-visieres-2020.jpg"
+          },
+          {
+            "date": "2020-2022",
+            "titre": "Precious Plastic",
+            "texte": "Membres et partenaires fabriquent les machines open source qui recyclent les déchets plastiques.",
+            "alt": ""
+          },
+          {
+            "date": "2021-2022",
+            "titre": "Etape Maker",
+            "texte": "Un premier programme de conception et de fabrication numérique pour des jeunes en insertion, avec Les Petits Débrouillards.",
+            "alt": ""
+          },
+          {
+            "date": "2023",
+            "titre": "Tournoi national de robotique et atelier réparation",
+            "texte": "Des équipes du FabLab participent au Tournoi national de robotique. En novembre, l'atelier réparation mensuel est lancé.",
+            "alt": "Une épreuve du Tournoi national de robotique 2023, autour d'une piste de robots",
+            "photo": "medias/tournoi-robotique-2023.jpg"
+          },
+          {
+            "date": "2024-2025",
+            "titre": "Etape Green Maker",
+            "texte": "Un parcours 2D et 3D, high-tech et low-tech, pour des jeunes éloignés de l'école et de l'emploi.",
+            "alt": "Mini-éolienne en bois fabriquée pendant le parcours",
+            "photo": "medias/etape-green-maker-eolienne.jpg"
+          },
+          {
+            "date": "Mars 2025",
+            "titre": "Les Cafés Brico Girls primés",
+            "texte": "Le projet reçoit le 1er prix du concours pour l'égalité femmes-hommes du Département du Gard.",
+            "alt": ""
+          },
+          {
+            "date": "2026",
+            "titre": "Club Fabriquer demain et FabPocket",
+            "texte": "Le club des entreprises et la mallette pédagogique FabPocket voient le jour. Une imprimante 3D résine rejoint l'atelier.",
+            "alt": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "partenaires-historiques",
+        "surtitre": "Ils accompagnent le projet",
+        "titre": "Nos partenaires historiques",
+        "texte": "<p>Le Fablab de Nîmes, c'est également un partenariat historique avec Nîmes Métropole, qui soutient le projet d'année en année.</p><p>C'est aussi le soutien de la Région Occitanie, notamment pour les investissements réalisés au démarrage du projet.</p><p>C'est également une convention partenariale unique avec l'Université de Nîmes, qui permet à chaque étudiant de l'université de bénéficier d'une adhésion et d'un accès gratuit aux machines.</p><p>L'Université de Nîmes est ainsi la seule université de France à proposer ce type d'offre à ses étudiants dans le cadre d'un partenariat conventionné avec un fablab.</p><p>Le Fablab de Nîmes est aussi un fablab solidaire, labellisé par la Fondation Orange, qui finance, à travers des appels à projets, plusieurs initiatives portées par notre laboratoire.</p>",
+        "boutons": [],
+        "fond": "lilas"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "partenaires",
+        "section": "partenaires-detail",
+        "surtitre": "",
+        "titre": ""
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "equipe",
+        "section": "bureau-equipe",
+        "surtitre": "",
+        "titre": "L'association"
+      }
+    },
+    {
+      "type": "Chiffres",
+      "props": {
+        "id": "chiffres",
+        "surtitre": "En quelques chiffres",
+        "titre": "Le FabLab en chiffres",
+        "fond": "violet-nuit"
+      }
+    },
+    {
+      "type": "DeuxColonnes",
+      "props": {
+        "id": "fonctionnement",
+        "fond": "sable",
+        "colonnes": [
+          {
+            "titre": "Comment ça marche ?",
+            "sousTitre": "Un lieu où l'on apprend ensemble",
+            "boutons": [
+              {
+                "texte": "Devenir membre",
+                "lien": "/adherer/",
+                "style": "secondaire"
+              }
+            ],
+            "texte": "<p>Un fablab, c'est avant tout un lieu de rencontres et d'échanges, avec des passionnés qui ont envie de transmettre leurs savoirs, de pair à pair.</p><ul><li>Il faut être membre de l'association pour utiliser les équipements.</li><li>Les machines s'apprennent lors des initiations, gratuites et réservées aux membres.</li><li>Vous venez avec vos matériaux, vous repartez avec vos chutes. Le filament des imprimantes 3D est compris dans le tarif.</li></ul>"
+          },
+          {
+            "titre": "Pour qui ?",
+            "sousTitre": "Tout le monde est bienvenu",
+            "boutons": [
+              {
+                "texte": "Voir l'agenda",
+                "lien": "/agenda/",
+                "style": "secondaire"
+              }
+            ],
+            "texte": "<p>Les initiés, ingénieurs, designers, architectes ou artistes, qui viennent réaliser leurs projets. Les entreprises, qui y trouvent des équipements et un savoir-faire pour prototyper. Et toutes les personnes qui veulent apprendre à utiliser les machines et les logiciels.</p><p>Enfants, étudiants, professionnels, retraités, associations, porteurs de projet, bricoleurs, artistes…</p>"
+          }
+        ]
+      }
+    },
+    {
+      "type": "BandePhoto",
+      "props": {
+        "id": "communaute",
+        "surtitre": "La communauté",
+        "titre": "Des membres qui font vivre le lieu",
+        "texte": "<p>Bénévoles référents, salariés, volontaires en service civique et adhérents animent les initiations, les ateliers et les projets du FabLab.</p>",
+        "boutons": [
+          {
+            "texte": "Les actions et projets",
+            "lien": "/actions-et-projets/",
+            "style": "secondaire"
+          }
+        ],
+        "photo": "medias/groupe-fablab-2024.jpg",
+        "alt": "Photo de groupe des membres du FabLab, en 2024",
+        "cote": "",
+        "cotePhoto": "droite",
+        "fond": "papier"
+      }
+    }
+  ],
+  "zones": {}
+}

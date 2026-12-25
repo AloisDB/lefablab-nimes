@@ -1,0 +1,571 @@
+/* Team pages: planning, sessions, members, settlements. The common pieces are in /reserver/cadre.css and resa.css. */
+
+/* ---------- Pieces of these pages ---------- */
+
+.bloc {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  min-width: 0;
+  scroll-margin-top: var(--space-5);
+}
+.corps > .bloc {
+  margin-top: var(--space-7);
+}
+.bloc > p,
+.puces {
+  max-width: 44rem;
+}
+.puces {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.cote-a-cote {
+  display: grid;
+  align-items: start;
+  gap: var(--space-7) var(--space-8);
+  padding-top: var(--space-6);
+}
+@media (min-width: 60rem) {
+  .cote-a-cote {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* No arrow on a button that notes something in place */
+.btn--nu {
+  min-width: 5.5rem;
+}
+.btn--nu::after {
+  content: none;
+}
+.filtre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3) var(--space-4);
+}
+.filtre .champ {
+  width: auto;
+  flex: 0 1 13rem;
+}
+/* As high as the fields beside them */
+.filtre .btn,
+.encaisser .btn {
+  min-height: 3.2rem;
+}
+.filtre .champ:has([type="search"]) {
+  flex: 1 1 18rem;
+  max-width: 28rem;
+}
+.champ textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--blanc-papier);
+  color: var(--encre);
+  font: inherit;
+  resize: vertical;
+}
+.paire {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  align-items: end;
+  gap: var(--space-4);
+  width: 100%;
+}
+.deroule > summary {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--lien);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.deroule[open] > summary {
+  margin-bottom: var(--space-3);
+}
+.bloc.deroule {
+  display: block;
+}
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  column-gap: var(--space-5);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+.cases legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+.case {
+  display: flex;
+  gap: var(--space-3);
+  padding-block: 0.55rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.case:has(input:checked) {
+  font-weight: 700;
+}
+.case small {
+  display: block;
+  font-weight: 400;
+  color: var(--texte-doux);
+}
+.case input,
+.pointage input {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--violet);
+}
+.pointage {
+  display: inline-grid;
+  place-items: center start;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin-block: -0.5rem;
+  cursor: pointer;
+}
+.pointage:has(:disabled) {
+  cursor: default;
+}
+@media (min-width: 48rem) {
+  .plaque--large {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0;
+  }
+  .plaque--large > div {
+    flex: 1 1 14rem;
+    padding: var(--space-4) var(--space-5);
+  }
+  .plaque--large > div + div {
+    border-top: 0;
+    border-left: 1px dashed var(--encre);
+  }
+}
+.plaque .somme {
+  font-family: var(--font-titre);
+  font-size: var(--text-xl);
+  font-weight: var(--graisse-titre);
+  line-height: 1.2;
+}
+.plaque .somme small {
+  font-family: var(--font-texte);
+}
+.plaque .lien {
+  font-size: var(--text-sm);
+}
+.lien {
+  text-align: left;
+}
+.feuille {
+  min-width: 48rem;
+}
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+.feuille th[scope="row"] {
+  min-width: 11rem;
+}
+.feuille tbody th,
+.feuille tbody td {
+  vertical-align: middle;
+}
+/* On the printed sheet only: room to sign */
+.papier {
+  display: none;
+}
+/* Beside the member's plate the past bookings have the least room */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .fiche th,
+  .fiche td {
+    padding-right: var(--space-2);
+  }
+}
+
+/* ---------- Planning ---------- */
+
+.avoir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  border-left: 5px solid var(--jaune);
+  background: var(--sable);
+}
+.avoir h2 {
+  font-size: var(--text-lg);
+}
+.avoir ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+}
+.avoir a {
+  font-weight: 700;
+}
+.avoir a,
+.actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.journee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+.journee__pas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.journee__pas a,
+.passage__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.journee .filtre {
+  align-items: center;
+}
+@media (max-width: 30rem) {
+  .journee .filtre,
+  .journee .filtre label {
+    width: 100%;
+  }
+  .journee .filtre input {
+    flex: 1 1 10.5rem;
+    min-width: 0;
+  }
+  .filtre .champ {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+.filtre > input {
+  height: 3.2rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--blanc-papier);
+  color: var(--encre);
+  font: inherit;
+}
+.planning {
+  --demi: 3.1rem;
+  width: 100%;
+  min-width: max-content;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1rem;
+}
+.planning th,
+.planning td {
+  width: var(--demi);
+  height: 2.75rem;
+  padding: 0;
+  border-bottom: 1px solid var(--filet);
+  vertical-align: middle;
+}
+.planning thead th {
+  width: calc(2 * var(--demi));
+  padding: 0 0 var(--space-1) var(--space-1);
+  border-bottom: 2px solid var(--encre);
+  border-left: 1px solid var(--filet);
+  font-family: var(--font-mono);
+  vertical-align: bottom;
+}
+.planning thead th[aria-current] {
+  background: var(--jaune);
+  box-shadow: inset 0 0 0 2px var(--encre);
+}
+/* The names stay in sight while the hours scroll */
+.planning tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 15rem;
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+  border-left: 0;
+  background: var(--papier);
+  line-height: 1.25;
+}
+.planning small {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--rouge-texte);
+}
+.planning .planning__espace th {
+  position: static;
+  padding-top: var(--space-5);
+  border-bottom: 2px solid var(--encre);
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--titre);
+}
+.planning__espace span {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  max-width: calc(100vw - 2 * var(--gutter));
+}
+.planning__presents td {
+  font-family: var(--font-mono);
+  text-align: center;
+  color: var(--texte-doux);
+}
+.planning .planning__presents th {
+  font-weight: 400;
+}
+.planning__presents .plein {
+  background: var(--papier);
+  box-shadow: inset 0 0 0 2px var(--rouge-texte);
+  color: var(--rouge-texte);
+  font-weight: 700;
+}
+.planning__heure {
+  border-left: 1px solid var(--filet);
+}
+.planning__ferme {
+  background: repeating-linear-gradient(45deg, var(--texte-doux) 0 1px, transparent 1px 7px);
+}
+.planning__nettoyage {
+  background: var(--sable) radial-gradient(circle, var(--texte-doux) 1.2px, transparent 1.7px) 0 0 / 8px 8px;
+}
+.planning__resa {
+  background: var(--violet);
+}
+.planning__seance {
+  background: var(--jaune);
+}
+.planning td:is(.planning__resa, .planning__seance) {
+  border: 1px solid var(--papier);
+}
+.planning td > :is(a, span:not(.invisible)) {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.15rem 0.45rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--papier);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.planning td [aria-hidden] {
+  white-space: nowrap;
+}
+.planning td > :is(a, span):has(> [aria-hidden]) {
+  justify-content: center;
+  padding-inline: 0;
+}
+.planning td > a:hover {
+  text-decoration: underline;
+}
+.planning td > a:focus-visible {
+  outline-color: var(--jaune);
+  outline-offset: -4px;
+}
+.planning td.planning__seance > a {
+  color: var(--encre);
+  outline-color: var(--encre);
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: 1rem;
+}
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.legende i {
+  width: 1.8rem;
+  height: 1.2rem;
+  border: 1px solid var(--encre);
+}
+@media (max-width: 47.99rem) {
+  .planning tr > th:first-child {
+    width: 8.5rem;
+  }
+}
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .planning tr > th:first-child {
+    width: 9.5rem;
+  }
+}
+
+/* ---------- Bookings of a day, settlements ---------- */
+
+.passages {
+  border-top: 2px solid var(--encre);
+}
+section > .passages {
+  margin-top: var(--space-4);
+}
+.passage {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--filet);
+  scroll-margin-top: var(--space-5);
+}
+.passage:target {
+  background: var(--lilas);
+}
+.passage__quand {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.passage__quand small {
+  display: block;
+  font-weight: 400;
+}
+.passage__gestes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+.passage__gestes .confirme[open] {
+  width: min(100%, 24rem);
+}
+.encaisser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+.encaisser .champ {
+  width: 8.5rem;
+}
+.encaisser .champ:has(select) {
+  flex: 1 1 14rem;
+  width: auto;
+  min-width: 0;
+}
+/* « Gratuit » keeps its place, with a package or without */
+.passage__gestes:has(.encaisser) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.passage__gestes:has(.encaisser) > .encaisser {
+  grid-column: 1;
+}
+.passage__gestes:has(.encaisser) > .en-ligne {
+  grid-area: 1 / 2;
+}
+@media (min-width: 60rem) {
+  .passage {
+    grid-template-columns: 11rem minmax(0, 1fr) fit-content(31rem);
+    align-items: center;
+  }
+  .passage:has(.encaisser) {
+    grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 31rem);
+  }
+  .passage__gestes {
+    justify-content: flex-end;
+  }
+}
+.a-verifier {
+  padding: var(--space-4) var(--space-5);
+  border-left: 5px solid var(--jaune);
+  background: var(--sable);
+}
+.attente {
+  counter-reset: rang;
+}
+.attente .ligne {
+  position: relative;
+  counter-increment: rang;
+  padding-left: 3.2rem;
+}
+.attente .ligne::before {
+  content: counter(rang);
+  position: absolute;
+  left: var(--space-2);
+  font-family: var(--font-titre);
+  font-size: var(--text-xl);
+  color: var(--violet);
+}
+.ligne--courrier h2 {
+  font-size: var(--text-lg);
+}
+.ligne--courrier > div {
+  min-width: 0;
+}
+
+/* ---------- On paper ---------- */
+
+@media print {
+  .evitement,
+  .navigation,
+  .barre__outil,
+  .pied,
+  .note,
+  .hors-papier,
+  main::before {
+    display: none;
+  }
+  /* The colours that carry a meaning, and the logo's plate */
+  .entete,
+  .planning td,
+  .planning thead th[aria-current],
+  .legende i {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .tableau {
+    overflow: visible;
+  }
+  .feuille {
+    min-width: 0;
+  }
+  .feuille td {
+    height: 2.5rem;
+  }
+  .papier {
+    display: table-cell;
+    width: 40%;
+  }
+  .planning {
+    min-width: 0;
+  }
+  .planning th,
+  .planning td,
+  .planning thead th {
+    width: auto;
+  }
+  .planning tr > th:first-child {
+    position: static;
+    width: 8.5rem;
+  }
+  .planning__presents td,
+  .planning td [aria-hidden] {
+    font-size: 0.75rem;
+  }
+}

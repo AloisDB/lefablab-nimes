@@ -1,0 +1,793 @@
+/* Blocks and sections of the specification of December 2026 (espaces.tsx, src/components/sections): slideshow, rows
+   that lead to the spaces, activity cards, timeline, calendar, spaces of the workshop, makers, laboratory. Imported
+   next to blocs.css by the site and by the editor's preview. */
+
+.btn--rond {
+  width: 3rem;
+  height: 3rem;
+  justify-content: center;
+  padding: 0;
+}
+
+.btn--rond::after {
+  content: none;
+}
+
+.btn--rond:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ---------- Slideshow of the news ---------- */
+
+.diaporama__commandes,
+.diaporama__boutons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.diaporama__boutons[hidden] {
+  display: none;
+}
+
+.diaporama {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--violet) transparent;
+  list-style: none;
+}
+
+.diapo {
+  display: grid;
+  flex: 0 0 min(100%, 62rem);
+  grid-template-rows: auto 1fr;
+  scroll-snap-align: start;
+  border: 1.5px solid var(--encre);
+  background: var(--papier);
+  color: var(--encre);
+  --titre: var(--encre);
+}
+
+.diapo__photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.diapo__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.diapo__corps {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 1rem + 2vw, 3rem);
+}
+
+.diapo__titre {
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem);
+  font-weight: var(--graisse-titre);
+  line-height: 1.05;
+}
+
+.diapo--sans-photo {
+  grid-template-rows: 1fr;
+  background: var(--violet);
+  color: var(--papier);
+  --titre: var(--papier);
+  --texte-doux: var(--sur-sombre-doux);
+  --focus: var(--papier);
+}
+
+.diapo--sans-photo .diapo__corps {
+  max-width: 44rem;
+}
+
+@media (min-width: 860px) {
+  .diapo:not(.diapo--sans-photo) {
+    grid-template: minmax(24rem, auto) / minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .diapo__photo {
+    aspect-ratio: auto;
+    border-right: 1.5px solid var(--encre);
+    border-bottom: 0;
+  }
+}
+
+/* ---------- Rows that lead to the spaces ---------- */
+
+.rubriques {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.rubrique {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--encre);
+  color: var(--encre);
+  --titre: var(--violet);
+}
+
+.rubrique--violet {
+  background: var(--violet);
+  color: var(--papier);
+  --titre: var(--papier);
+}
+
+.rubrique--sable {
+  background: var(--sable);
+}
+
+.rubrique--lilas {
+  background: var(--lilas);
+}
+
+.rubrique--bleu-ciel {
+  background: var(--bleu-ciel);
+}
+
+.rubrique--jaune {
+  background: var(--jaune);
+  --titre: var(--encre);
+}
+
+.rubrique--papier {
+  background: var(--papier);
+}
+
+.rubrique__photo {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--encre);
+}
+
+.rubrique__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rubrique__corps {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 1rem + 1.6vw, 2.5rem);
+}
+
+.rubrique__titre {
+  font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.6rem);
+  font-weight: var(--graisse-titre);
+  line-height: 1.02;
+}
+
+@media (min-width: 860px) {
+  .rubriques {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rubrique--entiere {
+    flex-direction: row;
+    grid-column: 1 / -1;
+  }
+
+  .rubrique--entiere .rubrique__corps {
+    flex: 1 1 50%;
+    align-content: center;
+    grid-template-rows: none;
+  }
+
+  .rubrique--entiere:not(.rubrique--photo) .rubrique__corps > p {
+    max-width: var(--mesure);
+  }
+
+  .rubrique--entiere .rubrique__photo {
+    flex: 0 0 42%;
+    min-height: 20rem;
+    aspect-ratio: auto;
+    border-right: 1.5px solid var(--encre);
+    border-bottom: 0;
+  }
+}
+
+/* ---------- Activity cards ---------- */
+
+.activites {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.activite {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  border: 1.5px solid var(--encre);
+  border-top: 8px solid var(--jaune);
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.activite__titre {
+  font-size: var(--text-xl);
+  font-weight: var(--graisse-titre);
+}
+
+.activite__reserve {
+  padding: 0.15rem 0.7rem;
+  background: var(--violet);
+  color: var(--papier);
+  font-size: var(--text-sm);
+}
+
+.activite__reponses {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  width: 100%;
+}
+
+.activite__reponses > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--filet);
+}
+
+/* Too narrow for two columns: a time range, never cut, would come out of its own. */
+@media (max-width: 22.5rem) {
+  .activite__reponses > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+.activite__reponses dt {
+  font-family: var(--font-titre);
+  color: var(--violet);
+}
+
+.activite__reponses dd {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 900px) {
+  .activites--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activites--1 .activite__reponses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+}
+
+@media (min-width: 1100px) {
+  .activites--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .activites--3 .activite__reponses > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* ---------- Timeline: a drawn line, a yellow mark at each date ---------- */
+
+.frise {
+  display: grid;
+  gap: var(--space-6);
+  margin-left: 0.6rem;
+  padding: 0;
+  border-left: 3px solid var(--violet);
+  list-style: none;
+}
+
+.frise__date {
+  position: relative;
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  padding-left: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+.frise__date::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: calc(-0.6rem - 1.5px);
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid var(--violet);
+  border-radius: 50%;
+  background: var(--jaune);
+}
+
+.frise__annee {
+  color: var(--violet);
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.frise__corps {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  max-width: var(--mesure);
+}
+
+.frise__corps h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--graisse-titre);
+  line-height: 1.1;
+}
+
+.frise__date img {
+  width: min(100%, 16rem);
+  height: auto;
+  border: 1.5px solid var(--encre);
+}
+
+@media (min-width: 860px) {
+  .frise__date {
+    grid-template-columns: 9rem minmax(0, 1fr) 16rem;
+  }
+}
+
+/* ---------- Calendar: a month grid; on a phone, the list of the days that have something ---------- */
+
+.calendrier__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 26rem;
+  margin-bottom: var(--space-5);
+}
+
+.calendrier__barre[hidden] {
+  display: none;
+}
+
+.calendrier__courant,
+.calendrier__libelle {
+  color: var(--titre);
+  font-family: var(--font-titre);
+  font-size: var(--text-xl);
+  font-weight: var(--graisse-titre);
+}
+
+.calendrier__mois + .calendrier__mois {
+  margin-top: var(--space-6);
+}
+
+.calendrier__libelle {
+  margin-bottom: var(--space-4);
+}
+
+/* The bar already shows the month: its heading stays for screen readers. */
+.calendrier--un .calendrier__libelle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.calendrier--un .calendrier__mois {
+  margin-top: 0;
+}
+
+.calendrier__semaine {
+  display: none;
+}
+
+.calendrier__jours {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.calendrier__jour {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--filet);
+}
+
+.calendrier__jour--vide {
+  display: none;
+}
+
+.calendrier__jour--samedi {
+  border-color: var(--encre);
+  background: var(--sable);
+}
+
+.calendrier__numero {
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+}
+
+.calendrier__nom {
+  text-transform: capitalize;
+}
+
+.calendrier__samedi {
+  font-size: var(--text-sm);
+}
+
+.calendrier__seance {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--pole-encre, var(--violet));
+  background: var(--pole, var(--lilas));
+  color: var(--encre);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.calendrier__seance:hover > span:last-of-type {
+  text-decoration: underline;
+}
+
+.calendrier__seance .mono {
+  font-size: var(--text-xs);
+}
+
+.calendrier__seance .mono span {
+  white-space: nowrap;
+}
+
+.calendrier__seance em {
+  justify-self: start;
+  padding: 0 0.4rem;
+  border: 1.5px dashed currentColor;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.calendrier__seance strong {
+  justify-self: start;
+  padding: 0 0.4rem;
+  background: var(--papier);
+  color: var(--rouge-texte);
+}
+
+.calendrier__rien,
+.calendrier__pied {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 1000px) {
+  .calendrier__semaine,
+  .calendrier__jours {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .calendrier__semaine {
+    padding-block: var(--space-2);
+    background: var(--violet);
+    color: var(--papier);
+    font-size: var(--text-sm);
+    text-align: center;
+    text-transform: capitalize;
+  }
+
+  .calendrier__jours {
+    gap: 0;
+    border-top: 1px solid var(--filet);
+    border-left: 1px solid var(--filet);
+  }
+
+  .calendrier__jour {
+    display: grid;
+    min-height: 7rem;
+    padding: var(--space-2);
+    border-width: 0 1px 1px 0;
+    border-color: var(--filet);
+  }
+
+  .calendrier__jour--vide {
+    color: var(--texte-doux);
+  }
+
+  /* Read out, not shown: the names stand once above the columns (that line is hidden from screen readers). */
+  .calendrier__nom {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .calendrier__samedi,
+  .calendrier__seance {
+    font-size: 1rem;
+  }
+
+  .calendrier__jour--1 {
+    grid-column: 1;
+  }
+
+  .calendrier__jour--2 {
+    grid-column: 2;
+  }
+
+  .calendrier__jour--3 {
+    grid-column: 3;
+  }
+
+  .calendrier__jour--4 {
+    grid-column: 4;
+  }
+
+  .calendrier__jour--5 {
+    grid-column: 5;
+  }
+
+  .calendrier__jour--6 {
+    grid-column: 6;
+  }
+
+  .calendrier__jour--7 {
+    grid-column: 7;
+  }
+}
+
+/* ---------- Spaces of the shared workshop ---------- */
+
+.espaces__acces ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.espace {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+  border-top: 1.5px solid var(--encre);
+  scroll-margin-top: var(--space-6);
+}
+
+.espace__fiche {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.espace__titre {
+  color: var(--violet);
+  font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.6rem);
+  font-weight: var(--graisse-titre);
+  line-height: 1.05;
+}
+
+.espace__regles {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.espace__regles > div {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--jaune);
+  background: var(--sable);
+}
+
+.espace__regles dt {
+  color: var(--violet);
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+}
+
+.espace__regles dd {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.espace__regles dd + dd {
+  margin-top: var(--space-2);
+}
+
+.espace .espace__machines {
+  align-content: start;
+}
+
+@media (min-width: 1000px) {
+  .espace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: var(--space-7);
+  }
+
+  .espace .espace__machines {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+}
+
+/* ---------- Makers and companies of the club: up to five a row ---------- */
+
+.faiseurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.faiseur {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid var(--encre);
+  background: var(--papier);
+  color: var(--encre);
+}
+
+.faiseur__image {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--sable);
+  color: var(--violet);
+  font-family: var(--font-titre);
+  font-size: 3.5rem;
+}
+
+.faiseur__image:has(img) {
+  padding: var(--space-4);
+  background: #fff;
+}
+
+.faiseur__image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 6rem;
+  object-fit: contain;
+}
+
+.faiseur h3 {
+  font-size: var(--text-lg);
+}
+
+.faiseur > p {
+  flex: 1;
+  font-size: var(--text-sm);
+}
+
+.faiseur__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.faiseur--invitation {
+  border-style: dashed;
+  background: var(--lilas);
+}
+
+/* ---------- Laboratory: one project per line ---------- */
+
+.labo {
+  padding: 0;
+  list-style: none;
+}
+
+.labo__projet {
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-6);
+  border-top: 1.5px solid var(--encre);
+}
+
+.labo__periode {
+  color: var(--violet);
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+}
+
+.labo__corps {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  max-width: 42rem;
+}
+
+.labo__corps h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--graisse-titre);
+}
+
+.labo__avec {
+  font-size: var(--text-sm);
+  color: var(--texte-doux);
+}
+
+.labo__projet img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1.5px solid var(--encre);
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .labo__projet {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .labo__projet--photo {
+    grid-template-columns: 8rem minmax(0, 1fr) 20rem;
+  }
+}
+
+/* ---------- Networks and newsletter ---------- */
+
+.suivre {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.suivre > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.suivre__reseaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 860px) {
+  .suivre {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

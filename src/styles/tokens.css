@@ -1,0 +1,102 @@
+/* Design tokens: « Charte graphique » of July 2025 (docs/conception.md §4): red, yellow and beige of the logo, purple and
+   light blue as second colours, Futura for titles (Jost, its free equivalent). Tints carry text (WCAG AA checked).
+   Light theme only. No gradient: the decoration is the hand-drawn strokes of the charte (src/assets/traits-*.svg). */
+
+:root {
+  color-scheme: light;
+
+  /* Brand: exact values of the charte. The red never carries small text, nor is it one on a light ground (3.9:1) */
+  --rouge: #d94c4c;
+  --jaune: #f2b100;
+  --sable: #e8dec3;
+  --violet: #5a2b6e; /* 9.87:1 on papier */
+  --bleu-ciel: #a0dce0;
+  --gris: #3a3a3a; /* the text of the charte (p. 1, 5, 6): 10.72:1 on papier, 5.99:1 on jaune, never on rouge */
+
+  /* Derived for contrast */
+  --papier: #fbf8f0; /* beige lightened: the page */
+  --blanc-papier: #fffefb; /* fields, messages and logo tiles, a touch lighter than the page */
+  --encre: var(--gris);
+  --violet-nuit: var(--violet); /* dark bands, header and footer */
+  --violet-ombre: #371746; /* lower edge of the purple buttons */
+  --rouge-ombre: #6f1c1c; /* lower edge of the red buttons (/reserver/) */
+  --lilas: #eee4f1;
+  --rouge-texte: #a62f2f; /* « Complet »: 6.4:1 on papier, 5.11:1 on sable */
+  --bleu-profond: #17505f; /* 5.88:1 on bleu-ciel */
+  --ok: #2f6b45; /* « Places disponibles »: 5.98:1 on papier, 4.73:1 on sable */
+  --ok-fond: #e3efe6;
+  --alerte-fond: #fbe6e2;
+  --gris-violet: #5c5061; /* 7.13:1 on papier, 5.65:1 on sable */
+  --texte-doux-fort: #4d4352; /* 6.99:1 on sable */
+  --filet-papier: #d6cbae;
+  --filet-sable: #c4b78f;
+  --filet-lilas: #d3c1da;
+
+  /* Roles */
+  --fond: var(--papier);
+  --texte: var(--encre);
+  /* A dark band redefines these two for its texts; a light card laid on it takes the base tokens back. */
+  --texte-doux: var(--gris-violet);
+  --filet: var(--filet-papier); /* hairlines */
+  --filet-fort: var(--encre);
+  --titre: var(--violet);
+  --lien: var(--violet);
+  --focus: var(--violet);
+  --sur-sombre: var(--papier);
+  --sur-sombre-doux: #d8c8de; /* 6.6:1 on violet */
+
+  /* Poles: a surface colour and an ink colour, always with a pictogram (never colour alone) */
+  --pole-numerique: var(--bleu-ciel);
+  --pole-numerique-encre: var(--bleu-profond);
+  --pole-bois-metal: var(--sable);
+  --pole-bois-metal-encre: var(--encre);
+  --pole-textile: var(--lilas);
+  --pole-textile-encre: var(--violet);
+  --pole-reparation: var(--jaune);
+  --pole-reparation-encre: var(--encre);
+
+  /* Type: Jost for titles (the charte asks for Futura Medium, a paid font), Atkinson Hyperlegible Next for text
+     (18 px minimum), Mono for data */
+  --font-titre: "Jost Variable", Jost, Futura, "Century Gothic", system-ui, sans-serif;
+  --graisse-titre: 500;
+  --font-texte: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+
+  --text-xs: 0.875rem; /* mono labels only (data tags, captions) */
+  --text-sm: 1.125rem; /* the 18 px floor: conditions, notes and summaries are read too */
+  --text-base: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-lg: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --text-h2: clamp(1.9rem, 1.45rem + 2vw, 3rem);
+  --text-h1: clamp(2.3rem, 1.6rem + 3vw, 4rem);
+  --text-hero: clamp(2.6rem, 1.5rem + 4.4vw, 5.25rem);
+
+  /* Space: an uneven rhythm, tight inside a piece, generous between sections */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5rem;
+  --space-section: clamp(4rem, 3rem + 5vw, 9rem);
+  --gutter: clamp(1.125rem, 0.6rem + 2.6vw, 3rem);
+  --max: 80rem;
+  --mesure: 30em; /* 70 characters a line at most (design-research §4.6); 1ch of Atkinson is 0.65em, 68ch gave 95 */
+
+  /* Shape and depth: square corners (4 px), a short offset shadow like a part laid on the bench */
+  --rayon: 4px;
+  --coin: 10px; /* cut corner of the nameplates */
+  --ombre: 3px 4px 0 -1px color-mix(in srgb, var(--encre) 16%, transparent);
+  --ombre-levee: 5px 7px 0 -1px color-mix(in srgb, var(--encre) 20%, transparent);
+
+  /* Section hatch of technical drawings (« Complet », missing photo), drawn in the current colour */
+  --hachure: repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 7px);
+
+  /* Motion: transform and opacity only */
+  --duration-fast: 150ms;
+  --duration-normal: 280ms;
+  --duration-cote: 650ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

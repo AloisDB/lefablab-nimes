@@ -1,0 +1,360 @@
+/* Team pages: the editor of machines, spaces, trainings, prices, hours and rules. The common pieces are in /reserver/cadre.css
+   and resa.css, the tick boxes (.cases, .case) and fields side by side (.paire) in equipe.css. */
+
+.btn--grand {
+  min-height: 3.5rem;
+  padding-inline: 1.8rem;
+  font-size: var(--text-lg);
+}
+.parc,
+.reglage,
+.ajout,
+.regles {
+  scroll-margin-top: var(--space-5);
+}
+
+/* ---------- Machines: what each one is, and its state changed at a touch ---------- */
+
+.parc {
+  display: grid;
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--filet);
+}
+.parc__texte {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.parc__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+.btn--grand + a,
+.suite a,
+.parc__liens a,
+.parc__etat > p > a,
+.espace__tete p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.parc__etat {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  font-size: var(--text-sm);
+}
+.etats {
+  display: flex;
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--blanc-papier);
+}
+.etat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  background: none;
+  color: var(--encre);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: 1.15;
+  text-align: center;
+}
+:is(.etat, .etat__confirme) + .etat {
+  border-left: 1px solid var(--encre);
+}
+button.etat,
+summary.etat {
+  color: var(--encre);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--filet);
+  text-underline-offset: 0.25em;
+}
+button.etat:hover,
+summary.etat:hover {
+  background: var(--lilas);
+  text-decoration-color: currentColor;
+}
+/* « Ouverte » without a training asks first: the question takes a line of its own */
+.etats:has(.etat__confirme[open]) {
+  flex-wrap: wrap;
+  max-width: 27rem;
+}
+.etat__confirme[open] {
+  flex: 1 0 100%;
+  border: 0;
+  border-bottom: 1px solid var(--encre);
+  border-radius: 0;
+  text-align: left;
+}
+.etat__confirme[open] + .etat {
+  border-left: 0;
+}
+.etat[aria-current] {
+  background: var(--encre);
+  color: var(--papier);
+  font-weight: 700;
+}
+.etat[aria-current]::before {
+  content: "✓";
+  content: "✓" / "";
+}
+.etat--ouverte[aria-current] {
+  background: var(--ok);
+}
+.etat--panne[aria-current] {
+  background: var(--rouge-texte);
+}
+@media (max-width: 23rem) {
+  .etats {
+    flex-wrap: wrap;
+  }
+  .etat {
+    flex: 1 1 auto;
+    padding-inline: 0.45rem;
+  }
+}
+.fermeture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-1) var(--space-4);
+  border-left: 5px solid var(--jaune);
+  background: var(--sable);
+}
+.fermeture a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+@media (min-width: 75rem) {
+  .parc {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+  }
+  .parc__etat {
+    justify-items: end;
+    text-align: right;
+  }
+}
+
+/* ---------- One machine: four short groups, the question on the left, the answer on the right ---------- */
+
+.suite {
+  max-width: 48rem;
+  padding: var(--space-5);
+  border-top: 5px solid var(--jaune);
+  background: var(--sable);
+  --texte-doux: var(--texte-doux-fort);
+}
+.saisie {
+  display: grid;
+  gap: var(--space-6);
+}
+.saisie .espace {
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--encre);
+}
+.saisie .espace__tete {
+  padding-top: 0;
+}
+.saisie .espace__tete h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.saisie__champs,
+.reglage__champs {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  width: min(100%, 34rem);
+}
+.saisie__champs input[type="number"],
+.reglage__champs input[type="number"] {
+  max-width: 9rem;
+}
+.saisie__fin {
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--encre);
+}
+.saisie .cases,
+.reglages .cases {
+  width: 100%;
+  margin: 0;
+}
+:is(.saisie, .reglages) legend {
+  padding: 0;
+  font-weight: 700;
+}
+:is(.saisie, .reglages) .case {
+  font-weight: 400;
+}
+:is(.saisie, .reglages) .case:has(input:checked) {
+  font-weight: 700;
+}
+/* Open to everybody: asked only while no training is ticked */
+.case--libre {
+  grid-column: 1 / -1;
+  margin-top: var(--space-3);
+  padding-inline: var(--space-4);
+  border-left: 5px solid var(--rouge);
+  background: var(--alerte-fond);
+  --texte-doux: var(--encre);
+}
+.cases:has([name="formations[]"]:checked) .case--libre {
+  display: none;
+}
+
+/* ---------- Hours and rules: each line opens on its own form ---------- */
+
+.sommaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.sommaire a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 2px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--blanc-papier);
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+.sommaire a:hover {
+  background: var(--lilas);
+}
+.reglages {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+.reglage {
+  border-bottom: 1px solid var(--filet);
+}
+.reglage > .annonce {
+  margin-top: var(--space-4);
+}
+.reglage > details > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.1rem var(--space-5);
+  align-items: center;
+  padding: var(--space-4) var(--space-3);
+  list-style: none;
+  cursor: pointer;
+}
+.reglage > details > summary::-webkit-details-marker,
+.ajout > summary::-webkit-details-marker {
+  display: none;
+}
+.reglage > details > summary:hover {
+  background: var(--lilas);
+}
+.reglage__nom {
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--titre);
+}
+.reglage__resume {
+  grid-column: 1;
+  font-size: var(--text-sm);
+}
+.reglage__geste {
+  grid-area: 1 / 2 / span 2;
+  color: var(--lien);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.reglage > details[open] {
+  padding-bottom: var(--space-4);
+}
+.reglage details[open] .reglage__champs,
+.reglage details[open] > .confirme {
+  margin-inline: var(--space-3);
+}
+.reglage .reglage__champs {
+  width: min(100% - 2 * var(--space-3), 34rem);
+  margin-block: var(--space-3) var(--space-4);
+}
+.ajout > summary {
+  width: fit-content;
+  list-style: none;
+}
+.ajout > summary::after {
+  content: "+";
+  content: "+" / "";
+}
+.ajout[open] {
+  padding: clamp(1rem, 0.6rem + 1.6vw, 1.75rem);
+  border-top: 5px solid var(--jaune);
+  background: var(--sable);
+  --texte-doux: var(--texte-doux-fort);
+}
+.ajout[open] > summary::after {
+  content: "−";
+  content: "−" / "";
+}
+.ajout[open] > * + * {
+  margin-top: var(--space-5);
+}
+.horaire {
+  display: grid;
+  gap: 0 var(--space-5);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--filet);
+}
+.horaire ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+.horaire li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+}
+.horaire li:has(.confirme[open]),
+.horaire .confirme[open] {
+  width: 100%;
+}
+/* The sessions a closure covers */
+.pendant a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.reglages h3 {
+  margin-bottom: var(--space-2);
+}
+/* Wide enough for a whole date */
+.reglages .paire {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+@media (min-width: 48rem) {
+  .horaire {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+  .cases--jours {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

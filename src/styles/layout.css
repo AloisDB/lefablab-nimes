@@ -1,0 +1,779 @@
+/* Frame of the site: header (utility bar, navigation, announcement), footer, detail pages and legal pages. */
+
+/* ---------- Utility bar: opening state, next workshop, newsletter, phone ---------- */
+
+.utilitaire {
+  background: var(--sable);
+  color: var(--encre);
+  font-size: var(--text-xs);
+}
+
+.utilitaire__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem var(--space-5);
+  /* 44 px: on one line, the phone's touch zone fits in the bar (small links, end of this file). */
+  min-height: 2.75rem;
+  padding-block: 0.35rem;
+}
+
+.utilitaire a {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.utilitaire a:hover {
+  text-decoration: underline;
+}
+
+/* Its line is kept from the first paint: the browser writes the state a moment later (src/blocs/scripts.ts) and
+   nothing below moves. From 1120 px it shares the one line (below). */
+.utilitaire__etat {
+  flex: 1 0 100%;
+  min-width: 0;
+  min-height: 1lh;
+  font-size: var(--text-xs);
+}
+
+/* On a phone « Ouvert · jusqu'à 18 h · sans rendez-vous » takes two lines. */
+@media (max-width: 29.99rem) {
+  .utilitaire__etat {
+    min-height: 2lh;
+  }
+}
+
+.utilitaire__etat:empty {
+  visibility: hidden;
+}
+
+/* Without JavaScript nothing will be written there: no empty line. */
+:root:not(.js) .utilitaire__etat:empty {
+  display: none;
+}
+
+/* Takes what the phone leaves on its line; a title too long for it goes on two lines rather than pushing the phone
+   down. */
+.utilitaire__prochain {
+  display: none;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.utilitaire__prochain[hidden],
+.utilitaire__prochain a[hidden] {
+  display: none;
+}
+
+.utilitaire__libelle {
+  flex: none;
+  padding: 0.1rem 0.45rem;
+  background: var(--violet);
+  color: var(--papier);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.utilitaire__prochain a {
+  min-width: 0;
+}
+
+.utilitaire__titre {
+  display: block;
+}
+
+.utilitaire__lettre,
+.utilitaire__tel {
+  flex: none;
+  font-weight: 700;
+}
+
+.utilitaire__lettre {
+  margin-left: auto;
+}
+
+.utilitaire__tel:first-of-type {
+  margin-left: auto;
+}
+
+@media (min-width: 760px) {
+  .utilitaire__prochain {
+    display: flex;
+  }
+}
+
+/* Wide screens: one line, state · next workshop · phone. */
+@media (min-width: 1120px) {
+  .utilitaire__etat {
+    flex: none;
+  }
+}
+
+/* ---------- Main bar: the logo on the purple of the charte, the two buttons; the menu under it ---------- */
+
+.entete {
+  position: relative;
+  z-index: 20;
+  background: var(--papier);
+  border-bottom: 2px solid var(--encre);
+}
+
+.barre {
+  background: var(--violet);
+  --focus: var(--papier);
+}
+
+.barre__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* The clear space of the charte around the logo: about the height of its « a ». */
+.barre__logo {
+  flex: none;
+  width: clamp(9.5rem, 5.5rem + 20vw, 17rem);
+  padding-block: var(--space-4);
+}
+
+.barre__actions {
+  display: none;
+  gap: var(--space-4);
+}
+
+.barre__actions .btn {
+  white-space: nowrap;
+}
+
+.barre__actions .btn,
+.navigation__actions .btn {
+  --bord: rgb(0 0 0 / 0.45);
+}
+
+.barre__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--papier);
+  border-radius: var(--rayon);
+  background: var(--papier);
+  color: var(--encre);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Three strokes that turn into a cross when the menu is open. */
+.barre__menu-icone,
+.barre__menu-icone::before,
+.barre__menu-icone::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.barre__menu-icone {
+  position: relative;
+}
+
+.barre__menu-icone::before,
+.barre__menu-icone::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.barre__menu-icone::before {
+  transform: translateY(-6px);
+}
+
+.barre__menu-icone::after {
+  transform: translateY(6px);
+}
+
+.barre__menu[aria-expanded="true"] .barre__menu-icone {
+  background: transparent;
+}
+
+.barre__menu[aria-expanded="true"] .barre__menu-icone::before {
+  transform: rotate(45deg);
+}
+
+.barre__menu[aria-expanded="true"] .barre__menu-icone::after {
+  transform: rotate(-45deg);
+}
+
+.navigation {
+  display: none;
+}
+
+/* Without JavaScript the button opens nothing: the menu stays open under the bar, its names side by side. */
+:root:not(.js) .barre__menu {
+  display: none;
+}
+
+@media (max-width: 1199.98px) {
+  :root:not(.js) .navigation {
+    display: block;
+    padding-block: var(--space-3);
+  }
+
+  :root:not(.js) .navigation .wrap {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  :root:not(.js) .navigation ul {
+    flex-flow: row wrap;
+    gap: 0 var(--space-5);
+  }
+}
+
+.navigation ul {
+  display: flex;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a:not(.btn) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--encre);
+  font-family: var(--font-titre);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Underline drawn from the left, like a dimension line, on hover and for the current page. */
+.navigation a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.3rem;
+  height: 3px;
+  background: var(--rouge);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.navigation a:not(.btn):hover::after,
+.navigation a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.navigation a[aria-current="page"]::after {
+  background: var(--violet);
+}
+
+/* Small screens: the menu opens as a panel right under the bar, over the announcement strip. */
+.navigation.is-ouverte {
+  position: absolute;
+  z-index: 1;
+  top: auto;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--gutter) var(--space-6);
+  border-bottom: 2px solid var(--encre);
+  background: var(--papier);
+  box-shadow: 0 12px 0 -6px color-mix(in srgb, var(--encre) 12%, transparent);
+}
+
+.navigation.is-ouverte .wrap {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.navigation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.navigation.is-ouverte ul {
+  flex-direction: column;
+}
+
+.navigation.is-ouverte li + li {
+  border-top: 1px solid var(--filet);
+}
+
+.navigation.is-ouverte a:not(.btn) {
+  width: 100%;
+  min-height: 3rem;
+  font-size: var(--text-lg);
+}
+
+/* Beside the menu button once both hold on one line; under it, they are in the menu. */
+@media (min-width: 860px) {
+  .barre__actions {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .navigation__actions {
+    display: none;
+  }
+}
+
+/* Full menu from 1200 px: nine names on their own line. */
+@media (min-width: 1200px) {
+  .barre__menu {
+    display: none;
+  }
+
+  .navigation,
+  .navigation.is-ouverte {
+    position: static;
+    display: block;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* With wider text spacing (WCAG 1.4.12) the links go on two lines rather than off the screen. */
+  .navigation ul,
+  .navigation.is-ouverte ul {
+    flex-flow: row wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-4);
+  }
+
+  .navigation.is-ouverte li + li {
+    border-top: 0;
+  }
+
+  .navigation a:not(.btn),
+  .navigation.is-ouverte a:not(.btn) {
+    min-height: 3.25rem;
+    font-size: 1.125rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Announcement strip ---------- */
+
+.annonce {
+  background: var(--jaune);
+  color: var(--encre);
+  border-top: 2px solid var(--encre);
+  --focus: var(--encre);
+}
+
+.annonce p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding-block: 0.45rem;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.annonce a {
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Footer ---------- */
+
+.pied {
+  /* Parts the footer from a purple band just above it. */
+  border-top: 2px solid var(--papier);
+  padding-block: var(--space-8) var(--space-5);
+  font-size: var(--text-sm);
+}
+
+/* The legal links stand where the lower strokes would be drawn. */
+.pied.traits::after {
+  content: none;
+}
+
+.pied a {
+  color: var(--papier);
+}
+
+.pied__grille {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+}
+
+.pied__marque {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  max-width: 22rem;
+}
+
+.pied__logo {
+  display: block;
+  width: 17rem;
+}
+
+.pied__bloc {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.pied__titre {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid rgb(251 248 240 / 0.35);
+  font-family: var(--font-titre);
+  font-size: var(--text-sm);
+  font-weight: var(--graisse-titre);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--papier);
+}
+
+.pied__marque ul,
+.pied__bloc ul {
+  display: grid;
+  /* Stacked links 44 px apart: their touch zones meet without overlapping (end of this file). */
+  gap: calc(2.75rem - 1lh);
+  padding: 0;
+  list-style: none;
+}
+
+.pied address {
+  display: grid;
+  font-style: normal;
+}
+
+.pied__horaires {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.pied__horaires dt {
+  font-weight: 700;
+}
+
+.pied__horaires dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
+
+.pied__services {
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.pied__plus {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-6);
+  margin-top: var(--space-7);
+}
+
+.pied__note {
+  color: var(--sur-sombre-doux);
+}
+
+.pied__accueil {
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+}
+
+.pied__etat {
+  font-size: var(--text-xs);
+}
+
+.pied__bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(251 248 240 / 0.28);
+  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  color: var(--sur-sombre-doux);
+}
+
+.pied__plus ul,
+.pied__bas ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2.75rem - 1lh) var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .pied__grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .pied__grille {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(max-content, 1fr);
+    column-gap: var(--space-8);
+  }
+
+  .pied__services .btn {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Detail pages (session, machine, article, project) ---------- */
+
+.fiche__tete {
+  border-bottom: 2px solid var(--encre);
+}
+
+.fiche__grille {
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.fiche__titre {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.fiche__titre h1 {
+  max-width: 20ch;
+}
+
+.fiche__retour {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.fiche__retour::before {
+  content: "← ";
+  content: "← " / "";
+}
+
+.fiche__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.fiche__meta .mono {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.fiche__etiquettes,
+.fiche__apres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.fiche__apres {
+  display: grid;
+  justify-items: start;
+}
+
+.fiche__photo {
+  border: 1.5px solid var(--encre);
+  box-shadow: var(--ombre-levee);
+}
+
+.fiche__corps {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* A sheet without text: its plate takes the place, no empty column. */
+.fiche__texte:empty {
+  display: none;
+}
+
+.fiche__aside {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.fiche__aside .plaque__corps {
+  padding: var(--space-5);
+}
+
+.inscription h2,
+.fiche__section-titre {
+  margin-bottom: var(--space-5);
+}
+
+/* Rules of the workshop under a machine: the same list as on « Adhérer ». */
+.regles {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.regles .liste-cochee {
+  max-width: var(--mesure);
+}
+
+/* Older and newer article, at the foot of an article. */
+.suite-articles {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.suite-articles__lien {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1.5px solid var(--encre);
+  background: var(--papier);
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.suite-articles__lien .mono {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.suite-articles__titre {
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  font-weight: var(--graisse-titre);
+  line-height: 1.2;
+}
+
+.suite-articles__lien:hover .suite-articles__titre {
+  text-decoration: underline;
+}
+
+@media (min-width: 760px) {
+  .suite-articles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .suite-articles__lien--suivant {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+.inscription__corps > * + *,
+.inscription__corps h3 + p {
+  margin-top: var(--space-3);
+}
+
+.inscription__corps > .actions,
+.inscription .formulaire {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .fiche__grille {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .fiche__corps {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    align-items: start;
+  }
+
+  .fiche__corps:has(> .fiche__texte:empty) {
+    grid-template-columns: minmax(0, 22rem);
+  }
+
+  .fiche__aside {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+/* ---------- Legal pages ---------- */
+
+.legal__grille {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.legal__menu ul {
+  display: grid;
+  gap: calc(2.75rem - 1lh);
+  margin-top: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.legal__menu a {
+  font-weight: 700;
+}
+
+.legal__menu a[aria-current="page"] {
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.legal__menu a[aria-current="page"]::before {
+  content: "▸ ";
+  content: "▸ " / "";
+}
+
+.legal__texte h1 {
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .legal__grille {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .legal__menu {
+    position: sticky;
+    top: var(--space-5);
+    align-self: start;
+  }
+}
+
+/* ---------- Not found ---------- */
+
+.introuvable .wrap {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.introuvable .b-cartes {
+  width: 100%;
+  margin-top: var(--space-5);
+}

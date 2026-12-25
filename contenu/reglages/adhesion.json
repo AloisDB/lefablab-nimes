@@ -1,0 +1,55 @@
+{
+  "validite": "un an, de date à date",
+  "formules": [
+    {
+      "id": "particulier",
+      "nom": "Particulier",
+      "prix": 40,
+      "unite": "par an",
+      "public": "Adultes",
+      "miseEnAvant": true
+    },
+    {
+      "id": "reduit",
+      "nom": "Tarif réduit",
+      "prix": 20,
+      "unite": "par an",
+      "public": "Mineurs, personnes sans emploi, étudiants (hors Université de Nîmes)",
+      "miseEnAvant": false
+    },
+    {
+      "id": "entreprise",
+      "nom": "Entreprise ou association",
+      "prix": 60,
+      "unite": "par salarié et par an",
+      "public": "Entreprises et associations",
+      "detail": "Ou sur devis, selon la taille de la structure et les services associés.",
+      "miseEnAvant": false
+    },
+    {
+      "id": "etudiant-universite-nimes",
+      "nom": "Étudiant de l'Université de Nîmes",
+      "prix": null,
+      "unite": "par an",
+      "public": "Étudiants de l'Université de Nîmes",
+      "detail": "Gratuit",
+      "miseEnAvant": false
+    }
+  ],
+  "avantages": [
+    "Les initiations aux machines et aux logiciels, gratuites et réservées aux membres",
+    "L'usage des machines et des ateliers (bois, métal, textile, numérique) une fois habilité, aux tarifs horaires affichés ; gratuit pour les étudiants de l'Université de Nîmes, par convention avec l'université",
+    "Les ateliers thématiques de l'agenda (certains sont payants)",
+    "Les projets collaboratifs, les événements et la vie du lieu",
+    "Le droit de vote à l'assemblée générale, pour les adhérents à jour"
+  ],
+  "conditions": [
+    "Être adhérent à jour de sa cotisation : l'accès au lieu est réservé aux membres.",
+    "Avoir une assurance responsabilité civile.",
+    "Respecter le règlement intérieur, adopté par le conseil d'administration le 1er décembre 2025.",
+    "Utiliser une machine ou les ateliers bois et métal en autonomie seulement après une formation et une validation par un salarié ou un bénévole référent.",
+    "Porter les équipements de protection individuelle en menuiserie bois et métal : chaussures fermées (de sécurité de préférence), cheveux attachés, ni vêtements flottants, ni bijoux ou cordons pendants.",
+    "Laisser son poste propre après usage et repartir avec ses chutes.",
+    "Ni alcool ni drogue (exclusion définitive), ni tabac ni vapotage dans les locaux."
+  ]
+}

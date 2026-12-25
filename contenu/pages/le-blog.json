@@ -1,0 +1,50 @@
+{
+  "root": {
+    "props": {
+      "titre": "Actualités",
+      "description": "Les actualités du FabLab de Nîmes : vie de l'association, projets, recrutements."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Actualités",
+        "titre": "Le journal de l'atelier",
+        "chapo": "Vie de l'association, projets, ateliers, prestations et recrutements : les nouvelles du FabLab de Nîmes.",
+        "complement": "aucun",
+        "boutons": [],
+        "alt": "",
+        "cote": "",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "actualites",
+        "section": "actualites-liste",
+        "surtitre": "À la une",
+        "titre": "Les dernières actualités"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "lettre",
+        "titre": "La lettre d'information",
+        "texte": "<p>Chaque mois : l'agenda, les projets en cours et à venir, et la vie de l'asso.</p>",
+        "boutons": [
+          {
+            "texte": "S'abonner",
+            "lien": "https://eepurl.com/dtVp0j",
+            "style": "principal"
+          }
+        ],
+        "fond": "lilas"
+      }
+    }
+  ],
+  "zones": {}
+}

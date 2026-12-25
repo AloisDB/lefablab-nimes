@@ -1,0 +1,80 @@
+---
+// Registration to a session, or to its waiting list once it is full (attente): the same fields, posted to
+// public/contact.php, which writes to the team. One of the two at most on a page (src/pages/agenda/[id].astro).
+import MessagesEnvoi from "./MessagesEnvoi.astro";
+import { formatHeure, formatJour } from "../../lib/dates";
+
+interface Props {
+  seance: { id: string; titre: string; date: string; debut?: string };
+  attente?: boolean;
+}
+const { seance, attente = false } = Astro.props;
+---
+
+<form class="formulaire" action="/contact.php" method="post" data-inscription>
+  <MessagesEnvoi
+    ok={
+      attente
+        ? "Merci, vous êtes sur la liste d’attente. L’équipe vous contacte si une place se libère."
+        : "Merci, votre demande d’inscription est bien partie. L’équipe vous confirme votre place."
+    }
+  />
+  <input type="hidden" name="formulaire" value="inscription" />
+  {attente ? <input type="hidden" name="attente" value="oui" /> : null}
+  <input type="hidden" name="atelier" value={seance.id} />
+  <input type="hidden" name="atelierTitre" value={seance.titre} />
+  {/* contact.php keeps 40 characters: the day and the start time. */}
+  <input
+    type="hidden"
+    name="atelierDate"
+    value={`${formatJour(seance.date)}${seance.debut ? `, ${formatHeure(seance.debut)}` : ""}`}
+  />
+  <div class="formulaire__ligne">
+    <label class="champ">
+      <span>Prénom</span>
+      <input name="prenom" autocomplete="given-name" required maxlength="80" />
+    </label>
+    <label class="champ">
+      <span>Nom</span>
+      <input name="nom" autocomplete="family-name" required maxlength="120" />
+    </label>
+  </div>
+  <div class="formulaire__ligne">
+    <label class="champ">
+      <span>E-mail</span>
+      <input
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        maxlength="160"
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        title="Une adresse de la forme nom@domaine.fr"
+      />
+    </label>
+    <label class="champ">
+      <span>
+        Téléphone <small>(facultatif)</small>
+      </span>
+      <input name="telephone" type="tel" autocomplete="tel" maxlength="30" />
+    </label>
+  </div>
+  <label class="champ">
+    <span>
+      Message <small>(facultatif)</small>
+    </span>
+    <textarea name="message" rows="4" maxlength="4000"></textarea>
+  </label>
+  <label class="hp" aria-hidden="true">
+    <span>Ne pas remplir</span>
+    <input name="site_web" tabindex="-1" autocomplete="off" />
+  </label>
+  <input type="hidden" name="t" value="" />
+  <button type="submit" class="btn">
+    {attente ? "M'inscrire sur la liste d'attente" : "Envoyer ma demande d'inscription"}
+  </button>
+  <p class="formulaire__rgpd">
+    Votre demande nous parvient par e-mail ; elle n'est pas conservée sur le site. Voir la{" "}
+    <a href="/confidentialite/">politique de confidentialité</a>.
+  </p>
+</form>

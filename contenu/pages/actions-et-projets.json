@@ -1,0 +1,50 @@
+{
+  "root": {
+    "props": {
+      "titre": "Actions et projets",
+      "description": "Les actions et les projets menés par le FabLab de Nîmes et ses partenaires."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Actions et projets",
+        "titre": "Ce que nous menons",
+        "chapo": "Robotique, réparation, Brico Girls, projets avec les jeunes et les partenaires du territoire : les actions et les projets du FabLab, souvent menés à plusieurs.",
+        "complement": "aucun",
+        "boutons": [],
+        "alt": "",
+        "cote": "",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "projets",
+        "section": "projets-liste",
+        "surtitre": "Actions et projets",
+        "titre": "Nos actions, d'hier et d'aujourd'hui"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "contact",
+        "titre": "Un projet à mener avec nous ?",
+        "texte": "<p>Associations, établissements, collectivités : écrivez-nous pour en parler.</p>",
+        "boutons": [
+          {
+            "texte": "Nous écrire",
+            "lien": "/contact/",
+            "style": "principal"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    }
+  ],
+  "zones": {}
+}

@@ -1,0 +1,50 @@
+---
+// One action or project, with the partners it was carried out with.
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Fiche from "../../components/layout/Fiche.astro";
+import { projets, type Projet } from "../../data/collections";
+import { imageMedia } from "../../blocs/donnees-site";
+import { resumeDansLeTexte } from "../../lib/markdown.mjs";
+import { CATEGORIE_PROJET } from "../../lib/contenu";
+import { Etiquette } from "../../components/ui/Etiquette";
+import { Plaque, type LignePlaque } from "../../components/ui/Plaque";
+
+export const getStaticPaths = (async () =>
+  (await projets()).map((p) => ({ params: { id: p.id }, props: { p } }))) satisfies GetStaticPaths;
+
+const { p } = Astro.props as { p: Projet };
+const d = p.data;
+const { Content } = await render(p);
+const image = await imageMedia(d.photo);
+const lignes: LignePlaque[] = [
+  { libelle: "Type", valeur: CATEGORIE_PROJET[d.categorie] },
+  ...(d.periode ? [{ libelle: "Période", valeur: d.periode }] : []),
+  ...(d.partenaires.length ? [{ libelle: "Avec", valeur: d.partenaires.join(", ") }] : []),
+];
+---
+
+<Fiche
+  title={d.titre}
+  description={d.resume}
+  rubrique={{ href: "/actions-et-projets/", label: "Actions et projets" }}
+  image={image}
+  alt={d.alt}
+  photo={d.photo}
+>
+  <p slot="avant-titre" class="actu__meta">
+    <Etiquette fond={d.categorie === "action" ? "bleu-ciel" : "lilas"}>{CATEGORIE_PROJET[d.categorie]}</Etiquette>
+    {d.periode ? <span class="mono">{d.periode}</span> : null}
+  </p>
+  {resumeDansLeTexte(d.resume, p.body ?? "") ? null : (
+    <p slot="apres-titre" class="chapo">
+      {d.resume}
+    </p>
+  )}
+
+  <Content />
+
+  <Fragment slot="aside">
+    <Plaque lignes={lignes} />
+  </Fragment>
+</Fiche>

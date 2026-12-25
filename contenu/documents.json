@@ -1,0 +1,34 @@
+{
+  "documents": [
+    {
+      "titre": "Règlement intérieur 2026",
+      "fichier": "medias/reglement-interieur-2026.pdf",
+      "description": "Règles de fonctionnement du FabLab : accès, horaires, sécurité, habilitations, usage des équipements. Version du 1er décembre 2025.",
+      "date": "2025-12-01"
+    },
+    {
+      "titre": "Statuts de l'association Les Incroyables Possibles",
+      "fichier": "medias/statuts-les-incroyables-possibles-2017.pdf",
+      "description": "Statuts de l'association qui gère et anime le FabLab de Nîmes.",
+      "date": "2017-06-21"
+    },
+    {
+      "titre": "Portfolio des prestations entreprises 2025-2026",
+      "fichier": "medias/portfolio-prestations-entreprises-2026.pdf",
+      "description": "Conception et fabrication sur mesure pour les acteurs publics et privés du territoire : réalisations 2025-2026.",
+      "date": "2026-11-13"
+    },
+    {
+      "titre": "Communiqué de presse : l'arbre des engagements",
+      "fichier": "medias/communique-arbre-geant-2026-11-30.pdf",
+      "description": "Un arbre géant en bois conçu et fabriqué avec Les Briconomes pour Nîmes Métropole.",
+      "date": "2026-11-30"
+    },
+    {
+      "titre": "Convocation à l'assemblée générale 2026",
+      "fichier": "medias/convocation-ag-2026.pdf",
+      "description": "Ordre du jour de l'assemblée générale tenue le jeudi 4 juin 2026. Compte rendu dans l'article « AG 2026 : tout savoir ! » du blog.",
+      "date": "2026-05-21"
+    }
+  ]
+}

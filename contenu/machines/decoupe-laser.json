@@ -1,0 +1,39 @@
+{
+  "nom": "Découpe laser 160 W",
+  "pole": "numerique",
+  "espace": "decoupe-laser",
+  "modele": "RobotSeed LS1610",
+  "resume": "Découpe et gravure laser sur une grande table : bois, carton, textile, cuir, papier, certains plastiques, ardoise ou plâtre.",
+  "description": "Livrée en juillet 2019, la découpe laser CO2 se pilote avec le logiciel Lightburn, enseigné lors de l'initiation. Elle sert à fabriquer des pièces, des objets, des trophées ou de la signalétique, et à graver des motifs.\n\nLe temps réservé est facturé au minimum à 50 %.",
+  "photo": "medias/decoupe-laser.jpg",
+  "alt": "La découpe laser LS1610 neuve, installée au FabLab en 2019",
+  "cote": "1600 × 945 mm",
+  "caracteristiques": [
+    {
+      "libelle": "Puissance",
+      "valeur": "160 W (tube CO2)"
+    },
+    {
+      "libelle": "Zone de travail",
+      "valeur": "1600 × 945 mm"
+    },
+    {
+      "libelle": "Logiciel",
+      "valeur": "Lightburn"
+    },
+    {
+      "libelle": "Contrôleur",
+      "valeur": "Trocen AWC708C Plus"
+    },
+    {
+      "libelle": "Matières",
+      "valeur": "bois, carton, textile, cuir, papiers, certains plastiques, ardoise, plâtre"
+    }
+  ],
+  "tarif": "25 €/h",
+  "tarifNote": "50 % du temps réservé facturé au minimum",
+  "initiation": "LAS",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 10
+}

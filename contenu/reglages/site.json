@@ -1,0 +1,225 @@
+{
+  "nom": "Le FabLab de Nîmes",
+  "structure": "Les Incroyables Possibles",
+  "slogan": "Un espace de fabrication numérique et collaboratif ouvert à tout public",
+  "url": "https://lefablab.fr",
+  "email": "maker@lefablab.fr",
+  "telephone": "09 80 56 14 08",
+  "adresse": {
+    "lieu": "Site EERIE",
+    "rue": "69 rue Georges Besse",
+    "codePostal": "30900",
+    "ville": "Nîmes"
+  },
+  "itineraire": "https://www.google.fr/maps/dir//Le+FabLab+de+N%C3%AEmes,+69+Rue+Georges+Besse,+30900+N%C3%AEmes/",
+  "acces": "Bus ligne 7 (Tango), arrêt Georges Besse 3 : de 6 h 30 à 20 h 30, toutes les 20 minutes (toutes les 10 minutes le mercredi et le samedi après-midi).",
+  "horaires": {
+    "semaine": [
+      {
+        "jour": "mardi",
+        "creneaux": [
+          {
+            "de": "10:00",
+            "a": "13:00",
+            "note": "sur rendez-vous"
+          },
+          {
+            "de": "14:00",
+            "a": "18:00",
+            "note": "sans rendez-vous"
+          }
+        ]
+      },
+      {
+        "jour": "mercredi",
+        "creneaux": [
+          {
+            "de": "10:00",
+            "a": "13:00",
+            "note": "sur rendez-vous"
+          },
+          {
+            "de": "14:00",
+            "a": "18:00",
+            "note": "sans rendez-vous"
+          }
+        ]
+      },
+      {
+        "jour": "jeudi",
+        "creneaux": [
+          {
+            "de": "10:00",
+            "a": "13:00",
+            "note": "sur rendez-vous"
+          },
+          {
+            "de": "14:00",
+            "a": "18:00",
+            "note": "sans rendez-vous"
+          }
+        ]
+      },
+      {
+        "jour": "vendredi",
+        "creneaux": [
+          {
+            "de": "10:00",
+            "a": "13:00",
+            "note": "sur rendez-vous"
+          },
+          {
+            "de": "14:00",
+            "a": "18:00",
+            "note": "sans rendez-vous"
+          }
+        ]
+      },
+      {
+        "jour": "samedi",
+        "rang": 3,
+        "creneaux": []
+      }
+    ],
+    "note": "Le matin, accueil sur rendez-vous (professionnels, accompagnement de projet) ; l'après-midi, sans rendez-vous. Les initiations ont lieu le soir en semaine ou le samedi, selon l'agenda."
+  },
+  "fermetures": [],
+  "reseaux": [
+    {
+      "nom": "Facebook",
+      "url": "https://www.facebook.com/lefablabdenimes"
+    },
+    {
+      "nom": "Instagram",
+      "url": "https://www.instagram.com/lefablabdenimes/"
+    },
+    {
+      "nom": "YouTube",
+      "url": "https://www.youtube.com/channel/UC5z8V_PrWFJHuzq-7C9rwsQ/"
+    }
+  ],
+  "newsletter": "https://eepurl.com/dtVp0j",
+  "newsletterTexte": "Chaque mois, l'agenda, les projets en cours et à venir, et la vie de l'asso.",
+  "helloasso": {
+    "adhesion": "https://www.helloasso.com/associations/les-incroyables-possibles/adhesions/bulletin-d-adhesion-fablab-de-nimes",
+    "dons": "https://www.helloasso.com/associations/les-incroyables-possibles/formulaires/2"
+  },
+  "annonce": {
+    "visible": true,
+    "texte": "Club Fabriquer demain : -15 % la première année et une plaque « Membre fondateur » gravée au laser, pour toute adhésion au club avant le 31 décembre.",
+    "lienTexte": "Découvrir le club",
+    "lien": "/club-fabriquer-demain/",
+    "jusqua": "2026-12-31"
+  },
+  "menu": [
+    {
+      "texte": "Accueil",
+      "lien": "/"
+    },
+    {
+      "texte": "Centre d'apprentissage",
+      "lien": "/centre-d-apprentissage/"
+    },
+    {
+      "texte": "Atelier partagé",
+      "lien": "/machines/"
+    },
+    {
+      "texte": "Entreprise",
+      "lien": "/entreprises/"
+    },
+    {
+      "texte": "Réseau de faiseurs",
+      "lien": "/reseau-de-faiseurs/"
+    },
+    {
+      "texte": "Laboratoire",
+      "lien": "/laboratoire/"
+    },
+    {
+      "texte": "Club entreprises",
+      "lien": "/club-fabriquer-demain/"
+    },
+    {
+      "texte": "Histoire",
+      "lien": "/le-lieu/"
+    },
+    {
+      "texte": "Contact",
+      "lien": "/contact/"
+    }
+  ],
+  "piedDePage": [
+    {
+      "texte": "Agenda",
+      "lien": "/agenda/"
+    },
+    {
+      "texte": "Actualités",
+      "lien": "/le-blog/"
+    },
+    {
+      "texte": "Tarifs et adhésion",
+      "lien": "/adherer/"
+    },
+    {
+      "texte": "Actions et projets",
+      "lien": "/actions-et-projets/"
+    },
+    {
+      "texte": "La charte d'un fablab",
+      "lien": "/la-charte-d-un-fablab/"
+    },
+    {
+      "texte": "Documents publics",
+      "lien": "/documents/"
+    }
+  ],
+  "sujetsContact": [
+    {
+      "texte": "Question générale",
+      "cle": "question"
+    },
+    {
+      "texte": "Prévoir une visite découverte",
+      "cle": "visite"
+    },
+    {
+      "texte": "Adhésion",
+      "cle": "adhesion"
+    },
+    {
+      "texte": "Ateliers et initiations",
+      "cle": "atelier"
+    },
+    {
+      "texte": "Réserver une machine",
+      "cle": "machine"
+    },
+    {
+      "texte": "Demande de devis (entreprise, collectivité, association)",
+      "cle": "devis"
+    },
+    {
+      "texte": "Programmer une rencontre (entreprise, collectivité, association)",
+      "cle": "rencontre"
+    },
+    {
+      "texte": "Club Fabriquer demain (club entreprises)",
+      "cle": "club"
+    },
+    {
+      "texte": "Autre sujet",
+      "cle": "autre"
+    }
+  ],
+  "legal": {
+    "rna": "W302014022",
+    "siret": "831 104 716 00020",
+    "fondation": "28 juin 2017",
+    "siege": "69 rue Georges Besse, 30000 Nîmes",
+    "directeurPublication": "Arnaud Deroche, président de l'association",
+    "hebergeur": "M. Arnaud Deroche, sur ses propres serveurs, situés en France, à Nîmes (Gard)",
+    "hebergeurContact": ""
+  }
+}

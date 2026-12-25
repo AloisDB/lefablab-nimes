@@ -1,0 +1,51 @@
+---
+// The association: presentation, elected board and team (Fiches et réglages › L'association). Names and roles only.
+// As section « equipe » (contact page): the team first, no presentation, a link to the page that has it.
+import { Tete } from "../../blocs/communs";
+import { ASSOCIATION } from "../../data/association";
+import { SITE } from "../../data/site";
+import { Plaque } from "../ui/Plaque";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { nom: id, surtitre, titre } = Astro.props;
+const contact = id === "equipe";
+const { presentation, bureau, bureauMaj, equipe } = ASSOCIATION;
+const groupes = [
+  { titre: "Le bureau", note: bureauMaj, personnes: bureau },
+  { titre: "L'équipe", note: undefined, personnes: equipe },
+].filter((g) => g.personnes.length);
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap equipe">
+    <div class="equipe__intro">
+      <Tete id={id} surtitre={surtitre} titre={titre} />
+      {contact ? null : <p class="chapo">{presentation}</p>}
+      <p class="equipe__structure mono">{SITE.structure}</p>
+      {contact ? (
+        <p>
+          <a class="lien-fleche" href="/le-lieu/">
+            L'histoire et le fonctionnement de l'association
+          </a>
+        </p>
+      ) : null}
+    </div>
+    {(contact ? groupes.toReversed() : groupes).map((g) => (
+      <div class="equipe__groupe">
+        <h3>{g.titre}</h3>
+        {g.note ? <p class="equipe__maj">{g.note}</p> : null}
+        <ul class="equipe__liste" role="list">
+          {g.personnes.map((p) => (
+            <li>
+              <Plaque titre={p.nom} lignes={[{ libelle: "Rôle", valeur: p.role }]} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

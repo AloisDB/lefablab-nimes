@@ -1,0 +1,116 @@
+---
+// Month calendar of the sessions to come (Fiches et réglages › Agenda): one month at a time, changed with two buttons
+// (src/blocs/scripts-espaces.ts); without JavaScript every month shows, one under the other. On a phone, the grid
+// becomes the list of the days that have something. The monthly Saturday of the opening hours is marked.
+import { Tete } from "../../blocs/communs";
+import { donneesSite } from "../../blocs/donnees-site";
+import { FERMETURES, HORAIRES } from "../../data/site";
+import { joursDuMois, moisEntre } from "../../lib/calendrier";
+import { jourParis, libelleMois, nomJour } from "../../lib/dates";
+import { ouvertureDuMois } from "../../lib/horaires";
+
+interface Props {
+  nom: string;
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const { aVenir } = await donneesSite();
+const aujourdhui = jourParis(new Date());
+const parJour = Map.groupBy(aVenir, (s) => s.date);
+const mois = moisEntre(aujourdhui, aVenir.at(-1)?.date ?? aujourdhui).map((cle) => ({
+  cle,
+  libelle: libelleMois(`${cle}-01`),
+  jours: joursDuMois(cle).map((j) => ({
+    ...j,
+    seances: parJour.get(j.jour) ?? [],
+    samedi: ouvertureDuMois(j.jour, HORAIRES.semaine, FERMETURES),
+  })),
+}));
+// Said in full beside the title: such a session is not one to count on.
+const RESERVES = ["a-confirmer", "reporte", "annule"];
+const SEMAINE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+const id = "calendrier";
+---
+
+<section class="bande fond-papier" id={id} aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    <div class="calendrier" data-calendrier>
+      <div class="calendrier__barre" hidden data-calendrier-barre>
+        <button type="button" class="btn btn--secondaire btn--rond" data-pas="-1">
+          <span aria-hidden="true">←</span>
+          <span class="visually-hidden">Mois précédent</span>
+        </button>
+        <p class="calendrier__courant" aria-live="polite" data-calendrier-courant>
+          {mois[0].libelle}
+        </p>
+        <button type="button" class="btn btn--secondaire btn--rond" data-pas="1">
+          <span aria-hidden="true">→</span>
+          <span class="visually-hidden">Mois suivant</span>
+        </button>
+      </div>
+      {mois.map((m) => (
+        <section class="calendrier__mois" aria-labelledby={`cal-${m.cle}`} data-mois={m.cle}>
+          <h3 id={`cal-${m.cle}`} class="calendrier__libelle">
+            {m.libelle}
+          </h3>
+          <p class="calendrier__semaine" aria-hidden="true">
+            {SEMAINE.map((j) => (
+              <span>{j}</span>
+            ))}
+          </p>
+          <ol class="calendrier__jours" role="list">
+            {m.jours.map((j) => (
+              <li
+                class:list={[
+                  "calendrier__jour",
+                  `calendrier__jour--${j.colonne}`,
+                  { "calendrier__jour--vide": !j.seances.length && !j.samedi, "calendrier__jour--samedi": j.samedi },
+                ]}
+              >
+                <p class="calendrier__numero">
+                  <span class="calendrier__nom">{nomJour(j.jour)} </span>
+                  {j.numero}
+                </p>
+                {j.samedi ? <p class="calendrier__samedi">{j.samedi}</p> : null}
+                {j.seances.map((s) => (
+                  <a
+                    class:list={["calendrier__seance", s.pole && `pole-${s.pole}`]}
+                    href={`/agenda/${s.id}/`}
+                    data-seance={s.id}
+                    data-reservation={s.reservation}
+                  >
+                    {s.horaire ? (
+                      <span class="mono">
+                        {/* Two pieces: a day too narrow for « 18 h 30 – 20 h 30 » breaks after the dash, never inside a time. */}
+                        {s.horaire.split(/(?<=–) /).map((heure) => (
+                          <>
+                            <span>{heure}</span>{" "}
+                          </>
+                        ))}
+                      </span>
+                    ) : null}
+                    <span>{s.titre}</span>
+                    {RESERVES.includes(s.etat.cle) ? <em>{s.etat.libelle}</em> : null}
+                    <strong data-etat-complet hidden={s.etat.cle !== "complet"}>
+                      Complet
+                    </strong>
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ol>
+          {m.jours.every((j) => !j.seances.length) ? (
+            <p class="calendrier__rien">Pas encore d'atelier annoncé ce mois-ci.</p>
+          ) : null}
+        </section>
+      ))}
+    </div>
+    <p class="calendrier__pied">
+      <a class="btn" href="/agenda/">
+        Tout l'agenda, avec les filtres
+      </a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import LegalPage from "../components/legal/LegalPage.astro";
+import { LEGAL, lienTelephone, nomEnPhrase, SITE } from "../data/site";
+const domaine = new URL(SITE.url).host;
+---
+
+<LegalPage
+  title="Mentions légales"
+  description={`Mentions légales du site ${domaine} : éditeur, directeur de la publication, hébergeur.`}
+>
+  <h2>Éditeur du site</h2>
+  <p>
+    Le site {domaine} est édité par l’association <strong>{SITE.structure}</strong>, association loi 1901 qui gère et
+    anime {nomEnPhrase(SITE.nom)}.
+  </p>
+  <ul>
+    <li>Siège : {LEGAL.siege}</li>
+    <li>RNA : {LEGAL.rna}</li>
+    <li>SIRET : {LEGAL.siret}</li>
+    <li>Création : {LEGAL.fondation}</li>
+    <li>
+      Statuts : page <a href="/documents/">Documents publics</a>
+    </li>
+    <li>
+      E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </li>
+    <li>
+      Téléphone : <a href={lienTelephone(SITE.telephone)}>{SITE.telephone}</a>
+    </li>
+  </ul>
+
+  <h2>Directeur de la publication</h2>
+  <p>{LEGAL.directeurPublication}.</p>
+
+  <h2>Hébergement</h2>
+  <p>
+    Le site est hébergé par {LEGAL.hebergeur}.{" "}
+    {LEGAL.hebergeurContact || (
+      <>
+        L’hébergeur peut être joint par l’intermédiaire de l’association, à l’adresse{" "}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </>
+    )}
+  </p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    Le logo, les textes et les photographies du site appartiennent à l’association ou à leurs auteurs, sauf mention
+    contraire. Les noms et logos des partenaires appartiennent à leurs titulaires. Le logo et les couleurs du FabLab
+    sont repris de son identité graphique, créée par <a href="https://etrangeordinaire.fr/">étrange Ordinaire</a>.
+  </p>
+
+  <h2>Liens vers d’autres sites</h2>
+  <p>
+    Le site renvoie vers des sites tiers (HelloAsso, formulaire Google de l’atelier réparation, lettre d’information,
+    réseaux sociaux, sites des partenaires). L’association n’est pas responsable de leur contenu. Quand elle recueille
+    des données par l’un d’eux (adhésion, don, inscription, lettre d’information), sa{" "}
+    <a href="/confidentialite/">politique de confidentialité</a> s’applique.
+  </p>
+
+  <h2>Données personnelles</h2>
+  <p>
+    Voir la <a href="/confidentialite/">politique de confidentialité</a>.
+  </p>
+</LegalPage>

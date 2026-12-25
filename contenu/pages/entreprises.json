@@ -1,0 +1,256 @@
+{
+  "root": {
+    "props": {
+      "titre": "Notre entreprise",
+      "description": "Conception et fabrication d'objets sur mesure, petites et grandes séries, animations pour les entreprises, les écoles et les institutions : les prestations du FabLab de Nîmes."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Entreprise",
+        "titre": "Notre entreprise",
+        "chapo": "Du petit au grand objet, jusqu'à l'animation, nous faisons du sur-mesure. Pièces techniques, objets décoratifs ou mécaniques, pièce unique ou petite, moyenne ou grande série : le FabLab conçoit, développe et produit. Demandez un devis.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "Demander un devis",
+            "lien": "/contact/?sujet=devis",
+            "style": "principal"
+          },
+          {
+            "texte": "Lire le portfolio (PDF)",
+            "lien": "/documents/portfolio-prestations-entreprises-2026.pdf",
+            "style": "secondaire"
+          }
+        ],
+        "alt": "Les lettres du logo de La Paloma, usinées à la CNC dans du tripli de 32 mm",
+        "cote": "Logo de La Paloma : 3 m × 1,2 m",
+        "fond": "papier",
+        "photo": "medias/realisation-paloma-cnc.jpg"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "entreprise",
+        "surtitre": "Bureau d'études, scénographie, manufacture de proximité",
+        "titre": "De l'idée à l'objet, sur mesure",
+        "texte": "<p>Le FabLab de Nîmes est une entreprise qui propose différents services et prestations.</p><p>Le FabLab de Nîmes a une expertise autour de l'objet, que ce soit pour des prototypes, des trophées, de la signalétique, du lettrage géant, de la scénographie, des goodies ou tout type d'objet en volume.</p><p>Nous fonctionnons comme un petit bureau d'études, une petite agence de scénographie et de création d'objets, ainsi qu'une manufacture de proximité.</p><p>De l'étude à la production de l'objet, de la pièce unique à la petite, moyenne, voire grande série (+ de 1 000 exemplaires), le FabLab peut le faire.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Tuiles",
+      "props": {
+        "id": "prestations",
+        "surtitre": "Conception et fabrication",
+        "titre": "Fabrication d'objets",
+        "fond": "sable",
+        "tuiles": [
+          {
+            "titre": "Conception et prototypage",
+            "texte": "De l'idée au prototype fonctionnel : accompagnement, dessin 2D et 3D, CAO et FAO, préparation des fichiers de fabrication."
+          },
+          {
+            "titre": "Découpe laser",
+            "texte": "Pièces, objets, trophées et signalétique."
+          },
+          {
+            "titre": "Usinage CNC",
+            "texte": "Mobilier, agencements, panneaux et pièces techniques."
+          },
+          {
+            "titre": "Fabrication bois",
+            "texte": "Mobilier, agencements, totems, arches."
+          },
+          {
+            "titre": "Impression 3D",
+            "texte": "Prototypes, petites séries et objets sur mesure."
+          },
+          {
+            "titre": "Trophées et objets personnalisés",
+            "texte": "Pour vos événements, concours et récompenses."
+          },
+          {
+            "titre": "Signalétique et scénographie",
+            "texte": "Totems, arches, panneaux et dispositifs d'exposition."
+          },
+          {
+            "titre": "Électronique et robotique",
+            "texte": "Petits dispositifs interactifs et objets connectés."
+          },
+          {
+            "titre": "Séries, formation, R&D",
+            "texte": "Petites et moyennes séries, formation de vos équipes aux outils numériques, ateliers de co-conception, tests et amélioration de produits."
+          }
+        ]
+      }
+    },
+    {
+      "type": "BandePhoto",
+      "props": {
+        "id": "animations",
+        "surtitre": "Classes, entreprises, institutions publiques",
+        "titre": "Animations",
+        "texte": "<p>Le FabLab de Nîmes propose également des animations sur mesure pour des classes, des entreprises ou des institutions publiques.</p><p>Cela peut être l'occasion de découvrir la découpe laser ou l'impression 3D, en se formant et en repartant avec des objets créés pendant la demi-journée ou la journée. Cela peut aussi s'intégrer dans un projet collectif, comme la réalisation d'un panneau, d'une œuvre ou d'un totem.</p>",
+        "boutons": [
+          {
+            "texte": "Demander une animation",
+            "lien": "/contact/?sujet=devis",
+            "style": "secondaire"
+          }
+        ],
+        "photo": "medias/lyceens-rodilhan-modelisation.jpg",
+        "alt": "Maquettes et modélisation 3D sur ordinateur, réalisées par les lycéens de Rodilhan",
+        "cote": "",
+        "cotePhoto": "droite",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Tuiles",
+      "props": {
+        "id": "realisations",
+        "surtitre": "Réalisations 2025-2026",
+        "titre": "Nos références",
+        "fond": "lilas",
+        "tuiles": [
+          {
+            "titre": "Gondoles de l'Atelier du Sel",
+            "texte": "50 meubles gondoles en contreplaqué, usinés à la CNC (environ 20 heures), et la formation de deux salariés pour utiliser la CNC en autonomie."
+          },
+          {
+            "titre": "Cévennes Slow Fest",
+            "texte": "Un totem et une arche de 3 m, fabriqués sur place avec L'Établie et Les Briconomes, deux entreprises membres du FabLab."
+          },
+          {
+            "titre": "Trophées sur mesure",
+            "texte": "5 trophées de 25 cm imprimés en 3D pour le Forum des Orateurs de l'Université de Nîmes, 30 trophées pour le Cercle d'escrime orangeois, 15 pour la Digiweek 2026."
+          },
+          {
+            "titre": "Les Briquettes",
+            "texte": "50 boîtes de jeu sérieux, environ 150 heures de découpe laser, pour les acteurs du Gard engagés dans l'inclusion numérique."
+          },
+          {
+            "titre": "Sifflets anti-relou",
+            "texte": "2 500 sifflets pour la Feria de Nîmes 2026, 2 000 pour la Semaine de la femme, 150 pour le Rugby Club Nîmois féminin : plus de 1 000 heures d'impression 3D."
+          },
+          {
+            "titre": "Centrifugeuse à main",
+            "texte": "Un dispositif low-tech prototypé en impression 3D, testé en laboratoire, avec un dossier technique sous licence Creative Commons."
+          },
+          {
+            "titre": "Boîtier lecteur de carte",
+            "texte": "500 pièces par an imprimées en 3D, avec des propositions d'amélioration du design."
+          },
+          {
+            "titre": "Cache-câbles de sol",
+            "texte": "50 cache-câbles pour des bâtiments administratifs publics, après 3 prototypes testés sur place."
+          },
+          {
+            "titre": "Panneaux et atelier",
+            "texte": "5 panneaux de signalétique découpés au laser, conçus lors d'un atelier de co-conception avec 15 jeunes."
+          }
+        ]
+      }
+    },
+    {
+      "type": "DocumentPdf",
+      "props": {
+        "id": "portfolio",
+        "titre": "Portfolio des prestations 2025-2026",
+        "description": "Dix-sept réalisations détaillées : matériaux, machines et temps de fabrication.",
+        "fichier": "/documents/portfolio-prestations-entreprises-2026.pdf",
+        "bouton": "Lire le portfolio (PDF)",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "devis",
+        "titre": "Demander un devis ou programmer une rencontre",
+        "texte": "<p>Votre interlocuteur : Baptiste Bodet, coordinateur du FabLab, à <a href=\"mailto:maker@lefablab.fr\">maker@lefablab.fr</a> ou au 09 80 56 14 08. Les professionnels sont reçus le matin, du mardi au vendredi de 10 h à 13 h, sur rendez-vous.</p>",
+        "boutons": [
+          {
+            "texte": "Demander un devis",
+            "lien": "/contact/?sujet=devis",
+            "style": "principal"
+          },
+          {
+            "texte": "Programmer une rencontre",
+            "lien": "/contact/?sujet=rencontre",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    },
+    {
+      "type": "BandePhoto",
+      "props": {
+        "id": "tous-au-bois",
+        "surtitre": "Ils nous ont fait confiance · Nîmes Métropole",
+        "titre": "Tous au Bois",
+        "texte": "<p>Un lettrage autoportant de 5 m de long sur 1,80 m de haut, découpé au laser dans du médium de 6 mm. Modulaire et démontable, il se transporte, se range et se réemploie facilement.</p><p>Le dessin a été co-conçu avec le service Énergie et Climat de Nîmes Métropole ; le FabLab a réalisé les plans techniques et la CAO/FAO.</p>",
+        "boutons": [],
+        "photo": "medias/realisation-tous-au-bois.jpg",
+        "alt": "Le lettrage « Tous au Bois » installé en extérieur, devant des arbres",
+        "cote": "5 m × 1,80 m",
+        "cotePhoto": "gauche",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandePhoto",
+      "props": {
+        "id": "tinals",
+        "surtitre": "Ils nous ont fait confiance · Festival Tinals",
+        "titre": "Des fleurs géantes pour La Paloma",
+        "texte": "<p>52 fleurs grand format, de 40 à 100 cm de diamètre, et 7 sculptures géantes de 2,1 m × 2,8 m, découpées au laser et à la CNC 3 axes dans du médium et du contreplaqué, puis assemblées et collées.</p>",
+        "boutons": [],
+        "photo": "medias/realisation-tinals.jpg",
+        "alt": "La scène du festival Tinals encadrée de grandes sculptures colorées",
+        "cote": "7 sculptures de 2,1 m × 2,8 m",
+        "cotePhoto": "droite",
+        "fond": "sable"
+      }
+    },
+    {
+      "type": "BandePhoto",
+      "props": {
+        "id": "veolia",
+        "surtitre": "Ils nous ont fait confiance · Veolia",
+        "titre": "Une cabine pour comprendre l'incinération",
+        "texte": "<p>Un meuble de 2,5 m × 2 m × 1,2 m qui hybride deux machines à pinces pour initier le public au métier de l'incinération des déchets. Le FabLab a mené la conception, les plans, la CAO/FAO, la fabrication du meuble et la partie robotique, avec l'entreprise Usini pour la programmation.</p>",
+        "boutons": [],
+        "photo": "medias/realisation-cabine-veolia.jpg",
+        "alt": "La cabine en bois, avec ses vitrines et ses commandes",
+        "cote": "2,5 m × 2 m × 1,2 m",
+        "cotePhoto": "gauche",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "club",
+        "titre": "Vos équipes veulent fabriquer elles-mêmes ?",
+        "texte": "<p>Ici, le FabLab fabrique pour vous. Pour que vos salariés utilisent eux-mêmes les machines toute l'année, le Club Fabriquer demain propose des forfaits annuels avec des heures machine incluses, des ateliers d'équipe et des rencontres entre entreprises. L'<a href=\"/adherer/\">adhésion entreprise ou association</a> reste possible, à 60 € par salarié et par an.</p>",
+        "boutons": [
+          {
+            "texte": "Découvrir le club",
+            "lien": "/club-fabriquer-demain/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "lilas"
+      }
+    }
+  ],
+  "zones": {}
+}

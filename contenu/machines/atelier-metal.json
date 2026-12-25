@@ -1,0 +1,17 @@
+{
+  "nom": "Atelier métal",
+  "pole": "bois-metal",
+  "espace": "metal",
+  "resume": "Outillage de métallerie et soudure pour travailler le métal, après une initiation avec le référent bénévole de l'atelier.",
+  "description": "Un adhérent y a construit son vélo couché (soudure, CNC, fraisage). Les initiations sont réservées aux adhérents de 18 ans et plus ; le matériel est fourni.",
+  "caracteristiques": [
+    {
+      "libelle": "Accès",
+      "valeur": "adhérents formés, 18 ans et plus"
+    }
+  ],
+  "initiation": "MET",
+  "habilitation": true,
+  "aConfirmer": false,
+  "ordre": 100
+}

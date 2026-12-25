@@ -1,0 +1,225 @@
+---
+// One session: what, when, for whom, the state written in full, and how to register (booking account, form sent by
+// /contact.php, outside link such as HelloAsso, free entry, or by e-mail and phone). Full: no registration, a waiting
+// list. A session already held keeps its page, without registration (the browser also closes it when the page is older
+// than the day). Under the title, a link leads down to the registration, which follows the text. The kept WordPress ids
+// keep old links valid. Structured data (schema.org Event) for search engines.
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Fiche from "../../components/layout/Fiche.astro";
+import FormulaireInscription from "../../components/sections/FormulaireInscription.astro";
+import { evenements, type Evenement } from "../../data/collections";
+import { imageMedia } from "../../blocs/donnees-site";
+import { adresseDocument } from "../../data/documents";
+import { ADRESSE_LIGNES, lienTelephone, SITE } from "../../data/site";
+import { dureeSeance, etat, horaire, TYPE_LABEL } from "../../lib/evenements";
+import { boutonInscription, lienSeance } from "../../lib/reservations";
+import { formatJour, instantParis, joursAvant } from "../../lib/dates";
+import { resume } from "../../lib/ics";
+import { PUBLIC_LABEL } from "../../lib/contenu";
+import { EtatAtelier } from "../../components/ui/EtatAtelier";
+import { PastillePole } from "../../components/ui/PastillePole";
+import { Plaque, type LignePlaque } from "../../components/ui/Plaque";
+import { TuileDate } from "../../components/ui/TuileDate";
+
+export const getStaticPaths = (async () =>
+  (await evenements()).map((e) => ({ params: { id: e.id }, props: { e } }))) satisfies GetStaticPaths;
+
+const { e } = Astro.props as { e: Evenement };
+const d = e.data;
+const { Content } = await render(e);
+const image = await imageMedia(d.photo);
+const st = etat(d);
+const h = horaire(d);
+const duree = dureeSeance(d);
+const ouvert = d.statut === "confirme" || d.statut === "a-confirmer";
+const passee = joursAvant(d.date, new Date()) < 0;
+const lignes: LignePlaque[] = [
+  { libelle: "Date", valeur: formatJour(d.date) },
+  ...(h ? [{ libelle: "Horaire", valeur: h }] : []),
+  ...(duree ? [{ libelle: "Durée", valeur: duree }] : []),
+  { libelle: "Public", valeur: `${PUBLIC_LABEL[d.public]}${d.age ? ` · ${d.age}` : ""}` },
+  ...(d.tarif ? [{ libelle: "Tarif", valeur: d.tarif }] : []),
+  ...(d.places ? [{ libelle: "Places", valeur: String(d.places) }] : []),
+  ...(d.code ? [{ libelle: "Code", valeur: `#${d.code.replace(/^#/, "")}` }] : []),
+  ...(d.animation ? [{ libelle: "Avec", valeur: d.animation }] : []),
+  { libelle: "Lieu", valeur: d.lieu ?? ADRESSE_LIGNES.join(", ") },
+];
+const quand = `${TYPE_LABEL[d.type]} au FabLab de Nîmes, ${formatJour(d.date)}${h ? `, ${h}` : ""}.`;
+// What the session is about first: the sessions of one workshop differ only by their date.
+const description = [resume(e.body ?? "", 100), quand].filter(Boolean).join(" ");
+// Registered with a booking account: the browser asks how many places are left (src/blocs/scripts-espaces.ts), and the
+// same button leads to the waiting list once full.
+const reservation = (ouvert && d.inscription.mode === "reservation") || undefined;
+const mode = ouvert && !d.complet ? d.inscription.mode : undefined;
+const attente = ouvert && d.complet && !reservation;
+const inscriptible = !passee && (reservation || attente || (mode && mode !== "sur-place"));
+const seance = { id: e.id, titre: d.titre, date: d.date, debut: d.debut };
+const ferme = {
+  annule: "Cette séance est annulée.",
+  reporte: "Cette séance est reportée : la nouvelle date sera annoncée dans l'agenda.",
+} as const;
+
+const adresse = {
+  "@type": "PostalAddress",
+  streetAddress: SITE.adresse.rue,
+  postalCode: SITE.adresse.codePostal,
+  addressLocality: SITE.adresse.ville,
+  addressCountry: "FR",
+};
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: d.titre,
+  startDate: d.debut ? instantParis(d.date, d.debut).toISOString() : d.date,
+  ...(d.debut && d.fin ? { endDate: instantParis(d.date, d.fin).toISOString() } : {}),
+  eventStatus: `https://schema.org/${d.statut === "annule" ? "EventCancelled" : d.statut === "reporte" ? "EventPostponed" : "EventScheduled"}`,
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: d.lieu
+    ? { "@type": "Place", name: d.lieu, address: d.lieu }
+    : { "@type": "Place", name: SITE.nom, address: adresse },
+  organizer: { "@type": "Organization", name: SITE.structure, url: SITE.url },
+  description: resume(e.body ?? "", 300) || quand,
+  url: new URL(`/agenda/${e.id}/`, Astro.site).href,
+  ...(image ? { image: new URL(image.src, Astro.site).href } : {}),
+};
+// "<" escaped: a title typed in the editor can never close the script element.
+const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
+---
+
+<Fiche
+  title={d.titre}
+  titrePage={`${d.titre} · ${formatJour(d.date)}`}
+  description={description}
+  rubrique={{ href: "/agenda/", label: "Agenda" }}
+  image={image}
+  alt={d.alt}
+  photo={d.photo}
+>
+  <div slot="avant-titre" class="fiche__meta">
+    <TuileDate jour={d.date} />
+    <p class="mono">{[TYPE_LABEL[d.type], h, duree].filter(Boolean).join(" · ")}</p>
+  </div>
+  <div slot="apres-titre" class="fiche__apres" data-seance={e.id} data-reservation={reservation}>
+    <div class="fiche__etiquettes">
+      {d.pole ? <PastillePole pole={d.pole} /> : null}
+      {ouvert ? (
+        <span data-si-a-venir hidden={passee}>
+          <EtatAtelier cle={st.cle} libelle={st.libelle} />
+        </span>
+      ) : (
+        <EtatAtelier cle={st.cle} libelle={st.libelle} />
+      )}
+      {d.reserveMembres ? <span class="seance__membres">Réservé aux membres</span> : null}
+    </div>
+    {inscriptible ? (
+      <a class="lien-fleche" href="#inscription" data-inscrire data-si-a-venir>
+        {boutonInscription(d.complet)}
+      </a>
+    ) : null}
+  </div>
+
+  <Content />
+  {d.document ? (
+    <p>
+      <a class="btn btn--secondaire" href={adresseDocument(d.document)}>
+        {d.documentLibelle ?? "Lire le document (PDF)"}
+      </a>
+    </p>
+  ) : null}
+
+  <Fragment slot="aside">
+    <Plaque titre="Fiche atelier" lignes={lignes} />
+    {d.statut !== "annule" ? (
+      <a class="lien-fleche" href={`/agenda/${e.id}.ics`}>
+        Ajouter à mon agenda
+      </a>
+    ) : null}
+  </Fragment>
+
+  <section
+    slot="apres"
+    id="inscription"
+    class="bande bande--serree fond-sable inscription"
+    aria-labelledby="inscription-titre"
+    data-jour-seance={d.date}
+    data-seance={e.id}
+    data-reservation={reservation}
+  >
+    <div class="wrap">
+      <h2 id="inscription-titre">S'inscrire</h2>
+      <p class="chapo" data-si-passee hidden={!passee}>
+        Cette séance a eu lieu le {formatJour(d.date)}. Les prochaines dates sont dans <a href="/agenda/">l'agenda</a>.
+      </p>
+      <div class="inscription__corps" data-si-a-venir hidden={passee}>
+        {d.statut === "annule" || d.statut === "reporte" ? <p class="chapo">{ferme[d.statut]}</p> : null}
+        {ouvert && d.reserveMembres ? (
+          <p>
+            Séance réservée aux membres de l'association : <a href="/adherer/">devenir membre</a>.
+          </p>
+        ) : null}
+        {reservation ? (
+          <>
+            <p data-si-places hidden={d.complet}>
+              L'inscription se fait avec un compte de réservation, gratuit. Un empêchement ? Vous y rendez votre place,
+              qui profite à quelqu'un d'autre.
+            </p>
+            <div data-si-complet hidden={!d.complet}>
+              <h3>Cette séance est complète</h3>
+              <p>
+                Les inscriptions sont fermées. Sur la liste d'attente, vous êtes inscrit d'office dès qu'une place se
+                libère, dans l'ordre d'arrivée, et prévenu par e-mail.
+              </p>
+            </div>
+            <p class="actions">
+              <a class="btn" href={lienSeance(e.id)} data-inscrire>
+                {boutonInscription(d.complet)}
+              </a>
+              <EtatAtelier cle={st.cle} libelle={st.libelle} />
+            </p>
+          </>
+        ) : null}
+        {mode === "lien" && d.inscription.lien ? (
+          <p class="actions">
+            <a class="btn" href={d.inscription.lien} rel="noopener">
+              {d.inscription.libelle ?? "S'inscrire en ligne"}
+            </a>
+          </p>
+        ) : null}
+        {mode === "sur-place" ? <p class="chapo">Entrée libre : venez directement, sans inscription.</p> : null}
+        {mode === "contact" ? (
+          <p class="chapo">
+            Inscription par e-mail à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou par téléphone au{" "}
+            <a href={lienTelephone(SITE.telephone)}>{SITE.telephone}</a>.
+          </p>
+        ) : null}
+        {mode === "formulaire" ? <FormulaireInscription seance={seance} /> : null}
+        {attente ? (
+          <div class="inscription__attente">
+            <h3>Cette séance est complète : rejoignez la liste d'attente</h3>
+            <p>
+              Les inscriptions sont fermées. Laissez-nous vos coordonnées : l'équipe vous contacte si une place se
+              libère.
+            </p>
+            <FormulaireInscription seance={seance} attente />
+          </div>
+        ) : null}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={ldJson} />
+    <script>
+      import { joursAvant } from "../../lib/dates";
+      import { afficherEnvoi, garderSaisie } from "../../lib/formulaire";
+
+      // A page built before the session's day stays online after it: close the registration once the day is past.
+      const section = document.querySelector<HTMLElement>("[data-jour-seance]");
+      if (section && joursAvant(section.dataset.jourSeance ?? "", new Date()) < 0) {
+        for (const n of document.querySelectorAll<HTMLElement>("[data-si-a-venir]")) n.hidden = true;
+        section.querySelector<HTMLElement>("[data-si-passee]")?.removeAttribute("hidden");
+      }
+      const form = document.querySelector<HTMLFormElement>("[data-inscription]");
+      garderSaisie(form, `fablab-inscription-${location.pathname}`);
+      afficherEnvoi(form);
+    </script>
+  </section>
+</Fiche>

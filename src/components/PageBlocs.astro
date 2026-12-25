@@ -1,0 +1,30 @@
+---
+// A page drawn from contenu/pages/<page>.json (page editor): React blocks, and site sections drawn by their own
+// Astro component where the page places a « Section du site » block.
+import { donneesSite } from "../blocs/donnees-site";
+import { Page, pageValide } from "../blocs/rendu";
+import { SECTIONS, type NomSection } from "../blocs/sections";
+import { COMPOSANTS } from "./sections";
+
+interface Props {
+  brut: unknown;
+  fichier: string;
+}
+const page = pageValide(Astro.props.brut, Astro.props.fichier);
+const donnees = await donneesSite();
+const enSection = (props: Record<string, unknown>) => {
+  const nom = props.section as NomSection;
+  return {
+    nom,
+    Composant: COMPOSANTS[nom] as any,
+    surtitre: (props.surtitre as string) || SECTIONS[nom].surtitre,
+    titre: (props.titre as string) || SECTIONS[nom].titre,
+  };
+};
+---
+
+{page.content.map((bloc) => {
+  if (bloc.type !== "Section") return <Page page={{ root: page.root, content: [bloc] }} donnees={donnees} />;
+  const { nom, Composant, surtitre, titre } = enSection(bloc.props);
+  return <Composant nom={nom} surtitre={surtitre} titre={titre} />;
+})}

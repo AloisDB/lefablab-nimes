@@ -1,0 +1,250 @@
+{
+  "root": {
+    "props": {
+      "description": "Le FabLab de Nîmes, un commun nîmois autour du faire : apprendre, fabriquer, faire fabriquer et partager, ouvert à tous."
+    }
+  },
+  "content": [
+    {
+      "type": "PremierEcran",
+      "props": {
+        "id": "premier-ecran",
+        "surtitre": "Fablab associatif à Nîmes, ouvert depuis 2020",
+        "titre": "Un commun nîmois, ouvert à tous et pour tous",
+        "accroche": "Le FabLab de Nîmes, c'est un commun nîmois autour du FAIRE. Idéal pour s'initier, se former, fabriquer, prototyper, être accompagné, faire fabriquer, créer du sur-mesure, rencontrer, partager sa passion, s'entraider ou simplement s'amuser. Une question, un besoin de précision ? N'hésitez pas à nous contacter ou à venir nous rencontrer.",
+        "verbes": [
+          {
+            "verbe": "Apprendre",
+            "detail": "Workshop · Formation"
+          },
+          {
+            "verbe": "Fabriquer",
+            "detail": "Prototype · Petite série"
+          },
+          {
+            "verbe": "Partager",
+            "detail": "Open source · Co-création"
+          },
+          {
+            "verbe": "Diffuser",
+            "detail": "Exposition · Conférence"
+          }
+        ],
+        "boutons": [
+          {
+            "texte": "Voir les prochains ateliers",
+            "lien": "/agenda/",
+            "style": "principal"
+          },
+          {
+            "texte": "Devenir membre",
+            "lien": "/adherer/",
+            "style": "secondaire"
+          }
+        ],
+        "photos": [
+          {
+            "photo": "photos/decoupe-laser-tete",
+            "alt": "Tête de la découpe laser du FabLab, avec sa buse et sa caméra, au-dessus de la grille de découpe",
+            "legende": "Découpe laser 160 W",
+            "cote": "1600 × 945 mm"
+          },
+          {
+            "photo": "photos/cnc-crocodile",
+            "alt": "Un crocodile en bois aggloméré, assemblé à partir de pièces usinées, posé sur la table de la grande fraiseuse numérique",
+            "legende": "Grande CNC",
+            "cote": ""
+          },
+          {
+            "photo": "photos/stage-planche-a-decouper",
+            "alt": "Quatre participants du stage de menuiserie montrent les planches à découper qu'ils ont fabriquées dans l'atelier bois",
+            "legende": "Stage menuiserie",
+            "cote": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Diaporama",
+      "props": {
+        "id": "actualites",
+        "surtitre": "Le journal de l'atelier",
+        "titre": "Actualités",
+        "nombre": 5,
+        "bouton": [
+          {
+            "texte": "Toutes les actualités",
+            "lien": "/le-blog/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "sable"
+      }
+    },
+    {
+      "type": "ProchainsRendezVous",
+      "props": {
+        "id": "prochains-ateliers",
+        "surtitre": "Agenda",
+        "titre": "Prochains événements",
+        "nombre": 4,
+        "bouton": [
+          {
+            "texte": "Tout l'agenda",
+            "lien": "/agenda/",
+            "style": "secondaire"
+          }
+        ],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Rubriques",
+      "props": {
+        "id": "espaces",
+        "surtitre": "Le FabLab de Nîmes",
+        "titre": "Plusieurs espaces, plusieurs services",
+        "chapo": "Le FabLab de Nîmes, c'est plusieurs espaces et plusieurs services à destination des particuliers, des entreprises, des institutions publiques et des écoles.",
+        "rubriques": [
+          {
+            "titre": "Notre centre d'apprentissage populaire",
+            "texte": "Découvrez, explorez, approfondissez et partagez vos savoirs et savoir-faire grâce à nos initiations, ateliers et clubs.",
+            "largeur": "moitie",
+            "couleur": "violet",
+            "alt": "Un atelier de menuiserie pour les enfants au FabLab",
+            "boutons": [
+              {
+                "texte": "Découvrir les activités",
+                "lien": "/centre-d-apprentissage/",
+                "style": "secondaire"
+              }
+            ],
+            "photo": "medias/atelier-enfants-bois.jpg"
+          },
+          {
+            "titre": "Notre atelier partagé",
+            "texte": "Donnez vie à vos idées et fabriquez vous-même ce que vous imaginez, que ce soit pour vous amuser ou développer votre activité.",
+            "largeur": "moitie",
+            "couleur": "sable",
+            "alt": "Un taureau, un crocodile et un flamant découpés au laser, devant l'atelier",
+            "boutons": [
+              {
+                "texte": "Réserver une machine",
+                "lien": "/reserver/",
+                "style": "principal"
+              },
+              {
+                "texte": "Découvrir l'atelier",
+                "lien": "/machines/",
+                "style": "secondaire"
+              }
+            ],
+            "photo": "medias/animaux-decoupe-laser.jpg"
+          },
+          {
+            "titre": "Notre entreprise",
+            "texte": "Du petit au grand objet, jusqu'à l'animation, nous faisons du sur-mesure. Pièces techniques, objets décoratifs ou mécaniques, pièce unique ou petite, moyenne ou grande série : le FabLab conçoit, développe et produit. Demandez un devis.",
+            "largeur": "moitie",
+            "couleur": "bleu-ciel",
+            "alt": "",
+            "boutons": [
+              {
+                "texte": "Voir nos prestations",
+                "lien": "/entreprises/",
+                "style": "secondaire"
+              },
+              {
+                "texte": "Demander un devis",
+                "lien": "/contact/?sujet=devis",
+                "style": "secondaire"
+              }
+            ]
+          },
+          {
+            "titre": "Notre réseau de faiseurs",
+            "texte": "Réservoir de talents, ce réseau est une ressource incontournable pour l'association, que ce soit par l'implication de ses faiseurs dans le fonctionnement du lieu ou par les collaborations qui en découlent.",
+            "largeur": "moitie",
+            "couleur": "lilas",
+            "alt": "",
+            "boutons": [
+              {
+                "texte": "Rencontrer le réseau",
+                "lien": "/reseau-de-faiseurs/",
+                "style": "secondaire"
+              }
+            ]
+          },
+          {
+            "titre": "Notre laboratoire",
+            "texte": "Un espace pour tester, expérimenter et développer nos idées autour de différents grands enjeux qui nous tiennent à cœur : les nouvelles manières d'apprendre, les technologies de crise et les low-tech, ainsi que l'inclusivité et la multisensorialité.",
+            "largeur": "entiere",
+            "couleur": "violet",
+            "alt": "Mini-éolienne en bois fabriquée pendant le parcours Etape Green Maker",
+            "boutons": [
+              {
+                "texte": "Voir nos projets",
+                "lien": "/laboratoire/",
+                "style": "secondaire"
+              }
+            ],
+            "photo": "medias/etape-green-maker-eolienne.jpg"
+          },
+          {
+            "titre": "Notre club d'entreprises",
+            "texte": "Des cadeaux et des animations pour vos collaborateurs, le tout compris dans une adhésion annuelle.",
+            "largeur": "entiere",
+            "couleur": "jaune",
+            "alt": "",
+            "boutons": [
+              {
+                "texte": "Découvrir le club",
+                "lien": "/club-fabriquer-demain/",
+                "style": "secondaire"
+              }
+            ]
+          },
+          {
+            "titre": "Notre histoire",
+            "texte": "Plus de 8 ans d'existence, un lieu qui change, des équipes qui évoluent, mais une ambition toujours identique : proposer au territoire nîmois et à ses alentours un commun autour du faire, du numérique, de l'éducation populaire et de l'adaptation au changement climatique.",
+            "largeur": "moitie",
+            "couleur": "sable",
+            "alt": "",
+            "boutons": [
+              {
+                "texte": "Lire notre histoire",
+                "lien": "/le-lieu/",
+                "style": "secondaire"
+              }
+            ]
+          },
+          {
+            "titre": "Nos contacts",
+            "texte": "Un mail, un coup de téléphone ou simplement une visite pendant nos horaires d'ouverture : tous les moyens sont bons pour nous contacter. N'hésitez pas à venir nous rencontrer, nous vous accueillerons avec plaisir !",
+            "largeur": "moitie",
+            "couleur": "papier",
+            "alt": "",
+            "boutons": [
+              {
+                "texte": "Nous contacter",
+                "lien": "/contact/",
+                "style": "secondaire"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Partenaires",
+      "props": {
+        "id": "partenaires",
+        "surtitre": "",
+        "titre": "Ils soutiennent le FabLab",
+        "lienTexte": "Tous nos partenaires",
+        "lien": "/le-lieu/",
+        "fond": "papier"
+      }
+    }
+  ],
+  "zones": {}
+}

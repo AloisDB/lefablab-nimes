@@ -1,0 +1,68 @@
+{
+  "espaces": [
+    {
+      "id": "bois",
+      "nom": "Atelier bois",
+      "texte": "Pour scier, raboter, assembler ou usiner de grands panneaux, avec des machines stationnaires, de l'outillage électroportatif et une fraiseuse numérique.",
+      "fonctionnement": [
+        "5 personnes au plus en même temps dans l'atelier",
+        "1 seule personne à la fois sur la scie sur table (scie à format), sur la scie à ruban et sur la CNC bois",
+        "30 minutes de nettoyage, hors temps réservé"
+      ],
+      "formation": "Trois formations, selon les machines : l'outillage électroportatif ; la raboteuse-dégauchisseuse, la scie sur table et la scie à ruban ; la CNC bois.",
+      "reservable": true
+    },
+    {
+      "id": "impression-3d",
+      "nom": "Impression 3D",
+      "texte": "Un parc de 5 imprimantes à filament, à réserver par les adhérents formés : 1 Bambu Lab P2S, 3 A1 et 1 A1 mini. Une imprimante résine complète l'espace.",
+      "fonctionnement": [
+        "1 personne par imprimante"
+      ],
+      "formation": "La formation « Impression 3D ».",
+      "reservable": true
+    },
+    {
+      "id": "decoupe-laser",
+      "nom": "Découpe laser",
+      "texte": "Pour découper et graver le bois, le carton, le textile, le cuir et certains plastiques.",
+      "fonctionnement": [
+        "1 personne à la fois"
+      ],
+      "formation": "La formation « Découpe laser ».",
+      "reservable": true
+    },
+    {
+      "id": "flocage",
+      "nom": "Flocage et personnalisation de T-shirts",
+      "texte": "Pour découper des vinyles, créer des stickers et floquer des t-shirts et d'autres textiles.",
+      "fonctionnement": [],
+      "formation": "Une formation avant tout usage en autonomie.",
+      "reservable": true
+    },
+    {
+      "id": "electronique",
+      "nom": "Microélectronique et robotique",
+      "texte": "Pour souder, réparer, programmer et construire des robots. C'est aussi l'espace du club robotique et de l'atelier réparation.",
+      "fonctionnement": [],
+      "reservable": true
+    },
+    {
+      "id": "metal",
+      "nom": "Atelier métal",
+      "texte": "Pour souder, couper et assembler le métal.",
+      "fonctionnement": [
+        "Réservé aux adhérents de 18 ans et plus"
+      ],
+      "formation": "L'initiation métallerie, avec le référent bénévole de l'atelier.",
+      "reservable": true
+    },
+    {
+      "id": "autres",
+      "nom": "Autres machines",
+      "texte": "Couture, numérisation 3D, badges et postes informatiques : les autres équipements à votre disposition.",
+      "fonctionnement": [],
+      "reservable": false
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "root": {
+    "props": {
+      "titre": "Centre d'apprentissage",
+      "description": "Initiations, clubs, ateliers et Repaire Café : le centre d'apprentissage populaire du FabLab de Nîmes, pour tous les niveaux."
+    }
+  },
+  "content": [
+    {
+      "type": "BandeauPage",
+      "props": {
+        "id": "bandeau",
+        "rubrique": "Centre d'apprentissage",
+        "titre": "Notre centre d'apprentissage populaire",
+        "chapo": "Découvrez, explorez, approfondissez et partagez vos savoirs et savoir-faire grâce à nos initiations, ateliers et clubs.",
+        "complement": "aucun",
+        "boutons": [
+          {
+            "texte": "Voir le calendrier",
+            "lien": "#calendrier",
+            "style": "principal"
+          },
+          {
+            "texte": "Tout l'agenda",
+            "lien": "/agenda/",
+            "style": "secondaire"
+          }
+        ],
+        "alt": "Un atelier de menuiserie pour les enfants au FabLab",
+        "cote": "",
+        "fond": "papier",
+        "photo": "medias/atelier-enfants-bois.jpg"
+      }
+    },
+    {
+      "type": "Texte",
+      "props": {
+        "id": "propose",
+        "surtitre": "À qui s'adressent nos activités",
+        "titre": "Ce que l'on propose",
+        "texte": "<p>Le FabLab de Nîmes, c'est, chaque année, plus de 100 animations, initiations et ateliers à destination de nos adhérents.</p><p>De l'impression 3D à la découpe laser, en passant par la conception assistée par ordinateur via une CNC, ou encore la couture, les clubs de robotique, un club de modélisme, des ateliers d'initiation autour des métiers du bois, des ateliers de bricolage ouverts uniquement aux enfants, des ateliers ouverts uniquement aux femmes… il y en a pour tous les goûts et pour tous les niveaux.</p><p>Que vous soyez néophyte, amateur, connaisseur ou expert, vous pouvez venir vous initier, vous former, mais aussi partager vos savoirs et vos compétences, dans la philosophie de l'éducation populaire.</p>",
+        "boutons": [],
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "Tuiles",
+      "props": {
+        "id": "publics",
+        "surtitre": "Enfants, adolescents, adultes",
+        "titre": "Une offre pour tous les publics",
+        "fond": "sable",
+        "tuiles": [
+          {
+            "titre": "Plus de 100",
+            "texte": "animations, initiations et ateliers chaque année, à destination de nos adhérents."
+          },
+          {
+            "titre": "Dès 6 ans",
+            "texte": "Avec un adulte pour le tissage aux cartes ; de 7 à 13 ans pour la menuiserie enfant ; dès 13 ans pour le club robotique."
+          },
+          {
+            "titre": "Tous les niveaux",
+            "texte": "Néophyte, amateur, connaisseur ou expert : on vient s'initier, se former et partager ses savoirs."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Chiffres",
+      "props": {
+        "id": "chiffres",
+        "surtitre": "L'association",
+        "titre": "En quelques chiffres",
+        "fond": "papier"
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "adherents",
+        "titre": "Des activités réservées aux adhérents",
+        "texte": "<p>Les initiations et les clubs sont réservés aux adhérents à jour de leur cotisation. L'adhésion vaut un an, de date à date.</p>",
+        "boutons": [
+          {
+            "texte": "Adhérer",
+            "lien": "/adherer/",
+            "style": "principal"
+          }
+        ],
+        "fond": "violet-nuit"
+      }
+    },
+    {
+      "type": "Section",
+      "props": {
+        "id": "calendrier",
+        "section": "calendrier",
+        "surtitre": "Calendrier",
+        "titre": "Les prochaines dates"
+      }
+    },
+    {
+      "type": "Activites",
+      "props": {
+        "id": "initiations",
+        "surtitre": "Apprendre une machine ou un logiciel",
+        "titre": "Initiations",
+        "chapo": "Au FabLab, 69 rue Georges Besse à Nîmes, sur inscription depuis la fiche de chaque séance. Une machine s'utilise en autonomie seulement après une initiation validée par un salarié ou un bénévole référent.",
+        "fond": "sable",
+        "activites": [
+          {
+            "titre": "Découpe laser",
+            "reserve": true,
+            "quoi": "Comprendre la machine, utiliser le logiciel qui la commande (LightBurn) et réaliser un exercice pratique.",
+            "qui": "Tous les adhérents",
+            "quand": "Le soir en semaine, 18 h 30 – 20 h 30",
+            "ou": "",
+            "comment": "Avec Anthony Berger.",
+            "combien": "Gratuit pour les membres, 12 places",
+            "pourquoi": "Pour utiliser ensuite la machine en autonomie, une fois l'initiation validée.",
+            "lien": "/machines/decoupe-laser/",
+            "lienTexte": "La découpe laser et ses séances"
+          },
+          {
+            "titre": "Impression 3D",
+            "reserve": true,
+            "quoi": "Comprendre une imprimante à filament, préparer un fichier et voir l'impression d'un objet.",
+            "qui": "Débutants, dès 12 ans (plus jeune, avec un adulte)",
+            "quand": "Le soir en semaine, 18 h – 20 h",
+            "ou": "",
+            "comment": "Avec Pascal, bénévole. Matériel fourni.",
+            "combien": "Gratuit pour les membres, 12 places",
+            "pourquoi": "Pour utiliser ensuite la machine en autonomie, une fois l'initiation validée.",
+            "lien": "/machines/imprimantes-3d-fdm/",
+            "lienTexte": "Les imprimantes et leurs séances"
+          },
+          {
+            "titre": "CNC bois avec Fusion 360",
+            "reserve": true,
+            "quoi": "Modéliser une pièce, créer les chemins d'usinage et découvrir la grande fraiseuse numérique.",
+            "qui": "Débutants à niveau moyen, avec des bases de Fusion 360",
+            "quand": "Le soir en semaine, 18 h – 21 h",
+            "ou": "",
+            "comment": "Avec Didier, fabmanager, ou Hugo, menuisier bénévole. Apportez si possible votre ordinateur portable.",
+            "combien": "Gratuit pour les membres, 6 places",
+            "pourquoi": "Pour utiliser ensuite la machine en autonomie, une fois l'initiation validée.",
+            "lien": "/machines/grande-cnc/",
+            "lienTexte": "La CNC et ses séances"
+          },
+          {
+            "titre": "Raboteuse-dégauchisseuse, scie sur table et scie à ruban",
+            "reserve": true,
+            "quoi": "Dégauchir, raboter et scier avec les machines de menuiserie.",
+            "qui": "Débutants, à partir de 18 ans",
+            "quand": "Le soir en semaine, 18 h 30 – 20 h 30",
+            "ou": "",
+            "comment": "Avec Hugo Morlon, menuisier professionnel et bénévole. Matériel fourni ; chaussures fermées et cheveux longs attachés.",
+            "combien": "Gratuit pour les membres, 4 places",
+            "pourquoi": "Pour utiliser ensuite ces machines en autonomie, une fois l'initiation validée.",
+            "lien": "/machines/menuiserie/",
+            "lienTexte": "L'atelier bois et ses séances"
+          },
+          {
+            "titre": "Modélisation 3D avec Fusion 360",
+            "reserve": true,
+            "quoi": "Découvrir et prendre en main ce logiciel de modélisation 3D.",
+            "qui": "Débutants, dès 12 ans",
+            "quand": "Le soir en semaine, 18 h 30 – 20 h 30",
+            "ou": "",
+            "comment": "Avec Olivier, bénévole. Apportez votre ordinateur portable, logiciel et compte installés avant la séance.",
+            "combien": "Gratuit pour les membres, 6 places",
+            "pourquoi": "Pour dessiner vos pièces en 3D ; ces bases sont demandées pour l'initiation à la CNC bois.",
+            "lien": "/agenda/?type=initiation",
+            "lienTexte": "Les prochaines initiations"
+          },
+          {
+            "titre": "Photogrammétrie",
+            "reserve": true,
+            "quoi": "Reconstruire un objet en 3D à partir de photos, pour le retoucher ou l'imprimer.",
+            "qui": "Débutants à l'aise avec un ordinateur, dès 12 ans",
+            "quand": "Le soir en semaine, 18 h 30 – 20 h 30",
+            "ou": "",
+            "comment": "Avec Olivier, photographe professionnel. Aucun matériel à apporter.",
+            "combien": "Gratuit pour les membres, 8 places",
+            "pourquoi": "Pour obtenir un modèle 3D à partir de photos, comme avec un scanner.",
+            "lien": "/agenda/?type=initiation",
+            "lienTexte": "Les prochaines initiations"
+          },
+          {
+            "titre": "Couture",
+            "reserve": true,
+            "quoi": "Utiliser une machine à coudre et réaliser, selon son niveau, un tote-bag, un sac fourre-tout, un sac banane ou un projet libre.",
+            "qui": "Débutants, dès 10 ans",
+            "quand": "Le soir en semaine, à partir de 18 h 30",
+            "ou": "",
+            "comment": "Avec Sophie, bénévole, qui vous appelle avant la séance. Apportez votre machine à coudre.",
+            "combien": "Gratuit pour les membres, 6 places",
+            "pourquoi": "Pour apprendre les bases de la couture et avancer à son rythme.",
+            "lien": "/machines/couture/",
+            "lienTexte": "L'atelier couture et ses séances"
+          },
+          {
+            "titre": "Métallerie",
+            "reserve": true,
+            "quoi": "Découvrir les techniques de base du travail de l'acier et fabriquer un premier objet.",
+            "qui": "Débutants, à partir de 18 ans",
+            "quand": "Le soir en semaine, 18 h – 20 h",
+            "ou": "",
+            "comment": "Avec Johann, référent bénévole de l'atelier métal. Matériel fourni ; chaussures fermées et cheveux longs attachés.",
+            "combien": "Gratuit pour les membres, nombre de places limité",
+            "pourquoi": "Pour accéder ensuite aux machines de l'atelier métal, sous la supervision du référent.",
+            "lien": "/machines/atelier-metal/",
+            "lienTexte": "L'atelier métal et ses séances"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Activites",
+      "props": {
+        "id": "clubs",
+        "surtitre": "Se retrouver régulièrement",
+        "titre": "Clubs",
+        "chapo": "",
+        "fond": "papier",
+        "activites": [
+          {
+            "titre": "Club robotique",
+            "reserve": true,
+            "quoi": "Construire et programmer son robot mobile, de l'électronique au code.",
+            "qui": "Débutants et initiés, dès 13 ans",
+            "quand": "Le mercredi hors vacances scolaires : 16 h – 18 h (enfants et adultes débutants), 18 h – 20 h (adultes, programmation)",
+            "ou": "Au FabLab, 69 rue Georges Besse à Nîmes",
+            "comment": "Adhérez au FabLab, puis contactez-nous.",
+            "combien": "Environ 60 € pour le kit matériel",
+            "pourquoi": "Pour apprendre ensemble à concevoir et à programmer un robot.",
+            "lien": "/actions-et-projets/club-robotique/",
+            "lienTexte": "Le club robotique"
+          },
+          {
+            "titre": "Club de modélisme",
+            "reserve": true,
+            "quoi": "Construire des aéronefs, prototyper, dessiner en 2D et en 3D, partager ses pratiques.",
+            "qui": "Du débutant à l'expert, dès 10 ans (les plus jeunes accompagnés d'un adulte)",
+            "quand": "Un samedi par mois, d'octobre à juin",
+            "ou": "Au FabLab, 69 rue Georges Besse à Nîmes",
+            "comment": "Sur inscription à chaque séance, après un appel au FabLab pour vérifier qu'elle vous convient.",
+            "combien": "Gratuit pour les membres",
+            "pourquoi": "Pour découvrir l'aéromodélisme et échanger entre passionnés.",
+            "lien": "/contact/?sujet=atelier",
+            "lienTexte": "Demander la prochaine date"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Activites",
+      "props": {
+        "id": "ateliers",
+        "surtitre": "Fabriquer et repartir avec son objet",
+        "titre": "Stages et ateliers payants",
+        "chapo": "",
+        "fond": "lilas",
+        "activites": [
+          {
+            "titre": "Menuiserie enfant",
+            "reserve": false,
+            "quoi": "Scier, percer, visser et poncer pour fabriquer un objet en bois et en matériaux de récupération.",
+            "qui": "Les enfants de 7 à 13 ans",
+            "quand": "Le samedi après-midi, selon l'agenda",
+            "ou": "Au FabLab, 69 rue Georges Besse à Nîmes",
+            "comment": "Avec Les Briconomes, sur inscription en ligne.",
+            "combien": "38 € la séance, tarif réduit dès 2 séances ; première adhésion offerte",
+            "pourquoi": "Pour apprendre à bricoler en s'amusant.",
+            "lien": "/agenda/?public=enfants",
+            "lienTexte": "Les ateliers enfants"
+          },
+          {
+            "titre": "Cafés Brico Girls",
+            "reserve": false,
+            "quoi": "Un objet à fabriquer à chaque séance, autour d'un café.",
+            "qui": "Les femmes, débutantes comprises",
+            "quand": "Un samedi matin par mois, 10 h 30 – 13 h",
+            "ou": "Au FabLab, 69 rue Georges Besse à Nîmes",
+            "comment": "Avec Pauline, des Briconomes, sur inscription en ligne.",
+            "combien": "30 € ou 40 € selon l'objet ; adhésion offerte au premier atelier",
+            "pourquoi": "Pour gagner en autonomie et en confiance dans le bricolage.",
+            "lien": "/agenda/?public=femmes",
+            "lienTexte": "Les prochaines séances"
+          },
+          {
+            "titre": "Stages et artisanat",
+            "reserve": false,
+            "quoi": "Stages de menuiserie, stages 3D pour les enfants, tissage aux cartes…",
+            "qui": "Adultes et enfants, selon la séance",
+            "quand": "Le week-end et pendant les vacances, selon l'agenda",
+            "ou": "Au FabLab, 69 rue Georges Besse à Nîmes",
+            "comment": "Sur inscription, depuis la fiche de chaque séance.",
+            "combien": "Prix indiqué sur chaque fiche de l'agenda",
+            "pourquoi": "Pour réaliser une pièce complète, accompagné du début à la fin.",
+            "lien": "/agenda/",
+            "lienTexte": "Tout l'agenda"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Activites",
+      "props": {
+        "id": "repaire-cafe",
+        "surtitre": "Réparer plutôt que jeter",
+        "titre": "Repaire Café",
+        "chapo": "",
+        "fond": "papier",
+        "activites": [
+          {
+            "titre": "L'atelier réparation",
+            "reserve": false,
+            "quoi": "Réparer vous-même votre objet en panne : appareils électriques, ordinateurs…",
+            "qui": "Tout le monde, avec une priorité aux membres",
+            "quand": "Le 3e samedi du mois, 10 h – 12 h 30",
+            "ou": "Au FabLab, 69 rue Georges Besse à Nîmes",
+            "comment": "Avec Olivier Van De Velde, enseignant en électronique et bénévole. Décrivez la panne dans le formulaire d'inscription, puis attendez la confirmation.",
+            "combien": "Participation libre ; pièces détachées à votre charge",
+            "pourquoi": "Pour prolonger la vie des objets et apprendre à les réparer.",
+            "lien": "/actions-et-projets/atelier-reparation/",
+            "lienTexte": "S'inscrire à l'atelier réparation"
+          }
+        ]
+      }
+    },
+    {
+      "type": "BandeBouton",
+      "props": {
+        "id": "samedi",
+        "titre": "Un samedi par mois",
+        "texte": "<p>Le FabLab ouvre aussi un samedi par mois, le troisième, avec plusieurs activités dans la même journée : réparation, modélisme, menuiserie enfant, Brico Girls… Le programme de chaque samedi est dans l'agenda.</p>",
+        "boutons": [
+          {
+            "texte": "Voir le programme",
+            "lien": "/agenda/",
+            "style": "principal"
+          }
+        ],
+        "fond": "sable"
+      }
+    }
+  ],
+  "zones": {}
+}

@@ -1,0 +1,62 @@
+---
+// Actions and projects (Fiches et réglages › Projets): one card each, linking to its page.
+import { Tete } from "../../blocs/communs";
+import { imageMedia } from "../../blocs/donnees-site";
+import { projets } from "../../data/collections";
+import { CATEGORIE_PROJET } from "../../lib/contenu";
+import { Etiquette } from "../ui/Etiquette";
+
+interface Props {
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const liste = await Promise.all(
+  (await projets()).map(async (p) => ({ id: p.id, ...p.data, image: await imageMedia(p.data.photo) })),
+);
+const id = "projets-liste";
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    {liste.length ? (
+      <ul class="projets" role="list">
+        {liste.map((p) => (
+          <li class={`projet piece carte-lien${p.image ? "" : " projet--sans-photo"}`} data-reveal>
+            {p.image ? (
+              <div class="cadre cadre--3-2">
+                <img
+                  src={p.image.src}
+                  srcset={p.image.srcset}
+                  sizes="(max-width: 759px) 92vw, (max-width: 1039px) 46vw, 30vw"
+                  width={p.image.width}
+                  height={p.image.height}
+                  alt={p.alt ?? ""}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : null}
+            <div class="projet__corps">
+              <p class="actu__meta">
+                <Etiquette fond={p.categorie === "action" ? "bleu-ciel" : "lilas"}>
+                  {CATEGORIE_PROJET[p.categorie]}
+                </Etiquette>
+                {p.periode ? <span class="mono">{p.periode}</span> : null}
+              </p>
+              <h3>
+                <a class="carte-lien__lien" href={`/actions-et-projets/${p.id}/`}>
+                  {p.titre}
+                </a>
+              </h3>
+              <p>{p.resume}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="seances__vide">Aucun projet pour l'instant.</p>
+    )}
+  </div>
+</section>

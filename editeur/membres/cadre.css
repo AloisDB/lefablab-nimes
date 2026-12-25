@@ -1,0 +1,457 @@
+/* Frame of the booking pages, the members' and the team's: fonts, bar, menu, foot, links, buttons, messages. What stands in
+   between is in resa.css, read next. In the site's own dress: the tokens (charte/tokens.css) are the site's, copied with
+   its fonts, logo and strokes by scripts/vendor-editeur.sh. Pieces that also exist on the site keep its look
+   (src/styles/global.css): purple bar, nameplate, square buttons with a firm lower edge. */
+
+/* Two files a family, as on the site (node_modules/@fontsource-variable/<police>/wght.css): the second only for a page
+   that shows a Central European or Turkish letter, such as a member's name. */
+@font-face {
+  font-family: "Jost Variable";
+  src: url("charte/jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Jost Variable";
+  src: url("charte/jost-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Variable";
+  src: url("charte/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Variable";
+  src: url("charte/atkinson-hyperlegible-next-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono Variable";
+  src: url("charte/atkinson-hyperlegible-mono.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono Variable";
+  src: url("charte/atkinson-hyperlegible-mono-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--font-texte);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-weight: var(--graisse-titre);
+  line-height: 1.12;
+  color: var(--titre);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1 {
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: var(--text-xl);
+}
+h3 {
+  font-size: var(--text-lg);
+}
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: var(--lien);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible,
+/* Safari never says :focus-visible of these two */
+input:is([type="date"], [type="time"]):focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+small {
+  font-size: var(--text-sm);
+}
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+.mono,
+.prix,
+.donnee {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.donnee {
+  font-size: 1rem;
+  color: var(--texte-doux);
+}
+.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.evitement {
+  position: absolute;
+  top: -5rem;
+  left: var(--space-4);
+  z-index: 10;
+  padding: var(--space-3) var(--space-4);
+  background: var(--encre);
+  color: var(--papier);
+  font-weight: 700;
+}
+.evitement:focus {
+  top: var(--space-4);
+}
+
+/* ---------- Frame ---------- */
+
+.barre {
+  background: var(--violet);
+  color: var(--sur-sombre);
+  --focus: var(--papier);
+}
+.barre__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+}
+.barre__logo img {
+  display: block;
+  width: clamp(10.5rem, 7rem + 10vw, 17rem);
+  height: auto;
+}
+.barre__outil a {
+  color: inherit;
+}
+.barre__outil {
+  flex: none;
+  font-family: var(--font-titre);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--sable);
+}
+.navigation {
+  background: var(--papier);
+  border-bottom: 2px solid var(--encre);
+}
+.navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem);
+}
+.navigation a,
+.navigation .lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.1rem;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-titre);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--encre);
+  text-decoration: none;
+}
+.navigation a:hover,
+.navigation .lien:hover {
+  border-color: var(--jaune);
+}
+.navigation a[aria-current] {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+.navigation__sortie {
+  margin-left: auto;
+}
+main {
+  flex: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-bottom: var(--space-8);
+}
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -1.5rem;
+  width: clamp(9rem, 4rem + 13vw, 19rem);
+  aspect-ratio: 361 / 159;
+  background: url("charte/traits-haut.svg") center / contain no-repeat;
+}
+.tete {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+.tete h1 {
+  max-width: 16em;
+}
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-titre);
+  font-size: var(--text-sm);
+  font-weight: var(--graisse-titre);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lien);
+}
+.surtitre::before {
+  content: "";
+  width: 1.75rem;
+  height: 1.5px;
+  background: currentColor;
+}
+.chapo {
+  max-width: 40rem;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--texte-doux);
+}
+.corps > * + * {
+  margin-top: var(--space-5);
+}
+.pied {
+  background: var(--violet);
+  color: var(--sur-sombre);
+  --lien: var(--papier);
+  --focus: var(--papier);
+}
+.pied__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-5);
+}
+
+/* A link on its own is a target of 44 px for the finger */
+.pied a,
+.suite a,
+a[href$="export"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+/* Where lines are tight, the padding of a link in a text takes no room */
+.plaque a,
+.tableau :is(th, td) > a,
+.lignes h3 > a,
+.passage h3 > a {
+  padding-block: 0.75rem;
+}
+/* An address and a number on two lines, on a phone: the lines leave room for two fingers */
+.lignes p:has(> a[href^="mailto:"]) {
+  line-height: 2.75rem;
+}
+.lignes p > a[href^="mailto:"] {
+  padding-block: 0.4rem;
+}
+
+/* ---------- Buttons, messages ---------- */
+
+.btn {
+  --bord: var(--violet-ombre);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--violet);
+  border-radius: var(--rayon);
+  background: var(--violet);
+  color: var(--papier);
+  box-shadow: 0 3px 0 var(--bord);
+  font-family: var(--font-texte);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.15;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+.btn::after {
+  content: "→";
+  content: "→" / ""; /* shown, not read aloud */
+  font-family: var(--font-mono);
+}
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--bord);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--bord);
+}
+.btn--secondaire {
+  --bord: var(--encre);
+  border-color: var(--encre);
+  background: var(--papier);
+  color: var(--encre);
+}
+.btn--rouge {
+  --bord: var(--rouge-ombre);
+  border-color: var(--rouge-texte);
+  background: var(--rouge-texte);
+}
+.lien {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lien);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.lien-fleche {
+  display: inline-block;
+  padding-block: 0.55rem;
+  font-weight: 700;
+}
+.lien-fleche::after {
+  content: "→";
+  content: "→" / "";
+  margin-inline-start: 0.45rem;
+  font-family: var(--font-mono);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+.note {
+  max-width: 48rem;
+  padding: var(--space-4) var(--space-5);
+  border-left: 5px solid var(--violet);
+  background: var(--lilas);
+}
+/* Around the message of a change (note()): what the page opens on, not something to press */
+.annonce {
+  grid-column: 1 / -1;
+  outline: none;
+}
+.note--ok {
+  border-color: var(--ok);
+  background: var(--ok-fond);
+}
+.note--alerte {
+  border-color: var(--rouge);
+  background: var(--alerte-fond);
+}
+/* « Complet », « En panne »: a stamp on the hatch of technical drawings, never colour alone */
+.tampon {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border: 2px solid var(--rouge-texte);
+  border-radius: var(--rayon);
+  background: var(--papier);
+  color: var(--rouge-texte);
+  font-weight: 700;
+}
+.etiquette {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.confirme summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--lien);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.confirme[open] {
+  padding: 0 var(--space-4) var(--space-4);
+  border: 2px solid var(--rouge-texte);
+  border-radius: var(--rayon);
+}
+.confirme[open] :is(.btn, .champ) {
+  margin-top: var(--space-3);
+}

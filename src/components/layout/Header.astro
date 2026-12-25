@@ -1,0 +1,137 @@
+---
+// Header of every page: a utility bar (opening state computed in the browser, next workshop, newsletter, phone), the
+// logo on the purple of the charte with « Adhésion » and « Réserver une machine » (/reserver/), the menu of the
+// spaces of the FabLab on its own line (docs/conception.md §1), and the announcement strip of the settings.
+import Logo from "../ui/Logo.astro";
+import { donneesSite } from "../../blocs/donnees-site";
+import { partiesJour } from "../../lib/dates";
+import { ANNONCE, annonceEnCours, LIEN_RESERVATION, lienTelephone, SITE } from "../../data/site";
+import annonceJs from "../../scripts/annonce.js?url";
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const annonce = annonceEnCours(ANNONCE, new Date()) ? ANNONCE : undefined;
+const { aVenir } = await donneesSite();
+// Several, hidden but the first: the browser skips any already past since the last build (src/blocs/scripts.ts).
+const prochains = aVenir.slice(0, 6);
+const externe = (lien: string) => (lien.startsWith("https:") ? "noopener" : undefined);
+const quand = (jour: string) => {
+  const p = partiesJour(jour);
+  return `${p.joursem} ${p.jour === "1" ? "1er" : p.jour} ${p.mois}`;
+};
+---
+
+<header class="entete">
+  <div class="utilitaire">
+    <div class="wrap utilitaire__ligne">
+      <p class="utilitaire__etat" data-etat-ouverture></p>
+      {prochains.length ? (
+        <p class="utilitaire__prochain" data-a-venir="1">
+          <span class="utilitaire__libelle">Prochain atelier</span>
+          {prochains.map((s, i) => (
+            <a href={`/agenda/${s.id}/`} data-jour={s.date} hidden={i > 0}>
+              <span class="utilitaire__titre">
+                <span class="mono">{quand(s.date)}</span> {s.titre}
+              </span>
+            </a>
+          ))}
+        </p>
+      ) : null}
+      {SITE.newsletter ? (
+        <a class="utilitaire__lettre" href={SITE.newsletter} rel="noopener">
+          Newsletter
+        </a>
+      ) : null}
+      <a class="utilitaire__tel mono" href={lienTelephone(SITE.telephone)}>
+        <span class="visually-hidden">Téléphone : </span>
+        {SITE.telephone}
+      </a>
+    </div>
+  </div>
+
+  <div class="barre">
+    <div class="wrap barre__ligne">
+      <a class="barre__logo" href="/" aria-label={`${SITE.nom}, accueil`}>
+        <Logo />
+      </a>
+      <div class="barre__actions">
+        <a class="btn btn--secondaire" href="/adherer/" aria-current={current === "/adherer/" ? "page" : undefined}>
+          Adhésion
+        </a>
+        <a class="btn btn--jaune" href={LIEN_RESERVATION}>
+          Réserver une machine
+        </a>
+      </div>
+      <button class="barre__menu" type="button" aria-expanded="false" aria-controls="navigation" data-menu>
+        <span class="barre__menu-icone" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav id="navigation" class="navigation" aria-label="Navigation principale" data-navigation>
+    <div class="wrap">
+      <div class="navigation__actions">
+        <a class="btn btn--jaune" href={LIEN_RESERVATION}>
+          Réserver une machine
+        </a>
+        <a class="btn btn--secondaire" href="/adherer/">
+          Adhésion
+        </a>
+      </div>
+      <ul role="list">
+        {SITE.menu.map((item) => (
+          <li>
+            <a href={item.lien} aria-current={current === item.lien ? "page" : undefined} rel={externe(item.lien)}>
+              {item.texte}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  {annonce ? (
+    <div class="annonce" data-jusqua={annonce.jusqua}>
+      <p class="wrap">
+        <span>{annonce.texte}</span>
+        {annonce.lien ? (
+          <a href={annonce.lien} rel={externe(annonce.lien)}>
+            {annonce.lienTexte || "En savoir plus"}
+          </a>
+        ) : null}
+      </p>
+    </div>
+  ) : null}
+  {
+    /* Past its last day but not rebuilt since: removed before it is painted (classic script, run right here). */
+    annonce?.jusqua ? <script is:inline src={annonceJs}></script> : null
+  }
+</header>
+
+<script>
+  // Mobile menu: a disclosure button. The open panel covers the top of the page, so it closes as soon as the focus
+  // goes anywhere else (Tab past its last link, a link skipped by Safari): a focused element is never hidden under
+  // it (WCAG 2.4.11). Échap closes it too, and gives the focus back to the button if the focus was in the menu.
+  const bouton = document.querySelector<HTMLButtonElement>("[data-menu]");
+  const nav = document.querySelector<HTMLElement>("[data-navigation]");
+  if (bouton && nav) {
+    const ouvert = () => bouton.getAttribute("aria-expanded") === "true";
+    const ouvrir = (oui: boolean) => {
+      bouton.setAttribute("aria-expanded", String(oui));
+      nav.classList.toggle("is-ouverte", oui);
+    };
+    bouton.addEventListener("click", () => ouvrir(!ouvert()));
+    document.addEventListener("focusin", (e) => {
+      if (ouvert() && e.target !== bouton && !nav.contains(e.target as Node | null)) ouvrir(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && ouvert()) {
+        const dedans = nav.contains(document.activeElement);
+        ouvrir(false);
+        if (dedans) bouton.focus();
+      }
+    });
+  }
+</script>

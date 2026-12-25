@@ -1,0 +1,61 @@
+---
+// Public documents (contenu/documents.json): each PDF opens in the browser's viewer, in the same tab; its weight is
+// written so that a visitor on a phone knows what the link costs.
+import { statSync } from "node:fs";
+import { join } from "node:path";
+import { Tete } from "../../blocs/communs";
+import { documents } from "../../data/collections";
+import { adresseDocument, DOSSIER_DOCUMENTS } from "../../data/documents";
+import { formatJour } from "../../lib/dates";
+
+/** « PDF, 404 Ko », « PDF, 8,3 Mo »; a missing file is left to the link check of the build, which names it. */
+function poids(fichier: string): string {
+  let o: number;
+  try {
+    o = statSync(join(DOSSIER_DOCUMENTS, fichier.replace(/^medias\//, ""))).size;
+  } catch {
+    return "PDF";
+  }
+  return `PDF, ${o < 1_000_000 ? `${Math.max(1, Math.round(o / 1000))} Ko` : `${(o / 1_000_000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo`}`;
+}
+
+interface Props {
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+const liste = await documents();
+const id = "documents-liste";
+---
+
+<section class="bande fond-papier" aria-labelledby={`${id}-titre`}>
+  <div class="wrap">
+    <Tete id={id} surtitre={surtitre} titre={titre} />
+    {liste.length ? (
+      <ul class="documents" role="list">
+        {liste.map(({ data: d }) => (
+          <li class="b-pdf piece carte-lien">
+            <span class="b-pdf__icone mono" aria-hidden="true">
+              PDF
+            </span>
+            <div class="b-pdf__texte">
+              <h3>
+                <a class="carte-lien__lien" href={adresseDocument(d.fichier)}>
+                  {d.titre}
+                </a>
+              </h3>
+              {d.description ? <p>{d.description}</p> : null}
+              <p class="mono b-pdf__date">
+                {d.date ? <time datetime={d.date}>{formatJour(d.date)}</time> : null}
+                {d.date ? " · " : ""}
+                {poids(d.fichier)}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="seances__vide">Aucun document public pour l'instant.</p>
+    )}
+  </div>
+</section>

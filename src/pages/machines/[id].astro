@@ -1,0 +1,137 @@
+---
+// One machine or workstation: its nameplate, working area as a dimension line, price, the training it needs, the
+// next sessions that train on it (workshop codes starting with its prefix, e.g. #LAS2025 for « LAS ») and the rules
+// of the workshop (reglages/adhesion.json › conditions, the same list as on « Adhérer »).
+import type { GetStaticPaths } from "astro";
+import Fiche from "../../components/layout/Fiche.astro";
+import { documents, machines, type Machine } from "../../data/collections";
+import { donneesSite, imageMedia } from "../../blocs/donnees-site";
+import { ADHESION } from "../../data/association";
+import { adresseDocument } from "../../data/documents";
+import { ESPACES_ATELIER } from "../../data/espaces";
+import { lienTelephone, SITE } from "../../data/site";
+import { codeInitiation } from "../../lib/evenements";
+import { Cote } from "../../components/ui/Cote";
+import { LigneSeance } from "../../components/ui/LigneSeance";
+import { PastillePole } from "../../components/ui/PastillePole";
+import { Plaque, type LignePlaque } from "../../components/ui/Plaque";
+
+export const getStaticPaths = (async () =>
+  (await machines()).map((m) => ({ params: { id: m.id }, props: { m } }))) satisfies GetStaticPaths;
+
+const { m } = Astro.props as { m: Machine };
+const d = m.data;
+const image = await imageMedia(d.photo);
+const paragraphes = (d.description ?? "")
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+const lignes: LignePlaque[] = [
+  ...(d.modele ? [{ libelle: "Modèle", valeur: d.modele }] : []),
+  ...d.caracteristiques,
+  { libelle: "Tarif", valeur: d.tarif ?? "Nous contacter" },
+  ...(d.tarifNote ? [{ libelle: "Conditions", valeur: d.tarifNote }] : []),
+  ...(d.initiation ? [{ libelle: "Initiation", valeur: `#${d.initiation}` }] : []),
+];
+// Booked in its space, or not at all (a space without « Réserver » button).
+const espace = ESPACES_ATELIER.find((e) => e.id === d.espace);
+const reserver = espace?.lien;
+const { aVenir } = await donneesSite();
+const seances = aVenir.filter((s) => codeInitiation(s.code, d.initiation));
+const reglement = (await documents()).find((doc) => /règlement intérieur/i.test(doc.data.titre));
+---
+
+<Fiche
+  title={d.nom}
+  description={d.resume}
+  rubrique={{ href: "/machines/", label: "Machines" }}
+  image={image}
+  alt={d.alt}
+  photo={d.photo}
+>
+  <PastillePole slot="avant-titre" pole={d.pole} />
+  <div slot="apres-titre" class="fiche__apres">
+    <p class="chapo">{d.resume}</p>
+    {d.cote ? <Cote valeur={d.cote} /> : null}
+    {reserver ? (
+      <a class="lien-fleche" href={reserver}>
+        Réserver<span class="visually-hidden"> : {espace?.nom}</span>
+      </a>
+    ) : null}
+  </div>
+
+  {paragraphes.map((p) => (
+    <p>{p}</p>
+  ))}
+  {d.habilitation ? (
+    <p class="fiche__encadre">
+      <strong>Formation obligatoire.</strong> Cette machine s'utilise en autonomie seulement après une initiation
+      validée par un salarié ou un bénévole référent.{" "}
+      {seances.length ? (
+        <a href="#seances">Voir les prochaines séances</a>
+      ) : (
+        <>
+          Les prochaines dates sont annoncées dans <a href={`/agenda/?pole=${d.pole}`}>l'agenda</a>.
+        </>
+      )}
+    </p>
+  ) : null}
+  {d.aConfirmer ? <p class="machine__note">Caractéristiques à confirmer par l'équipe du FabLab.</p> : null}
+
+  <Fragment slot="aside">
+    <Plaque titre={d.nom} lignes={lignes} />
+    {reserver ? (
+      <a class="btn" href={reserver}>
+        Réserver<span class="visually-hidden"> : {espace?.nom}</span>
+      </a>
+    ) : null}
+    <p>
+      {reserver ? "Une question" : "Réserver ou poser une question"} : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{" "}
+      ou <a href={lienTelephone(SITE.telephone)}>{SITE.telephone}</a>.
+    </p>
+  </Fragment>
+
+  <Fragment slot="apres">
+    {seances.length ? (
+      <section class="bande bande--serree fond-sable" aria-labelledby="seances">
+        <div class="wrap">
+          <h2 id="seances" class="fiche__section-titre">
+            Prochaines séances sur cette machine
+          </h2>
+          <div>
+            <ol class="seances" role="list" data-seances="4">
+              {seances.slice(0, 6).map((s, i) => (
+                <LigneSeance s={s} cachee={i >= 4} />
+              ))}
+            </ol>
+            <p class="seances__vide" data-si-vide hidden>
+              Pas de nouvelle date pour l'instant : elles sont annoncées dans{" "}
+              <a href={`/agenda/?pole=${d.pole}`}>l'agenda</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    ) : null}
+    {ADHESION.conditions.length ? (
+      <section class="bande bande--serree fond-papier" aria-labelledby="regles">
+        <div class="wrap regles">
+          <h2 id="regles" class="fiche__section-titre">
+            Avant d'utiliser la machine
+          </h2>
+          <ul class="liste-cochee" role="list">
+            {ADHESION.conditions.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+          {reglement ? (
+            <p>
+              <a class="btn btn--secondaire" href={adresseDocument(reglement.data.fichier)}>
+                Lire le règlement intérieur (PDF)
+              </a>
+            </p>
+          ) : null}
+        </div>
+      </section>
+    ) : null}
+  </Fragment>
+</Fiche>
